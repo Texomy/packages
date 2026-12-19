@@ -3,12 +3,14 @@
 # jane.doe@example.com
 EmailAddress: '[\w.+-]+@[\w-]+(\.[\w-]+)+'
 
-# +1 (555) 010-7788, +44 20 7946 0958, (555) 010-7788, 555.010.7788
+# +1 (555) 010-7788, +44 20 7946 0958, (555) 010-7788, 555.010.7788. Without a country code the three groups
+# stand apart, so a run of ten digits is not a phone number.
 PhoneNumber:
   - '\+\d{1,3}[ .-]?(\(\d{1,4}\)|\d{1,4})([ .-]?\d{2,4}){2,4}'
-  - '(\(\d{3}\)|\d{3}) ?[.-]?\d{3}[ .-]?\d{4}'
+  - '(\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4}'
 
-# https://example.com/jobs, www.example.com
+# https://example.com/jobs, www.example.com. Punctuation after the address, such as a full stop or a closing
+# bracket, is not part of it.
 WebAddress:
-  - 'https?://[^\s|,;]+'
-  - 'www\.[^\s|,;]+'
+  - 'https?://[^\s|,;"<>]*[^\s|,;"<>.:!?)\]'']'
+  - 'www\.[^\s|,;"<>]*[^\s|,;"<>.:!?)\]'']'

@@ -5,12 +5,16 @@ $imports: 'currencies'
 Money:
   $local:
     Digits: '\d+'
+    Head: '\d{1,3}'
+    Group: '\d{3}'
     Number:
       $fields:
-        groups: { $type: 'Digits[]', $separator: ',' }
+        whole: Digits
+        head: Head
+        groups: { $type: 'Group[]', $separator: ',' }
         fraction: Digits
-      $patterns: '#{groups}(\.#{fraction})?'
-      $value: { $decimal: '#{groups}[.#{fraction}]' }
+      $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
+      $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
   $fields: { amount: Number, currency: Currency }
   $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
 
@@ -20,12 +24,13 @@ Money:
       - '#{currency} ?#{amount}'
       - '#{amount} ?#{currency}'
 
-  # -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero
+  # -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero. A hyphen after a digit, as in $45-$50,
+  # is not a minus.
   Negative:
     $patterns:
-      - '-#{currency} ?#{amount}'
+      - '\B-#{currency} ?#{amount}'
       - '#{currency} ?-#{amount}'
-      - '-#{amount} ?#{currency}'
+      - '\B-#{amount} ?#{currency}'
       - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
     $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
 

@@ -14,3 +14,15 @@ fraction:
   input: '0.75'
   output:
     - !Number 0.75
+
+millions:
+  input: '1,234,567.5'
+  output:
+    - !Number 1234567.5
+
+a_comma_groups_three_digits:
+  input: '1,2,3'
+  output:
+    - !Number 1
+    - !Number 2
+    - !Number 3

@@ -1,17 +1,23 @@
-# Times of day: 14:30, 9:05 AM, 2:30 p.m. The value is the time on a 24-hour clock.
+# Times of day: 14:30, 9:05, 14:30:15, 9:05 AM, 2:30 p.m. The value is the hour and the minute on a 24-hour
+# clock; seconds are read and left out.
 
 Time:
   $local:
-    Hour: '[01]\d|2[0-3]'
+    Digit: '\d'
+    Hour:
+      Two: '[01]\d|2[0-3]'
+      One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
     Minute: '[0-5]\d'
+    Second: '[0-5]\d'
   $fields: { hour: Hour, minute: Minute }
   $value: '#{hour}:#{minute}'
 
-  # 14:30, 09:05
-  Clock: '#{hour}:#{minute}'
+  # 14:30, 09:05, 9:05, 14:30:15
+  Clock: '#{hour}:#{minute}(:${Second})?'
 
   # 9:05 AM, 12:30 a.m.
   Morning:
+    $flags: [ CASE_INSENSITIVE ]
     $local:
       Hour:
         H00: { $patterns: '12', $value: '00' }
@@ -26,10 +32,11 @@ Time:
         H09: { $patterns: '0?9', $value: '09' }
         H10: { $patterns: '10', $value: '10' }
         H11: { $patterns: '11', $value: '11' }
-    $patterns: '#{hour}:#{minute} ?(AM|am|a\.m\.)'
+    $patterns: '#{hour}:#{minute}(:${Second})? ?(AM|a\.m\.)'
 
   # 2:30 PM, 12:15 p.m.
   Afternoon:
+    $flags: [ CASE_INSENSITIVE ]
     $local:
       Hour:
         H12: { $patterns: '12', $value: '12' }
@@ -44,4 +51,4 @@ Time:
         H21: { $patterns: '0?9', $value: '21' }
         H22: { $patterns: '10', $value: '22' }
         H23: { $patterns: '11', $value: '23' }
-    $patterns: '#{hour}:#{minute} ?(PM|pm|p\.m\.)'
+    $patterns: '#{hour}:#{minute}(:${Second})? ?(PM|p\.m\.)'

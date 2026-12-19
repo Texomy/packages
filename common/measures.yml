@@ -1,20 +1,24 @@
-# Masses with their unit: 1,250 kg, 300 lbs, 2.5 t. The value is the number and the unit symbol.
+# Masses with their unit: 1,250 kg, 300 lbs, 2.5 t, 500 g. The value is the number and the unit symbol.
 
 MassUnit:
-  $flags: [ CASE_INSENSITIVE ]
-  Kilogram: { $patterns: [ 'kgs?\.?', 'kilograms?', 'kilos?' ], $value: 'kg' }
-  Pound: { $patterns: [ 'lbs?\.?', 'pounds?' ], $value: 'lb' }
-  Tonne: { $patterns: [ 't', 'tonnes?', 'metric tons?' ], $value: 't' }
+  Kilogram: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'kgs?', 'kilograms?', 'kilos?' ], $value: 'kg' }
+  Gram: { $patterns: [ 'g', '[Gg]rams?' ], $value: 'g' }
+  Pound: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'lbs?', 'pounds?' ], $value: 'lb' }
+  Tonne: { $patterns: [ 't', '[Tt]onnes?', '[Mm]etric [Tt]ons?' ], $value: 't' }
 
 Mass:
   $local:
     Digits: '\d+'
+    Head: '\d{1,3}'
+    Group: '\d{3}'
     Number:
       $fields:
-        groups: { $type: 'Digits[]', $separator: ',' }
+        whole: Digits
+        head: Head
+        groups: { $type: 'Group[]', $separator: ',' }
         fraction: Digits
-      $patterns: '#{groups}(\.#{fraction})?'
-      $value: { $decimal: '#{groups}[.#{fraction}]' }
+      $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
+      $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
   $fields: { amount: Number, unit: MassUnit }
   $patterns: '#{amount} ?#{unit}'
   $value: { amount: { $decimal: '#{amount}' }, unit: '#{unit}' }

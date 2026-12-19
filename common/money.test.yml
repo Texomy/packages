@@ -24,3 +24,24 @@ rate_per_day:
   input: '$150 per day'
   output:
     - !Money::Rate { amount: 150, currency: 'USD', per: 'day' }
+
+minus_after_the_sign:
+  input: '$-45.00'
+  output:
+    - !Money::Negative { amount: -45.0, currency: 'USD' }
+
+a_range_has_no_minus:
+  input: '$45-$50'
+  output:
+    - !Money::Amount { amount: 45, currency: 'USD' }
+    - !Money::Amount { amount: 50, currency: 'USD' }
+
+millions_per_month:
+  input: '$1,000,000 per month'
+  output:
+    - !Money::Rate { amount: 1000000, currency: 'USD', per: 'month' }
+
+a_comma_groups_three_digits:
+  input: '$1,25'
+  output:
+    - !Money::Amount { amount: 1, currency: 'USD' }

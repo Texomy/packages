@@ -14,3 +14,17 @@ tonnes_fraction:
   input: '2.5 t'
   output:
     - !Mass { amount: 2.5, unit: 't' }
+
+grams:
+  input: '500 g'
+  output:
+    - !Mass { amount: 500, unit: 'g' }
+
+the_unit_ends_before_a_full_stop:
+  input: 'It weighs 5 kg.'
+  output:
+    - !Mass { amount: 5, unit: 'kg' }
+
+a_capital_t_is_not_a_tonne:
+  input: '5 T-shirts'
+  output: []

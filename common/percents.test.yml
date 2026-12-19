@@ -14,3 +14,18 @@ two_words:
   input: '7 per cent'
   output:
     - !Percent 7
+
+grouped:
+  input: '1,250%'
+  output:
+    - !Percent 1250
+
+below_zero:
+  input: 'rose -3%'
+  output:
+    - !Percent -3
+
+a_range_has_no_minus:
+  input: '5-10%'
+  output:
+    - !Percent 10

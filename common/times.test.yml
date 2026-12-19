@@ -14,3 +14,32 @@ afternoon:
   input: '7:05 pm'
   output:
     - !Time::Afternoon '19:05'
+
+one_digit_hour:
+  input: '9:05'
+  output:
+    - !Time::Clock '09:05'
+
+seconds:
+  input: '14:30:15'
+  output:
+    - !Time::Clock '14:30'
+
+upper_case_with_dots:
+  input: '2:30 P.M.'
+  output:
+    - !Time::Afternoon '14:30'
+
+noon:
+  input: '12:00 PM'
+  output:
+    - !Time::Afternoon '12:00'
+
+midnight:
+  input: '12:15 a.m.'
+  output:
+    - !Time::Morning '00:15'
+
+not_an_hour:
+  input: '24:00'
+  output: []

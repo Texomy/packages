@@ -14,3 +14,27 @@ web_address:
   input: 'https://example.com/jobs'
   output:
     - !WebAddress 'https://example.com/jobs'
+
+phone_number_in_brackets:
+  input: '(555) 010-7788'
+  output:
+    - !PhoneNumber '(555) 010-7788'
+
+a_run_of_digits_is_not_a_phone_number:
+  input: 'Invoice 100200 3000, ref 1234567890'
+  output: []
+
+web_address_ends_before_punctuation:
+  input: 'see https://example.com/a).'
+  output:
+    - !WebAddress 'https://example.com/a'
+
+web_address_in_quotes:
+  input: '"www.example.com".'
+  output:
+    - !WebAddress 'www.example.com'
+
+email_address_ends_before_a_full_stop:
+  input: 'Write to jane.doe@example.com.'
+  output:
+    - !EmailAddress 'jane.doe@example.com'

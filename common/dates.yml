@@ -1,5 +1,6 @@
 # Calendar dates written with the month as a number or a name: 2024-12-19, 19.12.2024, 12/19/2024, 3/1/24,
-# 19 December 2024, 19-Dec-2024, Thursday, December 19th, 2024. The value is the ISO date.
+# 19 December 2024, 19-Dec-2024, Thursday, December 19th, 2024. The value is the ISO date. A year of two digits
+# is 2000 to 2049 from 00 to 49 and 1950 to 1999 from 50 to 99.
 
 Date:
   $flags: [ CASE_INSENSITIVE ]
@@ -7,7 +8,11 @@ Date:
     Digit: '[1-9]'
     Year:
       Full: '\d{4}'
-      Short: { $local: { Digits: '\d\d' }, $fields: { digits: Digits }, $patterns: '#{digits}', $value: '20#{digits}' }
+      Short:
+        $fields: { digits: Digits }
+        $patterns: '#{digits}'
+        Recent: { $local: { Digits: '[0-4]\d' }, $value: '20#{digits}' }
+        Past: { $local: { Digits: '[5-9]\d' }, $value: '19#{digits}' }
     Day:
       Two: '0[1-9]|[12]\d|3[01]'
       One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
