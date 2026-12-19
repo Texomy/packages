@@ -1,0 +1,20 @@
+# Masses with their unit: 1,250 kg, 300 lbs, 2.5 t. The value is the number and the unit symbol.
+
+MassUnit:
+  $flags: [ CASE_INSENSITIVE ]
+  Kilogram: { $patterns: [ 'kgs?\.?', 'kilograms?', 'kilos?' ], $value: 'kg' }
+  Pound: { $patterns: [ 'lbs?\.?', 'pounds?' ], $value: 'lb' }
+  Tonne: { $patterns: [ 't', 'tonnes?', 'metric tons?' ], $value: 't' }
+
+Mass:
+  $local:
+    Digits: '\d+'
+    Number:
+      $fields:
+        groups: { $type: 'Digits[]', $separator: ',' }
+        fraction: Digits
+      $patterns: '#{groups}(\.#{fraction})?'
+      $value: { $decimal: '#{groups}[.#{fraction}]' }
+  $fields: { amount: Number, unit: MassUnit }
+  $patterns: '#{amount} ?#{unit}'
+  $value: { amount: { $decimal: '#{amount}' }, unit: '#{unit}' }

@@ -1,0 +1,26 @@
+$imports: 'dates'
+
+iso:
+  input: '2024-12-19'
+  output:
+    - !Date::Iso '2024-12-19'
+
+dotted:
+  input: '19.12.2024'
+  output:
+    - !Date::Dotted '2024-12-19'
+
+slashed_short_year:
+  input: '3/1/24'
+  output:
+    - !Date::Slashed '2024-03-01'
+
+day_month_name:
+  input: '19-Dec-2024'
+  output:
+    - !Date::DayMonth '2024-12-19'
+
+month_day_with_weekday:
+  input: 'Thursday, December 19th, 2024'
+  output:
+    - !Date::MonthDay '2024-12-19'

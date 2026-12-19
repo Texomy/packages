@@ -1,0 +1,16 @@
+$imports: 'currencies'
+
+iso_code:
+  input: 'USD'
+  output:
+    - !Currency::Usd 'USD'
+
+sign_with_country:
+  input: 'C$'
+  output:
+    - !Currency::Cad 'CAD'
+
+hryvnia_sign:
+  input: '₴'
+  output:
+    - !Currency::Uah 'UAH'

@@ -1,0 +1,16 @@
+$imports: 'times'
+
+clock:
+  input: '14:30'
+  output:
+    - !Time::Clock '14:30'
+
+morning:
+  input: '9:15 AM'
+  output:
+    - !Time::Morning '09:15'
+
+afternoon:
+  input: '7:05 pm'
+  output:
+    - !Time::Afternoon '19:05'

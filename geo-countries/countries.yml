@@ -1,0 +1,316 @@
+# Countries and territories by their English names: Ukraine, United States, Côte d’Ivoire, UNITED KINGDOM.
+# The value is the ISO 3166-1 alpha-2 code. Names match as written or in capitals, with or without accents.
+
+Country:
+  Afghanistan: { $patterns: [ 'AFGHANISTAN', 'Afghanistan' ], $value: 'AF' }
+  AlandIslands: { $patterns: [ 'ALAND ISLANDS', 'Aland Islands', 'ÅLAND ISLANDS', 'Åland Islands' ], $value: 'AX' }
+  Albania: { $patterns: [ 'ALBANIA', 'Albania' ], $value: 'AL' }
+  Algeria: { $patterns: [ 'ALGERIA', 'Algeria' ], $value: 'DZ' }
+  AmericanSamoa: { $patterns: [ 'AMERICAN SAMOA', 'American Samoa' ], $value: 'AS' }
+  Andorra: { $patterns: [ 'ANDORRA', 'Andorra' ], $value: 'AD' }
+  Angola: { $patterns: [ 'ANGOLA', 'Angola' ], $value: 'AO' }
+  Anguilla: { $patterns: [ 'ANGUILLA', 'Anguilla' ], $value: 'AI' }
+  Antarctica: { $patterns: [ 'ANTARCTICA', 'Antarctica' ], $value: 'AQ' }
+  AntiguaAndBarbuda: { $patterns: [ 'ANTIGUA & BARBUDA', 'Antigua & Barbuda', 'ANTIGUA AND BARBUDA', 'Antigua and Barbuda' ], $value: 'AG' }
+  Argentina: { $patterns: [ 'ARGENTINA', 'Argentina' ], $value: 'AR' }
+  Armenia: { $patterns: [ 'ARMENIA', 'Armenia' ], $value: 'AM' }
+  Aruba: { $patterns: [ 'ARUBA', 'Aruba' ], $value: 'AW' }
+  Australia: { $patterns: [ 'AUSTRALIA', 'Australia' ], $value: 'AU' }
+  Austria: { $patterns: [ 'AUSTRIA', 'Austria' ], $value: 'AT' }
+  Azerbaijan: { $patterns: [ 'AZERBAIJAN', 'Azerbaijan' ], $value: 'AZ' }
+  Bahamas: { $patterns: [ 'BAHAMAS', 'Bahamas', 'THE BAHAMAS', 'The Bahamas' ], $value: 'BS' }
+  Bahrain: { $patterns: [ 'BAHRAIN', 'Bahrain' ], $value: 'BH' }
+  Bangladesh: { $patterns: [ 'BANGLADESH', 'Bangladesh' ], $value: 'BD' }
+  Barbados: { $patterns: [ 'BARBADOS', 'Barbados' ], $value: 'BB' }
+  Belarus: { $patterns: [ 'BELARUS', 'Belarus' ], $value: 'BY' }
+  Belgium: { $patterns: [ 'BELGIUM', 'Belgium' ], $value: 'BE' }
+  Belize: { $patterns: [ 'BELIZE', 'Belize' ], $value: 'BZ' }
+  Benin: { $patterns: [ 'BENIN', 'Benin' ], $value: 'BJ' }
+  Bermuda: { $patterns: [ 'BERMUDA', 'Bermuda' ], $value: 'BM' }
+  Bhutan: { $patterns: [ 'BHUTAN', 'Bhutan' ], $value: 'BT' }
+  Bolivia: { $patterns: [ 'BOLIVIA', 'Bolivia', 'PLURINATIONAL STATE OF BOLIVIA', 'Plurinational State of Bolivia' ], $value: 'BO' }
+  BosniaAndHerzegovina: { $patterns: [
+    'BOSNIA', 'Bosnia', 'BOSNIA & HERZEGOVINA', 'Bosnia & Herzegovina', 'BOSNIA AND HERZEGOVINA',
+    'Bosnia and Herzegovina'
+  ], $value: 'BA' }
+  Botswana: { $patterns: [ 'BOTSWANA', 'Botswana' ], $value: 'BW' }
+  BouvetIsland: { $patterns: [ 'BOUVET ISLAND', 'Bouvet Island' ], $value: 'BV' }
+  Brazil: { $patterns: [ 'BRAZIL', 'Brazil' ], $value: 'BR' }
+  BritishIndianOceanTerritory: { $patterns: [
+    'BRITISH INDIAN OCEAN TERRITORY', 'British Indian Ocean Territory', 'CHAGOS ARCHIPELAGO',
+    'Chagos Archipelago'
+  ], $value: 'IO' }
+  BritishVirginIslands: { $patterns: [ 'BRITISH VIRGIN ISLANDS', 'British Virgin Islands' ], $value: 'VG' }
+  Brunei: { $patterns: [ 'BRUNEI', 'Brunei', 'BRUNEI DARUSSALAM', 'Brunei Darussalam' ], $value: 'BN' }
+  Bulgaria: { $patterns: [ 'BULGARIA', 'Bulgaria' ], $value: 'BG' }
+  BurkinaFaso: { $patterns: [ 'BURKINA FASO', 'Burkina Faso' ], $value: 'BF' }
+  Burundi: { $patterns: [ 'BURUNDI', 'Burundi' ], $value: 'BI' }
+  Cambodia: { $patterns: [ 'CAMBODIA', 'Cambodia' ], $value: 'KH' }
+  Cameroon: { $patterns: [ 'CAMEROON', 'Cameroon' ], $value: 'CM' }
+  Canada: { $patterns: [ 'CANADA', 'Canada' ], $value: 'CA' }
+  CapeVerde: { $patterns: [ 'CABO VERDE', 'Cabo Verde', 'CAPE VERDE', 'Cape Verde' ], $value: 'CV' }
+  CaribbeanNetherlands: { $patterns: [ 'CARIBBEAN NETHERLANDS', 'Caribbean Netherlands' ], $value: 'BQ' }
+  CaymanIslands: { $patterns: [ 'CAYMAN ISLANDS', 'Cayman Islands' ], $value: 'KY' }
+  CentralAfricanRepublic: { $patterns: [ 'CENTRAL AFRICAN REPUBLIC', 'Central African Republic' ], $value: 'CF' }
+  Chad: { $patterns: [ 'CHAD', 'Chad' ], $value: 'TD' }
+  Chile: { $patterns: [ 'CHILE', 'Chile' ], $value: 'CL' }
+  China: { $patterns: [ 'CHINA', 'China' ], $value: 'CN' }
+  ChristmasIsland: { $patterns: [ 'CHRISTMAS ISLAND', 'Christmas Island' ], $value: 'CX' }
+  CocosIslands: { $patterns: [ 'COCOS \(KEELING\) ISLANDS', 'Cocos \(Keeling\) Islands', 'COCOS ISLANDS', 'Cocos Islands' ], $value: 'CC' }
+  Colombia: { $patterns: [ 'COLOMBIA', 'Colombia' ], $value: 'CO' }
+  Comoros: { $patterns: [ 'COMOROS', 'Comoros' ], $value: 'KM' }
+  CongoBrazzaville: { $patterns: [
+    'CONGO', 'Congo', 'CONGO \(REPUBLIC\)', 'Congo \(Republic\)', 'CONGO - BRAZZAVILLE', 'Congo - Brazzaville',
+    'REPUBLIC OF THE CONGO', 'Republic of the Congo'
+  ], $value: 'CG' }
+  CongoKinshasa: { $patterns: [
+    'CONGO', 'Congo', 'CONGO \(DRC\)', 'Congo \(DRC\)', 'CONGO - KINSHASA', 'Congo - Kinshasa',
+    'DEMOCRATIC REPUBLIC OF THE CONGO', 'Democratic Republic of the Congo', 'DR CONGO', 'DR Congo', 'DRC'
+  ], $value: 'CD' }
+  CookIslands: { $patterns: [ 'COOK ISLANDS', 'Cook Islands' ], $value: 'CK' }
+  CostaRica: { $patterns: [ 'COSTA RICA', 'Costa Rica' ], $value: 'CR' }
+  CoteDIvoire: { $patterns: [
+    'COTE D[''’]IVOIRE', 'Cote d[''’]Ivoire', 'CÔTE D[''’]IVOIRE', 'Côte d[''’]Ivoire', 'IVORY COAST',
+    'Ivory Coast'
+  ], $value: 'CI' }
+  Croatia: { $patterns: [ 'CROATIA', 'Croatia' ], $value: 'HR' }
+  Cuba: { $patterns: [ 'CUBA', 'Cuba' ], $value: 'CU' }
+  Curacao: { $patterns: [ 'CURACAO', 'Curacao', 'CURAÇAO', 'Curaçao' ], $value: 'CW' }
+  Cyprus: { $patterns: [ 'CYPRUS', 'Cyprus' ], $value: 'CY' }
+  Czechia: { $patterns: [ 'CZECH REPUBLIC', 'Czech Republic', 'CZECHIA', 'Czechia' ], $value: 'CZ' }
+  Denmark: { $patterns: [ 'DENMARK', 'Denmark' ], $value: 'DK' }
+  Djibouti: { $patterns: [ 'DJIBOUTI', 'Djibouti' ], $value: 'DJ' }
+  Dominica: { $patterns: [ 'DOMINICA', 'Dominica' ], $value: 'DM' }
+  DominicanRepublic: { $patterns: [ 'DOMINICAN REPUBLIC', 'Dominican Republic' ], $value: 'DO' }
+  Ecuador: { $patterns: [ 'ECUADOR', 'Ecuador' ], $value: 'EC' }
+  Egypt: { $patterns: [ 'EGYPT', 'Egypt' ], $value: 'EG' }
+  ElSalvador: { $patterns: [ 'EL SALVADOR', 'El Salvador' ], $value: 'SV' }
+  EquatorialGuinea: { $patterns: [ 'EQUATORIAL GUINEA', 'Equatorial Guinea' ], $value: 'GQ' }
+  Eritrea: { $patterns: [ 'ERITREA', 'Eritrea' ], $value: 'ER' }
+  Estonia: { $patterns: [ 'ESTONIA', 'Estonia' ], $value: 'EE' }
+  Eswatini: { $patterns: [ 'ESWATINI', 'Eswatini', 'SWAZILAND', 'Swaziland' ], $value: 'SZ' }
+  Ethiopia: { $patterns: [ 'ETHIOPIA', 'Ethiopia' ], $value: 'ET' }
+  FalklandIslands: { $patterns: [
+    'FALKLAND ISLANDS', 'Falkland Islands', 'FALKLAND ISLANDS \(ISLAS MALVINAS\)',
+    'Falkland Islands \(Islas Malvinas\)'
+  ], $value: 'FK' }
+  FaroeIslands: { $patterns: [ 'FAROE ISLANDS', 'Faroe Islands' ], $value: 'FO' }
+  Fiji: { $patterns: [ 'FIJI', 'Fiji' ], $value: 'FJ' }
+  Finland: { $patterns: [ 'FINLAND', 'Finland' ], $value: 'FI' }
+  France: { $patterns: [ 'FRANCE', 'France' ], $value: 'FR' }
+  FrenchGuiana: { $patterns: [ 'FRENCH GUIANA', 'French Guiana' ], $value: 'GF' }
+  FrenchPolynesia: { $patterns: [ 'FRENCH POLYNESIA', 'French Polynesia' ], $value: 'PF' }
+  FrenchSouthernAndAntarcticLands: { $patterns: [
+    'FRENCH SOUTHERN AND ANTARCTIC LANDS', 'French Southern and Antarctic Lands',
+    'FRENCH SOUTHERN TERRITORIES', 'French Southern Territories'
+  ], $value: 'TF' }
+  Gabon: { $patterns: [ 'GABON', 'Gabon' ], $value: 'GA' }
+  Gambia: { $patterns: [ 'GAMBIA', 'Gambia', 'THE GAMBIA', 'The Gambia' ], $value: 'GM' }
+  Georgia: { $patterns: [ 'GEORGIA', 'Georgia' ], $value: 'GE' }
+  Germany: { $patterns: [ 'GERMANY', 'Germany' ], $value: 'DE' }
+  Ghana: { $patterns: [ 'GHANA', 'Ghana' ], $value: 'GH' }
+  Gibraltar: { $patterns: [ 'GIBRALTAR', 'Gibraltar' ], $value: 'GI' }
+  Greece: { $patterns: [ 'GREECE', 'Greece' ], $value: 'GR' }
+  Greenland: { $patterns: [ 'GREENLAND', 'Greenland' ], $value: 'GL' }
+  Grenada: { $patterns: [ 'GRENADA', 'Grenada' ], $value: 'GD' }
+  Guadeloupe: { $patterns: [ 'GUADELOUPE', 'Guadeloupe' ], $value: 'GP' }
+  Guam: { $patterns: [ 'GUAM', 'Guam' ], $value: 'GU' }
+  Guatemala: { $patterns: [ 'GUATEMALA', 'Guatemala' ], $value: 'GT' }
+  Guernsey: { $patterns: [ 'GUERNSEY', 'Guernsey' ], $value: 'GG' }
+  Guinea: { $patterns: [ 'GUINEA', 'Guinea' ], $value: 'GN' }
+  GuineaBissau: { $patterns: [ 'GUINEA-BISSAU', 'Guinea-Bissau' ], $value: 'GW' }
+  Guyana: { $patterns: [ 'GUYANA', 'Guyana' ], $value: 'GY' }
+  Haiti: { $patterns: [ 'HAITI', 'Haiti' ], $value: 'HT' }
+  HeardIslandAndMcDonaldIslands: { $patterns: [
+    'HEARD & MCDONALD ISLANDS', 'Heard & McDonald Islands', 'HEARD AND MCDONALD ISLANDS',
+    'Heard and McDonald Islands', 'HEARD ISLAND & MCDONALD ISLANDS', 'Heard Island & McDonald Islands',
+    'HEARD ISLAND AND MCDONALD ISLANDS', 'Heard Island and McDonald Islands'
+  ], $value: 'HM' }
+  Honduras: { $patterns: [ 'HONDURAS', 'Honduras' ], $value: 'HN' }
+  HongKong: { $patterns: [ 'HONG KONG', 'Hong Kong', 'HONG KONG SAR CHINA', 'Hong Kong SAR China' ], $value: 'HK' }
+  Hungary: { $patterns: [ 'HUNGARY', 'Hungary' ], $value: 'HU' }
+  Iceland: { $patterns: [ 'ICELAND', 'Iceland' ], $value: 'IS' }
+  India: { $patterns: [ 'INDIA', 'India' ], $value: 'IN' }
+  Indonesia: { $patterns: [ 'INDONESIA', 'Indonesia' ], $value: 'ID' }
+  Iran: { $patterns: [ 'IRAN', 'Iran', 'ISLAMIC REPUBLIC OF IRAN', 'Islamic Republic of Iran' ], $value: 'IR' }
+  Iraq: { $patterns: [ 'IRAQ', 'Iraq' ], $value: 'IQ' }
+  Ireland: { $patterns: [ 'IRELAND', 'Ireland' ], $value: 'IE' }
+  IsleOfMan: { $patterns: [ 'ISLE OF MAN', 'Isle of Man' ], $value: 'IM' }
+  Israel: { $patterns: [ 'ISRAEL', 'Israel' ], $value: 'IL' }
+  Italy: { $patterns: [ 'ITALY', 'Italy' ], $value: 'IT' }
+  Jamaica: { $patterns: [ 'JAMAICA', 'Jamaica' ], $value: 'JM' }
+  Japan: { $patterns: [ 'JAPAN', 'Japan' ], $value: 'JP' }
+  Jersey: { $patterns: [ 'JERSEY', 'Jersey' ], $value: 'JE' }
+  Jordan: { $patterns: [ 'JORDAN', 'Jordan' ], $value: 'JO' }
+  Kazakhstan: { $patterns: [ 'KAZAKHSTAN', 'Kazakhstan' ], $value: 'KZ' }
+  Kenya: { $patterns: [ 'KENYA', 'Kenya' ], $value: 'KE' }
+  Kiribati: { $patterns: [ 'KIRIBATI', 'Kiribati' ], $value: 'KI' }
+  Kuwait: { $patterns: [ 'KUWAIT', 'Kuwait' ], $value: 'KW' }
+  Kyrgyzstan: { $patterns: [ 'KYRGYZSTAN', 'Kyrgyzstan' ], $value: 'KG' }
+  Laos: { $patterns: [ 'LAO PEOPLE[''’]S DEMOCRATIC REPUBLIC', 'Lao People[''’]s Democratic Republic', 'LAOS', 'Laos' ], $value: 'LA' }
+  Latvia: { $patterns: [ 'LATVIA', 'Latvia' ], $value: 'LV' }
+  Lebanon: { $patterns: [ 'LEBANON', 'Lebanon' ], $value: 'LB' }
+  Lesotho: { $patterns: [ 'LESOTHO', 'Lesotho' ], $value: 'LS' }
+  Liberia: { $patterns: [ 'LIBERIA', 'Liberia' ], $value: 'LR' }
+  Libya: { $patterns: [ 'LIBYA', 'Libya' ], $value: 'LY' }
+  Liechtenstein: { $patterns: [ 'LIECHTENSTEIN', 'Liechtenstein' ], $value: 'LI' }
+  Lithuania: { $patterns: [ 'LITHUANIA', 'Lithuania' ], $value: 'LT' }
+  Luxembourg: { $patterns: [ 'LUXEMBOURG', 'Luxembourg' ], $value: 'LU' }
+  Macao: { $patterns: [ 'MACAO', 'Macao', 'MACAO SAR CHINA', 'Macao SAR China', 'MACAU', 'Macau' ], $value: 'MO' }
+  Madagascar: { $patterns: [ 'MADAGASCAR', 'Madagascar' ], $value: 'MG' }
+  Malawi: { $patterns: [ 'MALAWI', 'Malawi' ], $value: 'MW' }
+  Malaysia: { $patterns: [ 'MALAYSIA', 'Malaysia' ], $value: 'MY' }
+  Maldives: { $patterns: [ 'MALDIVES', 'Maldives' ], $value: 'MV' }
+  Mali: { $patterns: [ 'MALI', 'Mali' ], $value: 'ML' }
+  Malta: { $patterns: [ 'MALTA', 'Malta' ], $value: 'MT' }
+  MarshallIslands: { $patterns: [ 'MARSHALL ISLANDS', 'Marshall Islands' ], $value: 'MH' }
+  Martinique: { $patterns: [ 'MARTINIQUE', 'Martinique' ], $value: 'MQ' }
+  Mauritania: { $patterns: [ 'MAURITANIA', 'Mauritania' ], $value: 'MR' }
+  Mauritius: { $patterns: [ 'MAURITIUS', 'Mauritius' ], $value: 'MU' }
+  Mayotte: { $patterns: [ 'MAYOTTE', 'Mayotte' ], $value: 'YT' }
+  Mexico: { $patterns: [ 'MEXICO', 'Mexico' ], $value: 'MX' }
+  Micronesia: { $patterns: [ 'FEDERATED STATES OF MICRONESIA', 'Federated States of Micronesia', 'MICRONESIA', 'Micronesia' ], $value: 'FM' }
+  Moldova: { $patterns: [ 'MOLDOVA', 'Moldova', 'REPUBLIC OF MOLDOVA', 'Republic of Moldova' ], $value: 'MD' }
+  Monaco: { $patterns: [ 'MONACO', 'Monaco' ], $value: 'MC' }
+  Mongolia: { $patterns: [ 'MONGOLIA', 'Mongolia' ], $value: 'MN' }
+  Montenegro: { $patterns: [ 'MONTENEGRO', 'Montenegro' ], $value: 'ME' }
+  Montserrat: { $patterns: [ 'MONTSERRAT', 'Montserrat' ], $value: 'MS' }
+  Morocco: { $patterns: [ 'MOROCCO', 'Morocco' ], $value: 'MA' }
+  Mozambique: { $patterns: [ 'MOZAMBIQUE', 'Mozambique' ], $value: 'MZ' }
+  Myanmar: { $patterns: [ 'BURMA', 'Burma', 'MYANMAR', 'Myanmar', 'MYANMAR \(BURMA\)', 'Myanmar \(Burma\)' ], $value: 'MM' }
+  Namibia: { $patterns: [ 'NAMIBIA', 'Namibia' ], $value: 'NA' }
+  Nauru: { $patterns: [ 'NAOERO', 'Naoero', 'NAURU', 'Nauru' ], $value: 'NR' }
+  Nepal: { $patterns: [ 'NEPAL', 'Nepal' ], $value: 'NP' }
+  Netherlands: { $patterns: [ 'HOLLAND', 'Holland', 'NETHERLANDS', 'Netherlands', 'THE NETHERLANDS', 'The Netherlands' ], $value: 'NL' }
+  NewCaledonia: { $patterns: [ 'NEW CALEDONIA', 'New Caledonia' ], $value: 'NC' }
+  NewZealand: { $patterns: [ 'AOTEAROA NEW ZEALAND', 'Aotearoa New Zealand', 'NEW ZEALAND', 'New Zealand' ], $value: 'NZ' }
+  Nicaragua: { $patterns: [ 'NICARAGUA', 'Nicaragua' ], $value: 'NI' }
+  Niger: { $patterns: [ 'NIGER', 'Niger' ], $value: 'NE' }
+  Nigeria: { $patterns: [ 'NIGERIA', 'Nigeria' ], $value: 'NG' }
+  Niue: { $patterns: [ 'NIUE', 'Niue' ], $value: 'NU' }
+  NorfolkIsland: { $patterns: [ 'NORFOLK ISLAND', 'Norfolk Island' ], $value: 'NF' }
+  NorthKorea: { $patterns: [
+    'DEMOCRATIC PEOPLE[''’]S REPUBLIC OF KOREA', 'Democratic People[''’]s Republic of Korea', 'NORTH KOREA',
+    'North Korea'
+  ], $value: 'KP' }
+  NorthMacedonia: { $patterns: [ 'MACEDONIA', 'Macedonia', 'NORTH MACEDONIA', 'North Macedonia' ], $value: 'MK' }
+  NorthernMarianaIslands: { $patterns: [ 'NORTHERN MARIANA ISLANDS', 'Northern Mariana Islands' ], $value: 'MP' }
+  Norway: { $patterns: [ 'NORWAY', 'Norway' ], $value: 'NO' }
+  Oman: { $patterns: [ 'OMAN', 'Oman' ], $value: 'OM' }
+  Pakistan: { $patterns: [ 'PAKISTAN', 'Pakistan' ], $value: 'PK' }
+  Palau: { $patterns: [ 'PALAU', 'Palau' ], $value: 'PW' }
+  PalestinianTerritories: { $patterns: [
+    'PALESTINE', 'Palestine', 'PALESTINIAN TERRITORIES', 'Palestinian Territories', 'STATE OF PALESTINE',
+    'State of Palestine'
+  ], $value: 'PS' }
+  Panama: { $patterns: [ 'PANAMA', 'Panama' ], $value: 'PA' }
+  PapuaNewGuinea: { $patterns: [ 'PAPUA NEW GUINEA', 'Papua New Guinea' ], $value: 'PG' }
+  Paraguay: { $patterns: [ 'PARAGUAY', 'Paraguay' ], $value: 'PY' }
+  Peru: { $patterns: [ 'PERU', 'Peru' ], $value: 'PE' }
+  Philippines: { $patterns: [ 'PHILIPPINES', 'Philippines' ], $value: 'PH' }
+  PitcairnIslands: { $patterns: [ 'PITCAIRN', 'Pitcairn', 'PITCAIRN ISLANDS', 'Pitcairn Islands' ], $value: 'PN' }
+  Poland: { $patterns: [ 'POLAND', 'Poland' ], $value: 'PL' }
+  Portugal: { $patterns: [ 'PORTUGAL', 'Portugal' ], $value: 'PT' }
+  PuertoRico: { $patterns: [ 'PUERTO RICO', 'Puerto Rico' ], $value: 'PR' }
+  Qatar: { $patterns: [ 'QATAR', 'Qatar' ], $value: 'QA' }
+  Reunion: { $patterns: [ 'REUNION', 'Reunion', 'RÉUNION', 'Réunion' ], $value: 'RE' }
+  Romania: { $patterns: [ 'ROMANIA', 'Romania' ], $value: 'RO' }
+  Russia: { $patterns: [ 'RUSSIA', 'Russia', 'RUSSIAN FEDERATION', 'Russian Federation' ], $value: 'RU' }
+  Rwanda: { $patterns: [ 'RWANDA', 'Rwanda' ], $value: 'RW' }
+  SaintBarthelemy: { $patterns: [
+    'SAINT BARTHELEMY', 'Saint Barthelemy', 'SAINT BARTHÉLEMY', 'Saint Barthélemy', 'ST\. BARTHELEMY',
+    'St\. Barthelemy', 'ST\. BARTHÉLEMY', 'St\. Barthélemy'
+  ], $value: 'BL' }
+  SaintHelenaAscensionAndTristanDaCunha: { $patterns: [
+    'SAINT HELENA', 'Saint Helena', 'SAINT HELENA, ASCENSION AND TRISTAN DA CUNHA',
+    'Saint Helena, Ascension and Tristan da Cunha', 'ST\. HELENA', 'St\. Helena',
+    'ST\. HELENA, ASCENSION & TRISTAN DA CUNHA', 'St\. Helena, Ascension & Tristan da Cunha'
+  ], $value: 'SH' }
+  SaintKittsAndNevis: { $patterns: [ 'SAINT KITTS AND NEVIS', 'Saint Kitts and Nevis', 'ST\. KITTS & NEVIS', 'St\. Kitts & Nevis' ], $value: 'KN' }
+  SaintLucia: { $patterns: [ 'SAINT LUCIA', 'Saint Lucia', 'ST\. LUCIA', 'St\. Lucia' ], $value: 'LC' }
+  SaintMartin: { $patterns: [ 'SAINT MARTIN', 'Saint Martin', 'ST\. MARTIN', 'St\. Martin' ], $value: 'MF' }
+  SaintPierreAndMiquelon: { $patterns: [
+    'SAINT PIERRE AND MIQUELON', 'Saint Pierre and Miquelon', 'ST\. PIERRE & MIQUELON',
+    'St\. Pierre & Miquelon'
+  ], $value: 'PM' }
+  SaintVincentAndGrenadines: { $patterns: [
+    'SAINT VINCENT AND GRENADINES', 'Saint Vincent and Grenadines', 'ST\. VINCENT & GRENADINES',
+    'St\. Vincent & Grenadines'
+  ], $value: 'VC' }
+  Samoa: { $patterns: [ 'SAMOA', 'Samoa' ], $value: 'WS' }
+  SanMarino: { $patterns: [ 'SAN MARINO', 'San Marino' ], $value: 'SM' }
+  SaoTomeAndPrincipe: { $patterns: [
+    'SAO TOME & PRINCIPE', 'Sao Tome & Principe', 'SAO TOME AND PRINCIPE', 'Sao Tome and Principe',
+    'SÃO TOMÉ & PRÍNCIPE', 'São Tomé & Príncipe', 'SÃO TOMÉ AND PRÍNCIPE', 'São Tomé and Príncipe'
+  ], $value: 'ST' }
+  SaudiArabia: { $patterns: [ 'SAUDI ARABIA', 'Saudi Arabia' ], $value: 'SA' }
+  Senegal: { $patterns: [ 'SENEGAL', 'Senegal' ], $value: 'SN' }
+  Serbia: { $patterns: [ 'SERBIA', 'Serbia' ], $value: 'RS' }
+  Seychelles: { $patterns: [ 'SEYCHELLES', 'Seychelles' ], $value: 'SC' }
+  SierraLeone: { $patterns: [ 'SIERRA LEONE', 'Sierra Leone' ], $value: 'SL' }
+  Singapore: { $patterns: [ 'SINGAPORE', 'Singapore' ], $value: 'SG' }
+  SintMaarten: { $patterns: [ 'SINT MAARTEN', 'Sint Maarten' ], $value: 'SX' }
+  Slovakia: { $patterns: [ 'SLOVAKIA', 'Slovakia' ], $value: 'SK' }
+  Slovenia: { $patterns: [ 'SLOVENIA', 'Slovenia' ], $value: 'SI' }
+  SolomonIslands: { $patterns: [ 'SOLOMON ISLANDS', 'Solomon Islands' ], $value: 'SB' }
+  Somalia: { $patterns: [ 'SOMALIA', 'Somalia' ], $value: 'SO' }
+  SouthAfrica: { $patterns: [ 'SOUTH AFRICA', 'South Africa' ], $value: 'ZA' }
+  SouthGeorgiaAndSouthSandwichIslands: { $patterns: [
+    'SOUTH GEORGIA & SOUTH SANDWICH ISLANDS', 'South Georgia & South Sandwich Islands',
+    'SOUTH GEORGIA AND SOUTH SANDWICH ISLANDS', 'South Georgia and South Sandwich Islands'
+  ], $value: 'GS' }
+  SouthKorea: { $patterns: [ 'REPUBLIC OF KOREA', 'Republic of Korea', 'SOUTH KOREA', 'South Korea' ], $value: 'KR' }
+  SouthSudan: { $patterns: [ 'SOUTH SUDAN', 'South Sudan' ], $value: 'SS' }
+  Spain: { $patterns: [ 'SPAIN', 'Spain' ], $value: 'ES' }
+  SriLanka: { $patterns: [ 'SRI LANKA', 'Sri Lanka' ], $value: 'LK' }
+  Sudan: { $patterns: [ 'SUDAN', 'Sudan' ], $value: 'SD' }
+  Suriname: { $patterns: [ 'SURINAME', 'Suriname' ], $value: 'SR' }
+  SvalbardAndJanMayen: { $patterns: [ 'SVALBARD & JAN MAYEN', 'Svalbard & Jan Mayen', 'SVALBARD AND JAN MAYEN', 'Svalbard and Jan Mayen' ], $value: 'SJ' }
+  Sweden: { $patterns: [ 'SWEDEN', 'Sweden' ], $value: 'SE' }
+  Switzerland: { $patterns: [ 'SWITZERLAND', 'Switzerland' ], $value: 'CH' }
+  Syria: { $patterns: [ 'SYRIA', 'Syria', 'SYRIAN ARAB REPUBLIC', 'Syrian Arab Republic' ], $value: 'SY' }
+  Taiwan: { $patterns: [ 'TAIWAN', 'Taiwan' ], $value: 'TW' }
+  Tajikistan: { $patterns: [ 'TAJIKISTAN', 'Tajikistan' ], $value: 'TJ' }
+  Tanzania: { $patterns: [ 'TANZANIA', 'Tanzania', 'UNITED REPUBLIC OF TANZANIA', 'United Republic of Tanzania' ], $value: 'TZ' }
+  Thailand: { $patterns: [ 'THAILAND', 'Thailand' ], $value: 'TH' }
+  TimorLeste: { $patterns: [ 'EAST TIMOR', 'East Timor', 'TIMOR-LESTE', 'Timor-Leste' ], $value: 'TL' }
+  Togo: { $patterns: [ 'TOGO', 'Togo' ], $value: 'TG' }
+  Tokelau: { $patterns: [ 'TOKELAU', 'Tokelau' ], $value: 'TK' }
+  Tonga: { $patterns: [ 'TONGA', 'Tonga' ], $value: 'TO' }
+  TrinidadAndTobago: { $patterns: [ 'TRINIDAD & TOBAGO', 'Trinidad & Tobago', 'TRINIDAD AND TOBAGO', 'Trinidad and Tobago' ], $value: 'TT' }
+  Tunisia: { $patterns: [ 'TUNISIA', 'Tunisia' ], $value: 'TN' }
+  Turkiye: { $patterns: [ 'TURKEY', 'Turkey', 'TURKIYE', 'Turkiye', 'TÜRKIYE', 'Türkiye' ], $value: 'TR' }
+  Turkmenistan: { $patterns: [ 'TURKMENISTAN', 'Turkmenistan' ], $value: 'TM' }
+  TurksAndCaicosIslands: { $patterns: [ 'TURKS & CAICOS ISLANDS', 'Turks & Caicos Islands', 'TURKS AND CAICOS ISLANDS', 'Turks and Caicos Islands' ], $value: 'TC' }
+  Tuvalu: { $patterns: [ 'TUVALU', 'Tuvalu' ], $value: 'TV' }
+  USOutlyingIslands: { $patterns: [
+    'U\.S\. OUTLYING ISLANDS', 'U\.S\. Outlying Islands', 'UNITED STATES MINOR OUTLYING ISLANDS',
+    'United States Minor Outlying Islands'
+  ], $value: 'UM' }
+  USVirginIslands: { $patterns: [
+    'U\.S\. VIRGIN ISLANDS', 'U\.S\. Virgin Islands', 'UNITED STATES VIRGIN ISLANDS',
+    'United States Virgin Islands'
+  ], $value: 'VI' }
+  Uganda: { $patterns: [ 'UGANDA', 'Uganda' ], $value: 'UG' }
+  Ukraine: { $patterns: [ 'UKRAINE', 'Ukraine' ], $value: 'UA' }
+  UnitedArabEmirates: { $patterns: [ 'UAE', 'UNITED ARAB EMIRATES', 'United Arab Emirates' ], $value: 'AE' }
+  UnitedKingdom: { $patterns: [
+    'BRITAIN', 'Britain', 'GREAT BRITAIN', 'Great Britain', 'UK', 'UNITED KINGDOM', 'United Kingdom',
+    'UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND',
+    'United Kingdom of Great Britain and Northern Ireland'
+  ], $value: 'GB' }
+  UnitedStates: { $patterns: [
+    'U\.S\.', 'U\.S\.A\.', 'UNITED STATES', 'United States', 'UNITED STATES OF AMERICA',
+    'United States of America', 'US', 'USA'
+  ], $value: 'US' }
+  Uruguay: { $patterns: [ 'URUGUAY', 'Uruguay' ], $value: 'UY' }
+  Uzbekistan: { $patterns: [ 'UZBEKISTAN', 'Uzbekistan' ], $value: 'UZ' }
+  Vanuatu: { $patterns: [ 'VANUATU', 'Vanuatu' ], $value: 'VU' }
+  VaticanCity: { $patterns: [ 'HOLY SEE', 'Holy See', 'VATICAN', 'Vatican', 'VATICAN CITY', 'Vatican City' ], $value: 'VA' }
+  Venezuela: { $patterns: [ 'BOLIVARIAN REPUBLIC OF VENEZUELA', 'Bolivarian Republic of Venezuela', 'VENEZUELA', 'Venezuela' ], $value: 'VE' }
+  Vietnam: { $patterns: [ 'VIET NAM', 'Viet Nam', 'VIETNAM', 'Vietnam' ], $value: 'VN' }
+  WallisAndFutuna: { $patterns: [ 'WALLIS & FUTUNA', 'Wallis & Futuna', 'WALLIS AND FUTUNA', 'Wallis and Futuna' ], $value: 'WF' }
+  WesternSahara: { $patterns: [ 'WESTERN SAHARA', 'Western Sahara' ], $value: 'EH' }
+  Yemen: { $patterns: [ 'YEMEN', 'Yemen' ], $value: 'YE' }
+  Zambia: { $patterns: [ 'ZAMBIA', 'Zambia' ], $value: 'ZM' }
+  Zimbabwe: { $patterns: [ 'ZIMBABWE', 'Zimbabwe' ], $value: 'ZW' }

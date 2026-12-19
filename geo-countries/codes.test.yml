@@ -1,0 +1,7 @@
+$imports: 'codes'
+
+codes:
+  input: 'Origin: UA. Destination: USA.'
+  output:
+    - !CountryCode::Ukraine 'UA'
+    - !CountryCode::UnitedStates 'US'

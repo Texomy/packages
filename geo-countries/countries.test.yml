@@ -1,0 +1,15 @@
+$imports: 'countries'
+
+names:
+  input: "Shipped from Côte d'Ivoire via the UK to UKRAINE, then Bosnia and Herzegovina and the United States of America."
+  output:
+    - !Country::CoteDIvoire 'CI'
+    - !Country::UnitedKingdom 'GB'
+    - !Country::Ukraine 'UA'
+    - !Country::BosniaAndHerzegovina 'BA'
+    - !Country::UnitedStates 'US'
+
+# Names match in their case, so the same words in lower case stay words.
+words in lower case:
+  input: 'We had turkey on china plates, and the chad fell out.'
+  output: []

@@ -1,0 +1,16 @@
+$imports: 'measures'
+
+kilograms_grouped:
+  input: '1,250 kg'
+  output:
+    - !Mass { amount: 1250, unit: 'kg' }
+
+pounds:
+  input: '300 lbs'
+  output:
+    - !Mass { amount: 300, unit: 'lb' }
+
+tonnes_fraction:
+  input: '2.5 t'
+  output:
+    - !Mass { amount: 2.5, unit: 't' }

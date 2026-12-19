@@ -1,0 +1,56 @@
+# USPS codes of the US states and the District of Columbia: TX, NY, DC. The value is the code. Two capital
+# letters also spell words and other abbreviations (IN, OR, MD, CO), so import this module where codes
+# are expected. A city with its state, see places.yml, reads the codes without this module.
+
+StateCode:
+  Alabama: { $patterns: 'AL', $value: 'AL' }
+  Alaska: { $patterns: 'AK', $value: 'AK' }
+  Arizona: { $patterns: 'AZ', $value: 'AZ' }
+  Arkansas: { $patterns: 'AR', $value: 'AR' }
+  California: { $patterns: 'CA', $value: 'CA' }
+  Colorado: { $patterns: 'CO', $value: 'CO' }
+  Connecticut: { $patterns: 'CT', $value: 'CT' }
+  Delaware: { $patterns: 'DE', $value: 'DE' }
+  DistrictOfColumbia: { $patterns: 'DC', $value: 'DC' }
+  Florida: { $patterns: 'FL', $value: 'FL' }
+  Georgia: { $patterns: 'GA', $value: 'GA' }
+  Hawaii: { $patterns: 'HI', $value: 'HI' }
+  Idaho: { $patterns: 'ID', $value: 'ID' }
+  Illinois: { $patterns: 'IL', $value: 'IL' }
+  Indiana: { $patterns: 'IN', $value: 'IN' }
+  Iowa: { $patterns: 'IA', $value: 'IA' }
+  Kansas: { $patterns: 'KS', $value: 'KS' }
+  Kentucky: { $patterns: 'KY', $value: 'KY' }
+  Louisiana: { $patterns: 'LA', $value: 'LA' }
+  Maine: { $patterns: 'ME', $value: 'ME' }
+  Maryland: { $patterns: 'MD', $value: 'MD' }
+  Massachusetts: { $patterns: 'MA', $value: 'MA' }
+  Michigan: { $patterns: 'MI', $value: 'MI' }
+  Minnesota: { $patterns: 'MN', $value: 'MN' }
+  Mississippi: { $patterns: 'MS', $value: 'MS' }
+  Missouri: { $patterns: 'MO', $value: 'MO' }
+  Montana: { $patterns: 'MT', $value: 'MT' }
+  Nebraska: { $patterns: 'NE', $value: 'NE' }
+  Nevada: { $patterns: 'NV', $value: 'NV' }
+  NewHampshire: { $patterns: 'NH', $value: 'NH' }
+  NewJersey: { $patterns: 'NJ', $value: 'NJ' }
+  NewMexico: { $patterns: 'NM', $value: 'NM' }
+  NewYork: { $patterns: 'NY', $value: 'NY' }
+  NorthCarolina: { $patterns: 'NC', $value: 'NC' }
+  NorthDakota: { $patterns: 'ND', $value: 'ND' }
+  Ohio: { $patterns: 'OH', $value: 'OH' }
+  Oklahoma: { $patterns: 'OK', $value: 'OK' }
+  Oregon: { $patterns: 'OR', $value: 'OR' }
+  Pennsylvania: { $patterns: 'PA', $value: 'PA' }
+  RhodeIsland: { $patterns: 'RI', $value: 'RI' }
+  SouthCarolina: { $patterns: 'SC', $value: 'SC' }
+  SouthDakota: { $patterns: 'SD', $value: 'SD' }
+  Tennessee: { $patterns: 'TN', $value: 'TN' }
+  Texas: { $patterns: 'TX', $value: 'TX' }
+  Utah: { $patterns: 'UT', $value: 'UT' }
+  Vermont: { $patterns: 'VT', $value: 'VT' }
+  Virginia: { $patterns: 'VA', $value: 'VA' }
+  Washington: { $patterns: 'WA', $value: 'WA' }
+  WestVirginia: { $patterns: 'WV', $value: 'WV' }
+  Wisconsin: { $patterns: 'WI', $value: 'WI' }
+  Wyoming: { $patterns: 'WY', $value: 'WY' }

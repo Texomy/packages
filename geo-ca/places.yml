@@ -1,0 +1,13 @@
+# A city with its province and an optional postal code: Toronto, ON M5V 3L9; Montréal, Québec; Halifax, NS B3H4R2.
+
+$imports: [ 'provinces', 'cities' ]
+
+Place:
+  $local:
+    Province:
+      Code:
+        $patterns: [ 'AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT' ]
+    PostalCode: '[A-Z]\d[A-Z] ?\d[A-Z]\d'
+  $fields: { city: City, province: Province, postalCode: PostalCode }
+  $patterns: '#{city}, #{province}( +#{postalCode})?'
+  $value: { city: '#{city}', province: '#{province}', postalCode: '[#{postalCode}]' }

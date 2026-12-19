@@ -1,0 +1,16 @@
+$imports: 'contacts'
+
+email_address:
+  input: 'jane.doe@example.com'
+  output:
+    - !EmailAddress 'jane.doe@example.com'
+
+phone_number:
+  input: '+44 20 7946 0958'
+  output:
+    - !PhoneNumber '+44 20 7946 0958'
+
+web_address:
+  input: 'https://example.com/jobs'
+  output:
+    - !WebAddress 'https://example.com/jobs'

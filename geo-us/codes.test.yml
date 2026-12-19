@@ -1,0 +1,8 @@
+$imports: 'codes'
+
+codes:
+  input: 'Licensed in TX, NY and DC.'
+  output:
+    - !StateCode::Texas 'TX'
+    - !StateCode::NewYork 'NY'
+    - !StateCode::DistrictOfColumbia 'DC'

@@ -1,0 +1,11 @@
+# Numbers with optional thousands separators and a fraction: 5,000.00, 48, 0.75. The value is the number.
+# Money, percentages and masses read their numbers on their own, so import this module where a bare number
+# is a fact, such as a quantity.
+
+Number:
+  $local: { Digits: '\d+' }
+  $fields:
+    groups: { $type: 'Digits[]', $separator: ',' }
+    fraction: Digits
+  $patterns: '#{groups}(\.#{fraction})?'
+  $value: { $decimal: '#{groups}[.#{fraction}]' }

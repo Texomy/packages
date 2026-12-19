@@ -1,0 +1,16 @@
+$imports: 'percents'
+
+sign:
+  input: '12.5%'
+  output:
+    - !Percent 12.5
+
+word:
+  input: '3 percent'
+  output:
+    - !Percent 3
+
+two_words:
+  input: '7 per cent'
+  output:
+    - !Percent 7

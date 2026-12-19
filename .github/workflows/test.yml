@@ -1,0 +1,29 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  # The texomy release the packages are tested with; raise it when the packages use newer syntax.
+  TEXOMY_VERSION: v1.0.0-rc.14
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install texomy
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/Texomy/texomy-releases/main/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Test the packages
+        run: |
+          for package in */texomy.json; do
+            folder=$(dirname "$package")
+            (cd "$folder" && texomy test . --root .)
+          done

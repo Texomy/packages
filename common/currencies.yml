@@ -1,0 +1,12 @@
+# Currencies by ISO code or sign: USD, US$, $, €, £. The value is the ISO 4217 code.
+
+Currency:
+  Usd: { $patterns: [ 'USD', 'US\$', '\$' ], $value: 'USD' }
+  Eur: { $patterns: [ 'EUR', '€' ], $value: 'EUR' }
+  Gbp: { $patterns: [ 'GBP', '£' ], $value: 'GBP' }
+  Jpy: { $patterns: [ 'JPY', '¥' ], $value: 'JPY' }
+  Chf: { $patterns: 'CHF', $value: 'CHF' }
+  Cny: { $patterns: [ 'CNY', 'RMB' ], $value: 'CNY' }
+  Cad: { $patterns: [ 'CAD', 'C\$', 'CA\$' ], $value: 'CAD' }
+  Aud: { $patterns: [ 'AUD', 'A\$' ], $value: 'AUD' }
+  Uah: { $patterns: [ 'UAH', '₴' ], $value: 'UAH' }

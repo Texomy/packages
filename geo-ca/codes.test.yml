@@ -1,0 +1,8 @@
+$imports: 'codes'
+
+codes:
+  input: 'Licensed in BC, QC and NU.'
+  output:
+    - !ProvinceCode::BritishColumbia 'BC'
+    - !ProvinceCode::Quebec 'QC'
+    - !ProvinceCode::Nunavut 'NU'

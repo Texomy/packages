@@ -1,0 +1,17 @@
+$imports: 'places'
+
+places:
+  input: |
+    Head office: 100 King St W, Toronto, ON M5X 1A9.
+    Branch: 800 Rue de la Gauchetière, Montréal, Québec H3B 2C4; depot in Halifax, NS.
+  output:
+    - !Place { city: 'Toronto', province: 'ON', postalCode: 'M5X 1A9' }
+    - !Place { city: 'Montréal', province: 'QC', postalCode: 'H3B 2C4' }
+    - !Place { city: 'Halifax', province: 'NS', postalCode: null }
+
+provinces:
+  input: 'Registered in Quebec, Ontario and BRITISH COLUMBIA.'
+  output:
+    - !Province::Quebec 'QC'
+    - !Province::Ontario 'ON'
+    - !Province::BritishColumbia 'BC'

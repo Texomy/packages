@@ -1,0 +1,44 @@
+# Amounts of money with their currency: USD 5,000.00, 3,230.00 EUR, -$45.00, ($120.00), $150 per day.
+
+$imports: 'currencies'
+
+Money:
+  $local:
+    Digits: '\d+'
+    Number:
+      $fields:
+        groups: { $type: 'Digits[]', $separator: ',' }
+        fraction: Digits
+      $patterns: '#{groups}(\.#{fraction})?'
+      $value: { $decimal: '#{groups}[.#{fraction}]' }
+  $fields: { amount: Number, currency: Currency }
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
+
+  # USD 5,000.00, $640.00, 3,230.00 EUR
+  Amount:
+    $patterns:
+      - '#{currency} ?#{amount}'
+      - '#{amount} ?#{currency}'
+
+  # -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero
+  Negative:
+    $patterns:
+      - '-#{currency} ?#{amount}'
+      - '#{currency} ?-#{amount}'
+      - '-#{amount} ?#{currency}'
+      - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
+    $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
+
+  # A price for one unit of time or work: USD 20/hour, $150 per day.
+  Rate:
+    $flags: [ CASE_INSENSITIVE ]
+    $local:
+      Unit:
+        Hour: { $patterns: [ 'hours?', 'hrs?', 'h' ], $value: 'hour' }
+        Day: { $patterns: [ 'days?', 'd' ], $value: 'day' }
+        Week: { $patterns: [ 'weeks?', 'wk' ], $value: 'week' }
+        Month: { $patterns: [ 'months?', 'mo' ], $value: 'month' }
+        Item: { $patterns: [ 'units?', 'items?', 'pcs', 'each', 'ea' ], $value: 'unit' }
+    $fields: { per: Unit }
+    $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
+    $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }

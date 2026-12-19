@@ -1,0 +1,55 @@
+# US states and the District of Columbia by name: Texas, NEW YORK. The value is the USPS code.
+# Two-letter codes such as TX are in codes.yml and, next to a city, in places.yml.
+
+State:
+  Alabama: { $patterns: [ 'ALABAMA', 'Alabama' ], $value: 'AL' }
+  Alaska: { $patterns: [ 'ALASKA', 'Alaska' ], $value: 'AK' }
+  Arizona: { $patterns: [ 'ARIZONA', 'Arizona' ], $value: 'AZ' }
+  Arkansas: { $patterns: [ 'ARKANSAS', 'Arkansas' ], $value: 'AR' }
+  California: { $patterns: [ 'CALIFORNIA', 'California' ], $value: 'CA' }
+  Colorado: { $patterns: [ 'COLORADO', 'Colorado' ], $value: 'CO' }
+  Connecticut: { $patterns: [ 'CONNECTICUT', 'Connecticut' ], $value: 'CT' }
+  Delaware: { $patterns: [ 'DELAWARE', 'Delaware' ], $value: 'DE' }
+  DistrictOfColumbia: { $patterns: [ 'DISTRICT OF COLUMBIA', 'District of Columbia' ], $value: 'DC' }
+  Florida: { $patterns: [ 'FLORIDA', 'Florida' ], $value: 'FL' }
+  Georgia: { $patterns: [ 'GEORGIA', 'Georgia' ], $value: 'GA' }
+  Hawaii: { $patterns: [ 'HAWAII', 'Hawaii' ], $value: 'HI' }
+  Idaho: { $patterns: [ 'IDAHO', 'Idaho' ], $value: 'ID' }
+  Illinois: { $patterns: [ 'ILLINOIS', 'Illinois' ], $value: 'IL' }
+  Indiana: { $patterns: [ 'INDIANA', 'Indiana' ], $value: 'IN' }
+  Iowa: { $patterns: [ 'IOWA', 'Iowa' ], $value: 'IA' }
+  Kansas: { $patterns: [ 'KANSAS', 'Kansas' ], $value: 'KS' }
+  Kentucky: { $patterns: [ 'KENTUCKY', 'Kentucky' ], $value: 'KY' }
+  Louisiana: { $patterns: [ 'LOUISIANA', 'Louisiana' ], $value: 'LA' }
+  Maine: { $patterns: [ 'MAINE', 'Maine' ], $value: 'ME' }
+  Maryland: { $patterns: [ 'MARYLAND', 'Maryland' ], $value: 'MD' }
+  Massachusetts: { $patterns: [ 'MASSACHUSETTS', 'Massachusetts' ], $value: 'MA' }
+  Michigan: { $patterns: [ 'MICHIGAN', 'Michigan' ], $value: 'MI' }
+  Minnesota: { $patterns: [ 'MINNESOTA', 'Minnesota' ], $value: 'MN' }
+  Mississippi: { $patterns: [ 'MISSISSIPPI', 'Mississippi' ], $value: 'MS' }
+  Missouri: { $patterns: [ 'MISSOURI', 'Missouri' ], $value: 'MO' }
+  Montana: { $patterns: [ 'MONTANA', 'Montana' ], $value: 'MT' }
+  Nebraska: { $patterns: [ 'NEBRASKA', 'Nebraska' ], $value: 'NE' }
+  Nevada: { $patterns: [ 'NEVADA', 'Nevada' ], $value: 'NV' }
+  NewHampshire: { $patterns: [ 'NEW HAMPSHIRE', 'New Hampshire' ], $value: 'NH' }
+  NewJersey: { $patterns: [ 'NEW JERSEY', 'New Jersey' ], $value: 'NJ' }
+  NewMexico: { $patterns: [ 'NEW MEXICO', 'New Mexico' ], $value: 'NM' }
+  NewYork: { $patterns: [ 'NEW YORK', 'New York' ], $value: 'NY' }
+  NorthCarolina: { $patterns: [ 'NORTH CAROLINA', 'North Carolina' ], $value: 'NC' }
+  NorthDakota: { $patterns: [ 'NORTH DAKOTA', 'North Dakota' ], $value: 'ND' }
+  Ohio: { $patterns: [ 'OHIO', 'Ohio' ], $value: 'OH' }
+  Oklahoma: { $patterns: [ 'OKLAHOMA', 'Oklahoma' ], $value: 'OK' }
+  Oregon: { $patterns: [ 'OREGON', 'Oregon' ], $value: 'OR' }
+  Pennsylvania: { $patterns: [ 'PENNSYLVANIA', 'Pennsylvania' ], $value: 'PA' }
+  RhodeIsland: { $patterns: [ 'RHODE ISLAND', 'Rhode Island' ], $value: 'RI' }
+  SouthCarolina: { $patterns: [ 'SOUTH CAROLINA', 'South Carolina' ], $value: 'SC' }
+  SouthDakota: { $patterns: [ 'SOUTH DAKOTA', 'South Dakota' ], $value: 'SD' }
+  Tennessee: { $patterns: [ 'TENNESSEE', 'Tennessee' ], $value: 'TN' }
+  Texas: { $patterns: [ 'TEXAS', 'Texas' ], $value: 'TX' }
+  Utah: { $patterns: [ 'UTAH', 'Utah' ], $value: 'UT' }
+  Vermont: { $patterns: [ 'VERMONT', 'Vermont' ], $value: 'VT' }
+  Virginia: { $patterns: [ 'VIRGINIA', 'Virginia' ], $value: 'VA' }
+  Washington: { $patterns: [ 'WASHINGTON', 'Washington' ], $value: 'WA' }
+  WestVirginia: { $patterns: [ 'WEST VIRGINIA', 'West Virginia' ], $value: 'WV' }
+  Wisconsin: { $patterns: [ 'WISCONSIN', 'Wisconsin' ], $value: 'WI' }
+  Wyoming: { $patterns: [ 'WYOMING', 'Wyoming' ], $value: 'WY' }

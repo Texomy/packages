@@ -1,0 +1,18 @@
+# Canada Post codes of the provinces and territories: ON, QC, BC. The value is the code. Two capital
+# letters also spell words and other abbreviations (ON, PE, NS), so import this module where codes are
+# expected. A city with its province, see places.yml, reads the codes without this module.
+
+ProvinceCode:
+  Alberta: { $patterns: 'AB', $value: 'AB' }
+  BritishColumbia: { $patterns: 'BC', $value: 'BC' }
+  Manitoba: { $patterns: 'MB', $value: 'MB' }
+  NewBrunswick: { $patterns: 'NB', $value: 'NB' }
+  NewfoundlandAndLabrador: { $patterns: 'NL', $value: 'NL' }
+  NorthwestTerritories: { $patterns: 'NT', $value: 'NT' }
+  NovaScotia: { $patterns: 'NS', $value: 'NS' }
+  Nunavut: { $patterns: 'NU', $value: 'NU' }
+  Ontario: { $patterns: 'ON', $value: 'ON' }
+  PrinceEdwardIsland: { $patterns: 'PE', $value: 'PE' }
+  Quebec: { $patterns: 'QC', $value: 'QC' }
+  Saskatchewan: { $patterns: 'SK', $value: 'SK' }
+  Yukon: { $patterns: 'YT', $value: 'YT' }

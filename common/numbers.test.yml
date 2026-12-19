@@ -1,0 +1,16 @@
+$imports: 'numbers'
+
+grouped_with_fraction:
+  input: '5,000.00'
+  output:
+    - !Number 5000.0
+
+whole:
+  input: '48'
+  output:
+    - !Number 48
+
+fraction:
+  input: '0.75'
+  output:
+    - !Number 0.75

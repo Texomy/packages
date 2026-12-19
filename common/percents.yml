@@ -1,0 +1,8 @@
+# Percentages: 12.5%, 3 percent, 7 per cent. The value is the number.
+
+Percent:
+  $flags: [ CASE_INSENSITIVE ]
+  $local: { Number: '\d+(\.\d+)?' }
+  $fields: { number: Number }
+  $patterns: '#{number} ?(%|percent|per cent)'
+  $value: { $decimal: '#{number}' }
