@@ -2,13 +2,13 @@
 
 $find: [ 'Currency' ]
 
-Currency:
-  Usd: { $patterns: [ 'USD', 'US\$', '\$' ], $value: 'USD' }
-  Eur: { $patterns: [ 'EUR', '€' ], $value: 'EUR' }
-  Gbp: { $patterns: [ 'GBP', '£' ], $value: 'GBP' }
-  Jpy: { $patterns: [ 'JPY', '¥' ], $value: 'JPY' }
-  Chf: { $patterns: 'CHF', $value: 'CHF' }
-  Cny: { $patterns: [ 'CNY', 'RMB' ], $value: 'CNY' }
-  Cad: { $patterns: [ 'CAD', 'C\$', 'CA\$' ], $value: 'CAD' }
-  Aud: { $patterns: [ 'AUD', 'A\$' ], $value: 'AUD' }
-  Uah: { $patterns: [ 'UAH', '₴' ], $value: 'UAH' }
+Currency: {}
+Currency::Usd: { $patterns: [ 'USD', 'US\$', '\$' ], $value: 'USD' }
+Currency::Eur: { $patterns: [ 'EUR', '€' ], $value: 'EUR' }
+Currency::Gbp: { $patterns: [ 'GBP', '£' ], $value: 'GBP' }
+Currency::Jpy: { $patterns: [ 'JPY', '¥' ], $value: 'JPY' }
+Currency::Chf: { $patterns: 'CHF', $value: 'CHF' }
+Currency::Cny: { $patterns: [ 'CNY', 'RMB' ], $value: 'CNY' }
+Currency::Cad: { $patterns: [ 'CAD', 'C\$', 'CA\$' ], $value: 'CAD' }
+Currency::Aud: { $patterns: [ 'AUD', 'A\$' ], $value: 'AUD' }
+Currency::Uah: { $patterns: [ 'UAH', '₴' ], $value: 'UAH' }

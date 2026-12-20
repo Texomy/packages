@@ -5,15 +5,16 @@ $imports: [ 'states', 'cities' ]
 $find: [ 'Place' ]
 
 Place:
-  $local:
-    State:
-      Code:
-        $patterns: [
-          'AK', 'AL', 'AR', 'AZ', 'CA', 'CO', 'CT', 'DC', 'DE', 'FL', 'GA', 'HI', 'IA', 'ID', 'IL', 'IN', 'KS',
-          'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV',
-          'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'
-        ]
-    Zip: '\d{5}(-\d{4})?'
   $fields: { city: City, state: State, zip: Zip }
   $patterns: '#{city}, #{state}( +#{zip})?'
   $value: { city: '#{city}', state: '#{state}', zip: '[#{zip}]' }
+
+  State: {}
+
+  State::Code:
+    $patterns: [
+      'AK', 'AL', 'AR', 'AZ', 'CA', 'CO', 'CT', 'DC', 'DE', 'FL', 'GA', 'HI', 'IA', 'ID', 'IL', 'IN', 'KS',
+      'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN', 'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV',
+      'NY', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'
+    ]
+  Zip: '\d{5}(-\d{4})?'

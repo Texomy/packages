@@ -7,34 +7,39 @@ Money:
   $fields: { amount: Number, currency: Currency }
   $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
 
-  # A price for one unit of time or work: USD 20/hour, $150 per day.
-  Rate:
-    $flags: [ CASE_INSENSITIVE ]
-    $fields: { per: RateUnit }
-    $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
-    $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
+# A price for one unit of time or work: USD 20/hour, $150 per day.
+Money::Rate:
+  $flags: [ CASE_INSENSITIVE ]
+  $fields: { per: RateUnit }
+  $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
 
-  # -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero. A hyphen after a digit, as in $45-$50,
-  # is not a minus.
-  Negative:
-    $patterns:
-      - '\B-#{currency} ?#{amount}'
-      - '#{currency} ?-#{amount}'
-      - '\B-#{amount} ?#{currency}'
-      - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
-    $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
+# -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero. A hyphen after a digit, as in $45-$50,
+# is not a minus.
+Money::Negative:
+  $patterns:
+    - '\B-#{currency} ?#{amount}'
+    - '#{currency} ?-#{amount}'
+    - '\B-#{amount} ?#{currency}'
+    - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
+  $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
 
-  # USD 5,000.00, $640.00, 3,230.00 EUR. In a column the symbol may stand at its left edge, away from the
-  # digits: £    189.95
-  Amount:
-    $patterns:
-      - '#{currency} *#{amount}'
-      - '#{amount} ?#{currency}'
+# USD 5,000.00, $640.00, 3,230.00 EUR. In a column the symbol may stand at its left edge, away from the
+# digits: £    189.95
+Money::Amount:
+  $patterns:
+    - '#{currency} *#{amount}'
+    - '#{amount} ?#{currency}'
 
 RateUnit:
   $flags: [ CASE_INSENSITIVE ]
-  Hour: { $patterns: [ 'hours?', 'hrs?', 'h' ], $value: 'hour' }
-  Day: { $patterns: [ 'days?', 'd' ], $value: 'day' }
-  Week: { $patterns: [ 'weeks?', 'wk' ], $value: 'week' }
-  Month: { $patterns: [ 'months?', 'mo' ], $value: 'month' }
-  Item: { $patterns: [ 'units?', 'items?', 'pcs', 'each', 'ea' ], $value: 'unit' }
+
+RateUnit::Hour: { $patterns: [ 'hours?', 'hrs?', 'h' ], $value: 'hour' }
+
+RateUnit::Day: { $patterns: [ 'days?', 'd' ], $value: 'day' }
+
+RateUnit::Week: { $patterns: [ 'weeks?', 'wk' ], $value: 'week' }
+
+RateUnit::Month: { $patterns: [ 'months?', 'mo' ], $value: 'month' }
+
+RateUnit::Item: { $patterns: [ 'units?', 'items?', 'pcs', 'each', 'ea' ], $value: 'unit' }

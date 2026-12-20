@@ -3,17 +3,17 @@
 
 $find: [ 'Province' ]
 
-Province:
-  Alberta: { $patterns: [ 'ALBERTA', 'Alberta' ], $value: 'AB' }
-  BritishColumbia: { $patterns: [ 'BRITISH COLUMBIA', 'British Columbia' ], $value: 'BC' }
-  Manitoba: { $patterns: [ 'MANITOBA', 'Manitoba' ], $value: 'MB' }
-  NewBrunswick: { $patterns: [ 'NEW BRUNSWICK', 'New Brunswick' ], $value: 'NB' }
-  NewfoundlandAndLabrador: { $patterns: [ 'NEWFOUNDLAND AND LABRADOR', 'NEWFOUNDLAND', 'Newfoundland and Labrador', 'Newfoundland' ], $value: 'NL' }
-  NorthwestTerritories: { $patterns: [ 'NORTHWEST TERRITORIES', 'Northwest Territories' ], $value: 'NT' }
-  NovaScotia: { $patterns: [ 'NOVA SCOTIA', 'Nova Scotia' ], $value: 'NS' }
-  Nunavut: { $patterns: [ 'NUNAVUT', 'Nunavut' ], $value: 'NU' }
-  Ontario: { $patterns: [ 'ONTARIO', 'Ontario' ], $value: 'ON' }
-  PrinceEdwardIsland: { $patterns: [ 'PRINCE EDWARD ISLAND', 'Prince Edward Island' ], $value: 'PE' }
-  Quebec: { $patterns: [ 'QUEBEC', 'Quebec', 'QUÉBEC', 'Québec' ], $value: 'QC' }
-  Saskatchewan: { $patterns: [ 'SASKATCHEWAN', 'Saskatchewan' ], $value: 'SK' }
-  Yukon: { $patterns: [ 'YUKON TERRITORY', 'YUKON', 'Yukon Territory', 'Yukon' ], $value: 'YT' }
+Province: {}
+Province::Alberta: { $patterns: [ 'ALBERTA', 'Alberta' ], $value: 'AB' }
+Province::BritishColumbia: { $patterns: [ 'BRITISH COLUMBIA', 'British Columbia' ], $value: 'BC' }
+Province::Manitoba: { $patterns: [ 'MANITOBA', 'Manitoba' ], $value: 'MB' }
+Province::NewBrunswick: { $patterns: [ 'NEW BRUNSWICK', 'New Brunswick' ], $value: 'NB' }
+Province::NewfoundlandAndLabrador: { $patterns: [ 'NEWFOUNDLAND AND LABRADOR', 'NEWFOUNDLAND', 'Newfoundland and Labrador', 'Newfoundland' ], $value: 'NL' }
+Province::NorthwestTerritories: { $patterns: [ 'NORTHWEST TERRITORIES', 'Northwest Territories' ], $value: 'NT' }
+Province::NovaScotia: { $patterns: [ 'NOVA SCOTIA', 'Nova Scotia' ], $value: 'NS' }
+Province::Nunavut: { $patterns: [ 'NUNAVUT', 'Nunavut' ], $value: 'NU' }
+Province::Ontario: { $patterns: [ 'ONTARIO', 'Ontario' ], $value: 'ON' }
+Province::PrinceEdwardIsland: { $patterns: [ 'PRINCE EDWARD ISLAND', 'Prince Edward Island' ], $value: 'PE' }
+Province::Quebec: { $patterns: [ 'QUEBEC', 'Quebec', 'QUÉBEC', 'Québec' ], $value: 'QC' }
+Province::Saskatchewan: { $patterns: [ 'SASKATCHEWAN', 'Saskatchewan' ], $value: 'SK' }
+Province::Yukon: { $patterns: [ 'YUKON TERRITORY', 'YUKON', 'Yukon Territory', 'Yukon' ], $value: 'YT' }

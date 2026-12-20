@@ -5,11 +5,12 @@ $imports: [ 'provinces', 'cities' ]
 $find: [ 'Place' ]
 
 Place:
-  $local:
-    Province:
-      Code:
-        $patterns: [ 'AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT' ]
-    PostalCode: '[A-Z]\d[A-Z] ?\d[A-Z]\d'
   $fields: { city: City, province: Province, postalCode: PostalCode }
   $patterns: '#{city}, #{province}( +#{postalCode})?'
   $value: { city: '#{city}', province: '#{province}', postalCode: '[#{postalCode}]' }
+
+  Province: {}
+
+  Province::Code:
+    $patterns: [ 'AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT' ]
+  PostalCode: '[A-Z]\d[A-Z] ?\d[A-Z]\d'

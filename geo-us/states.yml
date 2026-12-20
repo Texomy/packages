@@ -3,55 +3,55 @@
 
 $find: [ 'State' ]
 
-State:
-  Alabama: { $patterns: [ 'ALABAMA', 'Alabama' ], $value: 'AL' }
-  Alaska: { $patterns: [ 'ALASKA', 'Alaska' ], $value: 'AK' }
-  Arizona: { $patterns: [ 'ARIZONA', 'Arizona' ], $value: 'AZ' }
-  Arkansas: { $patterns: [ 'ARKANSAS', 'Arkansas' ], $value: 'AR' }
-  California: { $patterns: [ 'CALIFORNIA', 'California' ], $value: 'CA' }
-  Colorado: { $patterns: [ 'COLORADO', 'Colorado' ], $value: 'CO' }
-  Connecticut: { $patterns: [ 'CONNECTICUT', 'Connecticut' ], $value: 'CT' }
-  Delaware: { $patterns: [ 'DELAWARE', 'Delaware' ], $value: 'DE' }
-  DistrictOfColumbia: { $patterns: [ 'DISTRICT OF COLUMBIA', 'District of Columbia' ], $value: 'DC' }
-  Florida: { $patterns: [ 'FLORIDA', 'Florida' ], $value: 'FL' }
-  Georgia: { $patterns: [ 'GEORGIA', 'Georgia' ], $value: 'GA' }
-  Hawaii: { $patterns: [ 'HAWAII', 'Hawaii' ], $value: 'HI' }
-  Idaho: { $patterns: [ 'IDAHO', 'Idaho' ], $value: 'ID' }
-  Illinois: { $patterns: [ 'ILLINOIS', 'Illinois' ], $value: 'IL' }
-  Indiana: { $patterns: [ 'INDIANA', 'Indiana' ], $value: 'IN' }
-  Iowa: { $patterns: [ 'IOWA', 'Iowa' ], $value: 'IA' }
-  Kansas: { $patterns: [ 'KANSAS', 'Kansas' ], $value: 'KS' }
-  Kentucky: { $patterns: [ 'KENTUCKY', 'Kentucky' ], $value: 'KY' }
-  Louisiana: { $patterns: [ 'LOUISIANA', 'Louisiana' ], $value: 'LA' }
-  Maine: { $patterns: [ 'MAINE', 'Maine' ], $value: 'ME' }
-  Maryland: { $patterns: [ 'MARYLAND', 'Maryland' ], $value: 'MD' }
-  Massachusetts: { $patterns: [ 'MASSACHUSETTS', 'Massachusetts' ], $value: 'MA' }
-  Michigan: { $patterns: [ 'MICHIGAN', 'Michigan' ], $value: 'MI' }
-  Minnesota: { $patterns: [ 'MINNESOTA', 'Minnesota' ], $value: 'MN' }
-  Mississippi: { $patterns: [ 'MISSISSIPPI', 'Mississippi' ], $value: 'MS' }
-  Missouri: { $patterns: [ 'MISSOURI', 'Missouri' ], $value: 'MO' }
-  Montana: { $patterns: [ 'MONTANA', 'Montana' ], $value: 'MT' }
-  Nebraska: { $patterns: [ 'NEBRASKA', 'Nebraska' ], $value: 'NE' }
-  Nevada: { $patterns: [ 'NEVADA', 'Nevada' ], $value: 'NV' }
-  NewHampshire: { $patterns: [ 'NEW HAMPSHIRE', 'New Hampshire' ], $value: 'NH' }
-  NewJersey: { $patterns: [ 'NEW JERSEY', 'New Jersey' ], $value: 'NJ' }
-  NewMexico: { $patterns: [ 'NEW MEXICO', 'New Mexico' ], $value: 'NM' }
-  NewYork: { $patterns: [ 'NEW YORK', 'New York' ], $value: 'NY' }
-  NorthCarolina: { $patterns: [ 'NORTH CAROLINA', 'North Carolina' ], $value: 'NC' }
-  NorthDakota: { $patterns: [ 'NORTH DAKOTA', 'North Dakota' ], $value: 'ND' }
-  Ohio: { $patterns: [ 'OHIO', 'Ohio' ], $value: 'OH' }
-  Oklahoma: { $patterns: [ 'OKLAHOMA', 'Oklahoma' ], $value: 'OK' }
-  Oregon: { $patterns: [ 'OREGON', 'Oregon' ], $value: 'OR' }
-  Pennsylvania: { $patterns: [ 'PENNSYLVANIA', 'Pennsylvania' ], $value: 'PA' }
-  RhodeIsland: { $patterns: [ 'RHODE ISLAND', 'Rhode Island' ], $value: 'RI' }
-  SouthCarolina: { $patterns: [ 'SOUTH CAROLINA', 'South Carolina' ], $value: 'SC' }
-  SouthDakota: { $patterns: [ 'SOUTH DAKOTA', 'South Dakota' ], $value: 'SD' }
-  Tennessee: { $patterns: [ 'TENNESSEE', 'Tennessee' ], $value: 'TN' }
-  Texas: { $patterns: [ 'TEXAS', 'Texas' ], $value: 'TX' }
-  Utah: { $patterns: [ 'UTAH', 'Utah' ], $value: 'UT' }
-  Vermont: { $patterns: [ 'VERMONT', 'Vermont' ], $value: 'VT' }
-  Virginia: { $patterns: [ 'VIRGINIA', 'Virginia' ], $value: 'VA' }
-  Washington: { $patterns: [ 'WASHINGTON', 'Washington' ], $value: 'WA' }
-  WestVirginia: { $patterns: [ 'WEST VIRGINIA', 'West Virginia' ], $value: 'WV' }
-  Wisconsin: { $patterns: [ 'WISCONSIN', 'Wisconsin' ], $value: 'WI' }
-  Wyoming: { $patterns: [ 'WYOMING', 'Wyoming' ], $value: 'WY' }
+State: {}
+State::Alabama: { $patterns: [ 'ALABAMA', 'Alabama' ], $value: 'AL' }
+State::Alaska: { $patterns: [ 'ALASKA', 'Alaska' ], $value: 'AK' }
+State::Arizona: { $patterns: [ 'ARIZONA', 'Arizona' ], $value: 'AZ' }
+State::Arkansas: { $patterns: [ 'ARKANSAS', 'Arkansas' ], $value: 'AR' }
+State::California: { $patterns: [ 'CALIFORNIA', 'California' ], $value: 'CA' }
+State::Colorado: { $patterns: [ 'COLORADO', 'Colorado' ], $value: 'CO' }
+State::Connecticut: { $patterns: [ 'CONNECTICUT', 'Connecticut' ], $value: 'CT' }
+State::Delaware: { $patterns: [ 'DELAWARE', 'Delaware' ], $value: 'DE' }
+State::DistrictOfColumbia: { $patterns: [ 'DISTRICT OF COLUMBIA', 'District of Columbia' ], $value: 'DC' }
+State::Florida: { $patterns: [ 'FLORIDA', 'Florida' ], $value: 'FL' }
+State::Georgia: { $patterns: [ 'GEORGIA', 'Georgia' ], $value: 'GA' }
+State::Hawaii: { $patterns: [ 'HAWAII', 'Hawaii' ], $value: 'HI' }
+State::Idaho: { $patterns: [ 'IDAHO', 'Idaho' ], $value: 'ID' }
+State::Illinois: { $patterns: [ 'ILLINOIS', 'Illinois' ], $value: 'IL' }
+State::Indiana: { $patterns: [ 'INDIANA', 'Indiana' ], $value: 'IN' }
+State::Iowa: { $patterns: [ 'IOWA', 'Iowa' ], $value: 'IA' }
+State::Kansas: { $patterns: [ 'KANSAS', 'Kansas' ], $value: 'KS' }
+State::Kentucky: { $patterns: [ 'KENTUCKY', 'Kentucky' ], $value: 'KY' }
+State::Louisiana: { $patterns: [ 'LOUISIANA', 'Louisiana' ], $value: 'LA' }
+State::Maine: { $patterns: [ 'MAINE', 'Maine' ], $value: 'ME' }
+State::Maryland: { $patterns: [ 'MARYLAND', 'Maryland' ], $value: 'MD' }
+State::Massachusetts: { $patterns: [ 'MASSACHUSETTS', 'Massachusetts' ], $value: 'MA' }
+State::Michigan: { $patterns: [ 'MICHIGAN', 'Michigan' ], $value: 'MI' }
+State::Minnesota: { $patterns: [ 'MINNESOTA', 'Minnesota' ], $value: 'MN' }
+State::Mississippi: { $patterns: [ 'MISSISSIPPI', 'Mississippi' ], $value: 'MS' }
+State::Missouri: { $patterns: [ 'MISSOURI', 'Missouri' ], $value: 'MO' }
+State::Montana: { $patterns: [ 'MONTANA', 'Montana' ], $value: 'MT' }
+State::Nebraska: { $patterns: [ 'NEBRASKA', 'Nebraska' ], $value: 'NE' }
+State::Nevada: { $patterns: [ 'NEVADA', 'Nevada' ], $value: 'NV' }
+State::NewHampshire: { $patterns: [ 'NEW HAMPSHIRE', 'New Hampshire' ], $value: 'NH' }
+State::NewJersey: { $patterns: [ 'NEW JERSEY', 'New Jersey' ], $value: 'NJ' }
+State::NewMexico: { $patterns: [ 'NEW MEXICO', 'New Mexico' ], $value: 'NM' }
+State::NewYork: { $patterns: [ 'NEW YORK', 'New York' ], $value: 'NY' }
+State::NorthCarolina: { $patterns: [ 'NORTH CAROLINA', 'North Carolina' ], $value: 'NC' }
+State::NorthDakota: { $patterns: [ 'NORTH DAKOTA', 'North Dakota' ], $value: 'ND' }
+State::Ohio: { $patterns: [ 'OHIO', 'Ohio' ], $value: 'OH' }
+State::Oklahoma: { $patterns: [ 'OKLAHOMA', 'Oklahoma' ], $value: 'OK' }
+State::Oregon: { $patterns: [ 'OREGON', 'Oregon' ], $value: 'OR' }
+State::Pennsylvania: { $patterns: [ 'PENNSYLVANIA', 'Pennsylvania' ], $value: 'PA' }
+State::RhodeIsland: { $patterns: [ 'RHODE ISLAND', 'Rhode Island' ], $value: 'RI' }
+State::SouthCarolina: { $patterns: [ 'SOUTH CAROLINA', 'South Carolina' ], $value: 'SC' }
+State::SouthDakota: { $patterns: [ 'SOUTH DAKOTA', 'South Dakota' ], $value: 'SD' }
+State::Tennessee: { $patterns: [ 'TENNESSEE', 'Tennessee' ], $value: 'TN' }
+State::Texas: { $patterns: [ 'TEXAS', 'Texas' ], $value: 'TX' }
+State::Utah: { $patterns: [ 'UTAH', 'Utah' ], $value: 'UT' }
+State::Vermont: { $patterns: [ 'VERMONT', 'Vermont' ], $value: 'VT' }
+State::Virginia: { $patterns: [ 'VIRGINIA', 'Virginia' ], $value: 'VA' }
+State::Washington: { $patterns: [ 'WASHINGTON', 'Washington' ], $value: 'WA' }
+State::WestVirginia: { $patterns: [ 'WEST VIRGINIA', 'West Virginia' ], $value: 'WV' }
+State::Wisconsin: { $patterns: [ 'WISCONSIN', 'Wisconsin' ], $value: 'WI' }
+State::Wyoming: { $patterns: [ 'WYOMING', 'Wyoming' ], $value: 'WY' }

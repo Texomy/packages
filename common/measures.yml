@@ -2,25 +2,25 @@
 
 $find: [ 'Mass', 'MassUnit' ]
 
-MassUnit:
-  Kilogram: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'kgs?', 'kilograms?', 'kilos?' ], $value: 'kg' }
-  Gram: { $patterns: [ 'g', '[Gg]rams?' ], $value: 'g' }
-  Pound: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'lbs?', 'pounds?' ], $value: 'lb' }
-  Tonne: { $patterns: [ 't', '[Tt]onnes?', '[Mm]etric [Tt]ons?' ], $value: 't' }
+MassUnit: {}
+MassUnit::Kilogram: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'kgs?', 'kilograms?', 'kilos?' ], $value: 'kg' }
+MassUnit::Gram: { $patterns: [ 'g', '[Gg]rams?' ], $value: 'g' }
+MassUnit::Pound: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'lbs?', 'pounds?' ], $value: 'lb' }
+MassUnit::Tonne: { $patterns: [ 't', '[Tt]onnes?', '[Mm]etric [Tt]ons?' ], $value: 't' }
 
 Mass:
-  $local:
-    Digits: '\d+'
-    Head: '\d{1,3}'
-    Group: '\d{3}'
-    Number:
-      $fields:
-        whole: Digits
-        head: Head
-        groups: { $type: 'Group[]', $separator: ',' }
-        fraction: Digits
-      $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
-      $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
   $fields: { amount: Number, unit: MassUnit }
   $patterns: '#{amount} ?#{unit}'
   $value: { amount: { $decimal: '#{amount}' }, unit: '#{unit}' }
+
+  Digits: '\d+'
+  Head: '\d{1,3}'
+  Group: '\d{3}'
+  Number:
+    $fields:
+      whole: Digits
+      head: Head
+      groups: { $type: 'Group[]', $separator: ',' }
+      fraction: Digits
+    $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
+    $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }

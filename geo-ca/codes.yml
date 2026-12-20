@@ -4,17 +4,17 @@
 
 $find: [ 'ProvinceCode' ]
 
-ProvinceCode:
-  Alberta: { $patterns: 'AB', $value: 'AB' }
-  BritishColumbia: { $patterns: 'BC', $value: 'BC' }
-  Manitoba: { $patterns: 'MB', $value: 'MB' }
-  NewBrunswick: { $patterns: 'NB', $value: 'NB' }
-  NewfoundlandAndLabrador: { $patterns: 'NL', $value: 'NL' }
-  NorthwestTerritories: { $patterns: 'NT', $value: 'NT' }
-  NovaScotia: { $patterns: 'NS', $value: 'NS' }
-  Nunavut: { $patterns: 'NU', $value: 'NU' }
-  Ontario: { $patterns: 'ON', $value: 'ON' }
-  PrinceEdwardIsland: { $patterns: 'PE', $value: 'PE' }
-  Quebec: { $patterns: 'QC', $value: 'QC' }
-  Saskatchewan: { $patterns: 'SK', $value: 'SK' }
-  Yukon: { $patterns: 'YT', $value: 'YT' }
+ProvinceCode: {}
+ProvinceCode::Alberta: { $patterns: 'AB', $value: 'AB' }
+ProvinceCode::BritishColumbia: { $patterns: 'BC', $value: 'BC' }
+ProvinceCode::Manitoba: { $patterns: 'MB', $value: 'MB' }
+ProvinceCode::NewBrunswick: { $patterns: 'NB', $value: 'NB' }
+ProvinceCode::NewfoundlandAndLabrador: { $patterns: 'NL', $value: 'NL' }
+ProvinceCode::NorthwestTerritories: { $patterns: 'NT', $value: 'NT' }
+ProvinceCode::NovaScotia: { $patterns: 'NS', $value: 'NS' }
+ProvinceCode::Nunavut: { $patterns: 'NU', $value: 'NU' }
+ProvinceCode::Ontario: { $patterns: 'ON', $value: 'ON' }
+ProvinceCode::PrinceEdwardIsland: { $patterns: 'PE', $value: 'PE' }
+ProvinceCode::Quebec: { $patterns: 'QC', $value: 'QC' }
+ProvinceCode::Saskatchewan: { $patterns: 'SK', $value: 'SK' }
+ProvinceCode::Yukon: { $patterns: 'YT', $value: 'YT' }

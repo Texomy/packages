@@ -3,253 +3,253 @@
 
 $find: [ 'CountryCode' ]
 
-CountryCode:
-  Afghanistan: { $patterns: [ 'AF', 'AFG' ], $value: 'AF' }
-  AlandIslands: { $patterns: [ 'AX', 'ALA' ], $value: 'AX' }
-  Albania: { $patterns: [ 'AL', 'ALB' ], $value: 'AL' }
-  Algeria: { $patterns: [ 'DZ', 'DZA' ], $value: 'DZ' }
-  AmericanSamoa: { $patterns: [ 'AS', 'ASM' ], $value: 'AS' }
-  Andorra: { $patterns: [ 'AD', 'AND' ], $value: 'AD' }
-  Angola: { $patterns: [ 'AO', 'AGO' ], $value: 'AO' }
-  Anguilla: { $patterns: [ 'AI', 'AIA' ], $value: 'AI' }
-  Antarctica: { $patterns: [ 'AQ', 'ATA' ], $value: 'AQ' }
-  AntiguaAndBarbuda: { $patterns: [ 'AG', 'ATG' ], $value: 'AG' }
-  Argentina: { $patterns: [ 'AR', 'ARG' ], $value: 'AR' }
-  Armenia: { $patterns: [ 'AM', 'ARM' ], $value: 'AM' }
-  Aruba: { $patterns: [ 'AW', 'ABW' ], $value: 'AW' }
-  Australia: { $patterns: [ 'AU', 'AUS' ], $value: 'AU' }
-  Austria: { $patterns: [ 'AT', 'AUT' ], $value: 'AT' }
-  Azerbaijan: { $patterns: [ 'AZ', 'AZE' ], $value: 'AZ' }
-  Bahamas: { $patterns: [ 'BS', 'BHS' ], $value: 'BS' }
-  Bahrain: { $patterns: [ 'BH', 'BHR' ], $value: 'BH' }
-  Bangladesh: { $patterns: [ 'BD', 'BGD' ], $value: 'BD' }
-  Barbados: { $patterns: [ 'BB', 'BRB' ], $value: 'BB' }
-  Belarus: { $patterns: [ 'BY', 'BLR' ], $value: 'BY' }
-  Belgium: { $patterns: [ 'BE', 'BEL' ], $value: 'BE' }
-  Belize: { $patterns: [ 'BZ', 'BLZ' ], $value: 'BZ' }
-  Benin: { $patterns: [ 'BJ', 'BEN' ], $value: 'BJ' }
-  Bermuda: { $patterns: [ 'BM', 'BMU' ], $value: 'BM' }
-  Bhutan: { $patterns: [ 'BT', 'BTN' ], $value: 'BT' }
-  Bolivia: { $patterns: [ 'BO', 'BOL' ], $value: 'BO' }
-  BosniaAndHerzegovina: { $patterns: [ 'BA', 'BIH' ], $value: 'BA' }
-  Botswana: { $patterns: [ 'BW', 'BWA' ], $value: 'BW' }
-  BouvetIsland: { $patterns: [ 'BV', 'BVT' ], $value: 'BV' }
-  Brazil: { $patterns: [ 'BR', 'BRA' ], $value: 'BR' }
-  BritishIndianOceanTerritory: { $patterns: [ 'IO', 'IOT' ], $value: 'IO' }
-  BritishVirginIslands: { $patterns: [ 'VG', 'VGB' ], $value: 'VG' }
-  Brunei: { $patterns: [ 'BN', 'BRN' ], $value: 'BN' }
-  Bulgaria: { $patterns: [ 'BG', 'BGR' ], $value: 'BG' }
-  BurkinaFaso: { $patterns: [ 'BF', 'BFA' ], $value: 'BF' }
-  Burundi: { $patterns: [ 'BI', 'BDI' ], $value: 'BI' }
-  Cambodia: { $patterns: [ 'KH', 'KHM' ], $value: 'KH' }
-  Cameroon: { $patterns: [ 'CM', 'CMR' ], $value: 'CM' }
-  Canada: { $patterns: [ 'CA', 'CAN' ], $value: 'CA' }
-  CapeVerde: { $patterns: [ 'CV', 'CPV' ], $value: 'CV' }
-  CaribbeanNetherlands: { $patterns: [ 'BQ', 'BES' ], $value: 'BQ' }
-  CaymanIslands: { $patterns: [ 'KY', 'CYM' ], $value: 'KY' }
-  CentralAfricanRepublic: { $patterns: [ 'CF', 'CAF' ], $value: 'CF' }
-  Chad: { $patterns: [ 'TD', 'TCD' ], $value: 'TD' }
-  Chile: { $patterns: [ 'CL', 'CHL' ], $value: 'CL' }
-  China: { $patterns: [ 'CN', 'CHN' ], $value: 'CN' }
-  ChristmasIsland: { $patterns: [ 'CX', 'CXR' ], $value: 'CX' }
-  CocosIslands: { $patterns: [ 'CC', 'CCK' ], $value: 'CC' }
-  Colombia: { $patterns: [ 'CO', 'COL' ], $value: 'CO' }
-  Comoros: { $patterns: [ 'KM', 'COM' ], $value: 'KM' }
-  CongoBrazzaville: { $patterns: [ 'CG', 'COG' ], $value: 'CG' }
-  CongoKinshasa: { $patterns: [ 'CD', 'COD' ], $value: 'CD' }
-  CookIslands: { $patterns: [ 'CK', 'COK' ], $value: 'CK' }
-  CostaRica: { $patterns: [ 'CR', 'CRI' ], $value: 'CR' }
-  CoteDIvoire: { $patterns: [ 'CI', 'CIV' ], $value: 'CI' }
-  Croatia: { $patterns: [ 'HR', 'HRV' ], $value: 'HR' }
-  Cuba: { $patterns: [ 'CU', 'CUB' ], $value: 'CU' }
-  Curacao: { $patterns: [ 'CW', 'CUW' ], $value: 'CW' }
-  Cyprus: { $patterns: [ 'CY', 'CYP' ], $value: 'CY' }
-  Czechia: { $patterns: [ 'CZ', 'CZE' ], $value: 'CZ' }
-  Denmark: { $patterns: [ 'DK', 'DNK' ], $value: 'DK' }
-  Djibouti: { $patterns: [ 'DJ', 'DJI' ], $value: 'DJ' }
-  Dominica: { $patterns: [ 'DM', 'DMA' ], $value: 'DM' }
-  DominicanRepublic: { $patterns: [ 'DO', 'DOM' ], $value: 'DO' }
-  Ecuador: { $patterns: [ 'EC', 'ECU' ], $value: 'EC' }
-  Egypt: { $patterns: [ 'EG', 'EGY' ], $value: 'EG' }
-  ElSalvador: { $patterns: [ 'SV', 'SLV' ], $value: 'SV' }
-  EquatorialGuinea: { $patterns: [ 'GQ', 'GNQ' ], $value: 'GQ' }
-  Eritrea: { $patterns: [ 'ER', 'ERI' ], $value: 'ER' }
-  Estonia: { $patterns: [ 'EE', 'EST' ], $value: 'EE' }
-  Eswatini: { $patterns: [ 'SZ', 'SWZ' ], $value: 'SZ' }
-  Ethiopia: { $patterns: [ 'ET', 'ETH' ], $value: 'ET' }
-  FalklandIslands: { $patterns: [ 'FK', 'FLK' ], $value: 'FK' }
-  FaroeIslands: { $patterns: [ 'FO', 'FRO' ], $value: 'FO' }
-  Fiji: { $patterns: [ 'FJ', 'FJI' ], $value: 'FJ' }
-  Finland: { $patterns: [ 'FI', 'FIN' ], $value: 'FI' }
-  France: { $patterns: [ 'FR', 'FRA' ], $value: 'FR' }
-  FrenchGuiana: { $patterns: [ 'GF', 'GUF' ], $value: 'GF' }
-  FrenchPolynesia: { $patterns: [ 'PF', 'PYF' ], $value: 'PF' }
-  FrenchSouthernAndAntarcticLands: { $patterns: [ 'TF', 'ATF' ], $value: 'TF' }
-  Gabon: { $patterns: [ 'GA', 'GAB' ], $value: 'GA' }
-  Gambia: { $patterns: [ 'GM', 'GMB' ], $value: 'GM' }
-  Georgia: { $patterns: [ 'GE', 'GEO' ], $value: 'GE' }
-  Germany: { $patterns: [ 'DE', 'DEU' ], $value: 'DE' }
-  Ghana: { $patterns: [ 'GH', 'GHA' ], $value: 'GH' }
-  Gibraltar: { $patterns: [ 'GI', 'GIB' ], $value: 'GI' }
-  Greece: { $patterns: [ 'GR', 'GRC' ], $value: 'GR' }
-  Greenland: { $patterns: [ 'GL', 'GRL' ], $value: 'GL' }
-  Grenada: { $patterns: [ 'GD', 'GRD' ], $value: 'GD' }
-  Guadeloupe: { $patterns: [ 'GP', 'GLP' ], $value: 'GP' }
-  Guam: { $patterns: [ 'GU', 'GUM' ], $value: 'GU' }
-  Guatemala: { $patterns: [ 'GT', 'GTM' ], $value: 'GT' }
-  Guernsey: { $patterns: [ 'GG', 'GGY' ], $value: 'GG' }
-  Guinea: { $patterns: [ 'GN', 'GIN' ], $value: 'GN' }
-  GuineaBissau: { $patterns: [ 'GW', 'GNB' ], $value: 'GW' }
-  Guyana: { $patterns: [ 'GY', 'GUY' ], $value: 'GY' }
-  Haiti: { $patterns: [ 'HT', 'HTI' ], $value: 'HT' }
-  HeardIslandAndMcDonaldIslands: { $patterns: [ 'HM', 'HMD' ], $value: 'HM' }
-  Honduras: { $patterns: [ 'HN', 'HND' ], $value: 'HN' }
-  HongKong: { $patterns: [ 'HK', 'HKG' ], $value: 'HK' }
-  Hungary: { $patterns: [ 'HU', 'HUN' ], $value: 'HU' }
-  Iceland: { $patterns: [ 'IS', 'ISL' ], $value: 'IS' }
-  India: { $patterns: [ 'IN', 'IND' ], $value: 'IN' }
-  Indonesia: { $patterns: [ 'ID', 'IDN' ], $value: 'ID' }
-  Iran: { $patterns: [ 'IR', 'IRN' ], $value: 'IR' }
-  Iraq: { $patterns: [ 'IQ', 'IRQ' ], $value: 'IQ' }
-  Ireland: { $patterns: [ 'IE', 'IRL' ], $value: 'IE' }
-  IsleOfMan: { $patterns: [ 'IM', 'IMN' ], $value: 'IM' }
-  Israel: { $patterns: [ 'IL', 'ISR' ], $value: 'IL' }
-  Italy: { $patterns: [ 'IT', 'ITA' ], $value: 'IT' }
-  Jamaica: { $patterns: [ 'JM', 'JAM' ], $value: 'JM' }
-  Japan: { $patterns: [ 'JP', 'JPN' ], $value: 'JP' }
-  Jersey: { $patterns: [ 'JE', 'JEY' ], $value: 'JE' }
-  Jordan: { $patterns: [ 'JO', 'JOR' ], $value: 'JO' }
-  Kazakhstan: { $patterns: [ 'KZ', 'KAZ' ], $value: 'KZ' }
-  Kenya: { $patterns: [ 'KE', 'KEN' ], $value: 'KE' }
-  Kiribati: { $patterns: [ 'KI', 'KIR' ], $value: 'KI' }
-  Kuwait: { $patterns: [ 'KW', 'KWT' ], $value: 'KW' }
-  Kyrgyzstan: { $patterns: [ 'KG', 'KGZ' ], $value: 'KG' }
-  Laos: { $patterns: [ 'LA', 'LAO' ], $value: 'LA' }
-  Latvia: { $patterns: [ 'LV', 'LVA' ], $value: 'LV' }
-  Lebanon: { $patterns: [ 'LB', 'LBN' ], $value: 'LB' }
-  Lesotho: { $patterns: [ 'LS', 'LSO' ], $value: 'LS' }
-  Liberia: { $patterns: [ 'LR', 'LBR' ], $value: 'LR' }
-  Libya: { $patterns: [ 'LY', 'LBY' ], $value: 'LY' }
-  Liechtenstein: { $patterns: [ 'LI', 'LIE' ], $value: 'LI' }
-  Lithuania: { $patterns: [ 'LT', 'LTU' ], $value: 'LT' }
-  Luxembourg: { $patterns: [ 'LU', 'LUX' ], $value: 'LU' }
-  Macao: { $patterns: [ 'MO', 'MAC' ], $value: 'MO' }
-  Madagascar: { $patterns: [ 'MG', 'MDG' ], $value: 'MG' }
-  Malawi: { $patterns: [ 'MW', 'MWI' ], $value: 'MW' }
-  Malaysia: { $patterns: [ 'MY', 'MYS' ], $value: 'MY' }
-  Maldives: { $patterns: [ 'MV', 'MDV' ], $value: 'MV' }
-  Mali: { $patterns: [ 'ML', 'MLI' ], $value: 'ML' }
-  Malta: { $patterns: [ 'MT', 'MLT' ], $value: 'MT' }
-  MarshallIslands: { $patterns: [ 'MH', 'MHL' ], $value: 'MH' }
-  Martinique: { $patterns: [ 'MQ', 'MTQ' ], $value: 'MQ' }
-  Mauritania: { $patterns: [ 'MR', 'MRT' ], $value: 'MR' }
-  Mauritius: { $patterns: [ 'MU', 'MUS' ], $value: 'MU' }
-  Mayotte: { $patterns: [ 'YT', 'MYT' ], $value: 'YT' }
-  Mexico: { $patterns: [ 'MX', 'MEX' ], $value: 'MX' }
-  Micronesia: { $patterns: [ 'FM', 'FSM' ], $value: 'FM' }
-  Moldova: { $patterns: [ 'MD', 'MDA' ], $value: 'MD' }
-  Monaco: { $patterns: [ 'MC', 'MCO' ], $value: 'MC' }
-  Mongolia: { $patterns: [ 'MN', 'MNG' ], $value: 'MN' }
-  Montenegro: { $patterns: [ 'ME', 'MNE' ], $value: 'ME' }
-  Montserrat: { $patterns: [ 'MS', 'MSR' ], $value: 'MS' }
-  Morocco: { $patterns: [ 'MA', 'MAR' ], $value: 'MA' }
-  Mozambique: { $patterns: [ 'MZ', 'MOZ' ], $value: 'MZ' }
-  Myanmar: { $patterns: [ 'MM', 'MMR' ], $value: 'MM' }
-  Namibia: { $patterns: [ 'NA', 'NAM' ], $value: 'NA' }
-  Nauru: { $patterns: [ 'NR', 'NRU' ], $value: 'NR' }
-  Nepal: { $patterns: [ 'NP', 'NPL' ], $value: 'NP' }
-  Netherlands: { $patterns: [ 'NL', 'NLD' ], $value: 'NL' }
-  NewCaledonia: { $patterns: [ 'NC', 'NCL' ], $value: 'NC' }
-  NewZealand: { $patterns: [ 'NZ', 'NZL' ], $value: 'NZ' }
-  Nicaragua: { $patterns: [ 'NI', 'NIC' ], $value: 'NI' }
-  Niger: { $patterns: [ 'NE', 'NER' ], $value: 'NE' }
-  Nigeria: { $patterns: [ 'NG', 'NGA' ], $value: 'NG' }
-  Niue: { $patterns: [ 'NU', 'NIU' ], $value: 'NU' }
-  NorfolkIsland: { $patterns: [ 'NF', 'NFK' ], $value: 'NF' }
-  NorthKorea: { $patterns: [ 'KP', 'PRK' ], $value: 'KP' }
-  NorthMacedonia: { $patterns: [ 'MK', 'MKD' ], $value: 'MK' }
-  NorthernMarianaIslands: { $patterns: [ 'MP', 'MNP' ], $value: 'MP' }
-  Norway: { $patterns: [ 'NO', 'NOR' ], $value: 'NO' }
-  Oman: { $patterns: [ 'OM', 'OMN' ], $value: 'OM' }
-  Pakistan: { $patterns: [ 'PK', 'PAK' ], $value: 'PK' }
-  Palau: { $patterns: [ 'PW', 'PLW' ], $value: 'PW' }
-  PalestinianTerritories: { $patterns: [ 'PS', 'PSE' ], $value: 'PS' }
-  Panama: { $patterns: [ 'PA', 'PAN' ], $value: 'PA' }
-  PapuaNewGuinea: { $patterns: [ 'PG', 'PNG' ], $value: 'PG' }
-  Paraguay: { $patterns: [ 'PY', 'PRY' ], $value: 'PY' }
-  Peru: { $patterns: [ 'PE', 'PER' ], $value: 'PE' }
-  Philippines: { $patterns: [ 'PH', 'PHL' ], $value: 'PH' }
-  PitcairnIslands: { $patterns: [ 'PN', 'PCN' ], $value: 'PN' }
-  Poland: { $patterns: [ 'PL', 'POL' ], $value: 'PL' }
-  Portugal: { $patterns: [ 'PT', 'PRT' ], $value: 'PT' }
-  PuertoRico: { $patterns: [ 'PR', 'PRI' ], $value: 'PR' }
-  Qatar: { $patterns: [ 'QA', 'QAT' ], $value: 'QA' }
-  Reunion: { $patterns: [ 'RE', 'REU' ], $value: 'RE' }
-  Romania: { $patterns: [ 'RO', 'ROU' ], $value: 'RO' }
-  Russia: { $patterns: [ 'RU', 'RUS' ], $value: 'RU' }
-  Rwanda: { $patterns: [ 'RW', 'RWA' ], $value: 'RW' }
-  SaintBarthelemy: { $patterns: [ 'BL', 'BLM' ], $value: 'BL' }
-  SaintHelenaAscensionAndTristanDaCunha: { $patterns: [ 'SH', 'SHN' ], $value: 'SH' }
-  SaintKittsAndNevis: { $patterns: [ 'KN', 'KNA' ], $value: 'KN' }
-  SaintLucia: { $patterns: [ 'LC', 'LCA' ], $value: 'LC' }
-  SaintMartin: { $patterns: [ 'MF', 'MAF' ], $value: 'MF' }
-  SaintPierreAndMiquelon: { $patterns: [ 'PM', 'SPM' ], $value: 'PM' }
-  SaintVincentAndGrenadines: { $patterns: [ 'VC', 'VCT' ], $value: 'VC' }
-  Samoa: { $patterns: [ 'WS', 'WSM' ], $value: 'WS' }
-  SanMarino: { $patterns: [ 'SM', 'SMR' ], $value: 'SM' }
-  SaoTomeAndPrincipe: { $patterns: [ 'ST', 'STP' ], $value: 'ST' }
-  SaudiArabia: { $patterns: [ 'SA', 'SAU' ], $value: 'SA' }
-  Senegal: { $patterns: [ 'SN', 'SEN' ], $value: 'SN' }
-  Serbia: { $patterns: [ 'RS', 'SRB' ], $value: 'RS' }
-  Seychelles: { $patterns: [ 'SC', 'SYC' ], $value: 'SC' }
-  SierraLeone: { $patterns: [ 'SL', 'SLE' ], $value: 'SL' }
-  Singapore: { $patterns: [ 'SG', 'SGP' ], $value: 'SG' }
-  SintMaarten: { $patterns: [ 'SX', 'SXM' ], $value: 'SX' }
-  Slovakia: { $patterns: [ 'SK', 'SVK' ], $value: 'SK' }
-  Slovenia: { $patterns: [ 'SI', 'SVN' ], $value: 'SI' }
-  SolomonIslands: { $patterns: [ 'SB', 'SLB' ], $value: 'SB' }
-  Somalia: { $patterns: [ 'SO', 'SOM' ], $value: 'SO' }
-  SouthAfrica: { $patterns: [ 'ZA', 'ZAF' ], $value: 'ZA' }
-  SouthGeorgiaAndSouthSandwichIslands: { $patterns: [ 'GS', 'SGS' ], $value: 'GS' }
-  SouthKorea: { $patterns: [ 'KR', 'KOR' ], $value: 'KR' }
-  SouthSudan: { $patterns: [ 'SS', 'SSD' ], $value: 'SS' }
-  Spain: { $patterns: [ 'ES', 'ESP' ], $value: 'ES' }
-  SriLanka: { $patterns: [ 'LK', 'LKA' ], $value: 'LK' }
-  Sudan: { $patterns: [ 'SD', 'SDN' ], $value: 'SD' }
-  Suriname: { $patterns: [ 'SR', 'SUR' ], $value: 'SR' }
-  SvalbardAndJanMayen: { $patterns: [ 'SJ', 'SJM' ], $value: 'SJ' }
-  Sweden: { $patterns: [ 'SE', 'SWE' ], $value: 'SE' }
-  Switzerland: { $patterns: [ 'CH', 'CHE' ], $value: 'CH' }
-  Syria: { $patterns: [ 'SY', 'SYR' ], $value: 'SY' }
-  Taiwan: { $patterns: [ 'TW', 'TWN' ], $value: 'TW' }
-  Tajikistan: { $patterns: [ 'TJ', 'TJK' ], $value: 'TJ' }
-  Tanzania: { $patterns: [ 'TZ', 'TZA' ], $value: 'TZ' }
-  Thailand: { $patterns: [ 'TH', 'THA' ], $value: 'TH' }
-  TimorLeste: { $patterns: [ 'TL', 'TLS' ], $value: 'TL' }
-  Togo: { $patterns: [ 'TG', 'TGO' ], $value: 'TG' }
-  Tokelau: { $patterns: [ 'TK', 'TKL' ], $value: 'TK' }
-  Tonga: { $patterns: [ 'TO', 'TON' ], $value: 'TO' }
-  TrinidadAndTobago: { $patterns: [ 'TT', 'TTO' ], $value: 'TT' }
-  Tunisia: { $patterns: [ 'TN', 'TUN' ], $value: 'TN' }
-  Turkiye: { $patterns: [ 'TR', 'TUR' ], $value: 'TR' }
-  Turkmenistan: { $patterns: [ 'TM', 'TKM' ], $value: 'TM' }
-  TurksAndCaicosIslands: { $patterns: [ 'TC', 'TCA' ], $value: 'TC' }
-  Tuvalu: { $patterns: [ 'TV', 'TUV' ], $value: 'TV' }
-  USOutlyingIslands: { $patterns: [ 'UM', 'UMI' ], $value: 'UM' }
-  USVirginIslands: { $patterns: [ 'VI', 'VIR' ], $value: 'VI' }
-  Uganda: { $patterns: [ 'UG', 'UGA' ], $value: 'UG' }
-  Ukraine: { $patterns: [ 'UA', 'UKR' ], $value: 'UA' }
-  UnitedArabEmirates: { $patterns: [ 'AE', 'ARE' ], $value: 'AE' }
-  UnitedKingdom: { $patterns: [ 'GB', 'GBR' ], $value: 'GB' }
-  UnitedStates: { $patterns: [ 'US', 'USA' ], $value: 'US' }
-  Uruguay: { $patterns: [ 'UY', 'URY' ], $value: 'UY' }
-  Uzbekistan: { $patterns: [ 'UZ', 'UZB' ], $value: 'UZ' }
-  Vanuatu: { $patterns: [ 'VU', 'VUT' ], $value: 'VU' }
-  VaticanCity: { $patterns: [ 'VA', 'VAT' ], $value: 'VA' }
-  Venezuela: { $patterns: [ 'VE', 'VEN' ], $value: 'VE' }
-  Vietnam: { $patterns: [ 'VN', 'VNM' ], $value: 'VN' }
-  WallisAndFutuna: { $patterns: [ 'WF', 'WLF' ], $value: 'WF' }
-  WesternSahara: { $patterns: [ 'EH', 'ESH' ], $value: 'EH' }
-  Yemen: { $patterns: [ 'YE', 'YEM' ], $value: 'YE' }
-  Zambia: { $patterns: [ 'ZM', 'ZMB' ], $value: 'ZM' }
-  Zimbabwe: { $patterns: [ 'ZW', 'ZWE' ], $value: 'ZW' }
+CountryCode: {}
+CountryCode::Afghanistan: { $patterns: [ 'AF', 'AFG' ], $value: 'AF' }
+CountryCode::AlandIslands: { $patterns: [ 'AX', 'ALA' ], $value: 'AX' }
+CountryCode::Albania: { $patterns: [ 'AL', 'ALB' ], $value: 'AL' }
+CountryCode::Algeria: { $patterns: [ 'DZ', 'DZA' ], $value: 'DZ' }
+CountryCode::AmericanSamoa: { $patterns: [ 'AS', 'ASM' ], $value: 'AS' }
+CountryCode::Andorra: { $patterns: [ 'AD', 'AND' ], $value: 'AD' }
+CountryCode::Angola: { $patterns: [ 'AO', 'AGO' ], $value: 'AO' }
+CountryCode::Anguilla: { $patterns: [ 'AI', 'AIA' ], $value: 'AI' }
+CountryCode::Antarctica: { $patterns: [ 'AQ', 'ATA' ], $value: 'AQ' }
+CountryCode::AntiguaAndBarbuda: { $patterns: [ 'AG', 'ATG' ], $value: 'AG' }
+CountryCode::Argentina: { $patterns: [ 'AR', 'ARG' ], $value: 'AR' }
+CountryCode::Armenia: { $patterns: [ 'AM', 'ARM' ], $value: 'AM' }
+CountryCode::Aruba: { $patterns: [ 'AW', 'ABW' ], $value: 'AW' }
+CountryCode::Australia: { $patterns: [ 'AU', 'AUS' ], $value: 'AU' }
+CountryCode::Austria: { $patterns: [ 'AT', 'AUT' ], $value: 'AT' }
+CountryCode::Azerbaijan: { $patterns: [ 'AZ', 'AZE' ], $value: 'AZ' }
+CountryCode::Bahamas: { $patterns: [ 'BS', 'BHS' ], $value: 'BS' }
+CountryCode::Bahrain: { $patterns: [ 'BH', 'BHR' ], $value: 'BH' }
+CountryCode::Bangladesh: { $patterns: [ 'BD', 'BGD' ], $value: 'BD' }
+CountryCode::Barbados: { $patterns: [ 'BB', 'BRB' ], $value: 'BB' }
+CountryCode::Belarus: { $patterns: [ 'BY', 'BLR' ], $value: 'BY' }
+CountryCode::Belgium: { $patterns: [ 'BE', 'BEL' ], $value: 'BE' }
+CountryCode::Belize: { $patterns: [ 'BZ', 'BLZ' ], $value: 'BZ' }
+CountryCode::Benin: { $patterns: [ 'BJ', 'BEN' ], $value: 'BJ' }
+CountryCode::Bermuda: { $patterns: [ 'BM', 'BMU' ], $value: 'BM' }
+CountryCode::Bhutan: { $patterns: [ 'BT', 'BTN' ], $value: 'BT' }
+CountryCode::Bolivia: { $patterns: [ 'BO', 'BOL' ], $value: 'BO' }
+CountryCode::BosniaAndHerzegovina: { $patterns: [ 'BA', 'BIH' ], $value: 'BA' }
+CountryCode::Botswana: { $patterns: [ 'BW', 'BWA' ], $value: 'BW' }
+CountryCode::BouvetIsland: { $patterns: [ 'BV', 'BVT' ], $value: 'BV' }
+CountryCode::Brazil: { $patterns: [ 'BR', 'BRA' ], $value: 'BR' }
+CountryCode::BritishIndianOceanTerritory: { $patterns: [ 'IO', 'IOT' ], $value: 'IO' }
+CountryCode::BritishVirginIslands: { $patterns: [ 'VG', 'VGB' ], $value: 'VG' }
+CountryCode::Brunei: { $patterns: [ 'BN', 'BRN' ], $value: 'BN' }
+CountryCode::Bulgaria: { $patterns: [ 'BG', 'BGR' ], $value: 'BG' }
+CountryCode::BurkinaFaso: { $patterns: [ 'BF', 'BFA' ], $value: 'BF' }
+CountryCode::Burundi: { $patterns: [ 'BI', 'BDI' ], $value: 'BI' }
+CountryCode::Cambodia: { $patterns: [ 'KH', 'KHM' ], $value: 'KH' }
+CountryCode::Cameroon: { $patterns: [ 'CM', 'CMR' ], $value: 'CM' }
+CountryCode::Canada: { $patterns: [ 'CA', 'CAN' ], $value: 'CA' }
+CountryCode::CapeVerde: { $patterns: [ 'CV', 'CPV' ], $value: 'CV' }
+CountryCode::CaribbeanNetherlands: { $patterns: [ 'BQ', 'BES' ], $value: 'BQ' }
+CountryCode::CaymanIslands: { $patterns: [ 'KY', 'CYM' ], $value: 'KY' }
+CountryCode::CentralAfricanRepublic: { $patterns: [ 'CF', 'CAF' ], $value: 'CF' }
+CountryCode::Chad: { $patterns: [ 'TD', 'TCD' ], $value: 'TD' }
+CountryCode::Chile: { $patterns: [ 'CL', 'CHL' ], $value: 'CL' }
+CountryCode::China: { $patterns: [ 'CN', 'CHN' ], $value: 'CN' }
+CountryCode::ChristmasIsland: { $patterns: [ 'CX', 'CXR' ], $value: 'CX' }
+CountryCode::CocosIslands: { $patterns: [ 'CC', 'CCK' ], $value: 'CC' }
+CountryCode::Colombia: { $patterns: [ 'CO', 'COL' ], $value: 'CO' }
+CountryCode::Comoros: { $patterns: [ 'KM', 'COM' ], $value: 'KM' }
+CountryCode::CongoBrazzaville: { $patterns: [ 'CG', 'COG' ], $value: 'CG' }
+CountryCode::CongoKinshasa: { $patterns: [ 'CD', 'COD' ], $value: 'CD' }
+CountryCode::CookIslands: { $patterns: [ 'CK', 'COK' ], $value: 'CK' }
+CountryCode::CostaRica: { $patterns: [ 'CR', 'CRI' ], $value: 'CR' }
+CountryCode::CoteDIvoire: { $patterns: [ 'CI', 'CIV' ], $value: 'CI' }
+CountryCode::Croatia: { $patterns: [ 'HR', 'HRV' ], $value: 'HR' }
+CountryCode::Cuba: { $patterns: [ 'CU', 'CUB' ], $value: 'CU' }
+CountryCode::Curacao: { $patterns: [ 'CW', 'CUW' ], $value: 'CW' }
+CountryCode::Cyprus: { $patterns: [ 'CY', 'CYP' ], $value: 'CY' }
+CountryCode::Czechia: { $patterns: [ 'CZ', 'CZE' ], $value: 'CZ' }
+CountryCode::Denmark: { $patterns: [ 'DK', 'DNK' ], $value: 'DK' }
+CountryCode::Djibouti: { $patterns: [ 'DJ', 'DJI' ], $value: 'DJ' }
+CountryCode::Dominica: { $patterns: [ 'DM', 'DMA' ], $value: 'DM' }
+CountryCode::DominicanRepublic: { $patterns: [ 'DO', 'DOM' ], $value: 'DO' }
+CountryCode::Ecuador: { $patterns: [ 'EC', 'ECU' ], $value: 'EC' }
+CountryCode::Egypt: { $patterns: [ 'EG', 'EGY' ], $value: 'EG' }
+CountryCode::ElSalvador: { $patterns: [ 'SV', 'SLV' ], $value: 'SV' }
+CountryCode::EquatorialGuinea: { $patterns: [ 'GQ', 'GNQ' ], $value: 'GQ' }
+CountryCode::Eritrea: { $patterns: [ 'ER', 'ERI' ], $value: 'ER' }
+CountryCode::Estonia: { $patterns: [ 'EE', 'EST' ], $value: 'EE' }
+CountryCode::Eswatini: { $patterns: [ 'SZ', 'SWZ' ], $value: 'SZ' }
+CountryCode::Ethiopia: { $patterns: [ 'ET', 'ETH' ], $value: 'ET' }
+CountryCode::FalklandIslands: { $patterns: [ 'FK', 'FLK' ], $value: 'FK' }
+CountryCode::FaroeIslands: { $patterns: [ 'FO', 'FRO' ], $value: 'FO' }
+CountryCode::Fiji: { $patterns: [ 'FJ', 'FJI' ], $value: 'FJ' }
+CountryCode::Finland: { $patterns: [ 'FI', 'FIN' ], $value: 'FI' }
+CountryCode::France: { $patterns: [ 'FR', 'FRA' ], $value: 'FR' }
+CountryCode::FrenchGuiana: { $patterns: [ 'GF', 'GUF' ], $value: 'GF' }
+CountryCode::FrenchPolynesia: { $patterns: [ 'PF', 'PYF' ], $value: 'PF' }
+CountryCode::FrenchSouthernAndAntarcticLands: { $patterns: [ 'TF', 'ATF' ], $value: 'TF' }
+CountryCode::Gabon: { $patterns: [ 'GA', 'GAB' ], $value: 'GA' }
+CountryCode::Gambia: { $patterns: [ 'GM', 'GMB' ], $value: 'GM' }
+CountryCode::Georgia: { $patterns: [ 'GE', 'GEO' ], $value: 'GE' }
+CountryCode::Germany: { $patterns: [ 'DE', 'DEU' ], $value: 'DE' }
+CountryCode::Ghana: { $patterns: [ 'GH', 'GHA' ], $value: 'GH' }
+CountryCode::Gibraltar: { $patterns: [ 'GI', 'GIB' ], $value: 'GI' }
+CountryCode::Greece: { $patterns: [ 'GR', 'GRC' ], $value: 'GR' }
+CountryCode::Greenland: { $patterns: [ 'GL', 'GRL' ], $value: 'GL' }
+CountryCode::Grenada: { $patterns: [ 'GD', 'GRD' ], $value: 'GD' }
+CountryCode::Guadeloupe: { $patterns: [ 'GP', 'GLP' ], $value: 'GP' }
+CountryCode::Guam: { $patterns: [ 'GU', 'GUM' ], $value: 'GU' }
+CountryCode::Guatemala: { $patterns: [ 'GT', 'GTM' ], $value: 'GT' }
+CountryCode::Guernsey: { $patterns: [ 'GG', 'GGY' ], $value: 'GG' }
+CountryCode::Guinea: { $patterns: [ 'GN', 'GIN' ], $value: 'GN' }
+CountryCode::GuineaBissau: { $patterns: [ 'GW', 'GNB' ], $value: 'GW' }
+CountryCode::Guyana: { $patterns: [ 'GY', 'GUY' ], $value: 'GY' }
+CountryCode::Haiti: { $patterns: [ 'HT', 'HTI' ], $value: 'HT' }
+CountryCode::HeardIslandAndMcDonaldIslands: { $patterns: [ 'HM', 'HMD' ], $value: 'HM' }
+CountryCode::Honduras: { $patterns: [ 'HN', 'HND' ], $value: 'HN' }
+CountryCode::HongKong: { $patterns: [ 'HK', 'HKG' ], $value: 'HK' }
+CountryCode::Hungary: { $patterns: [ 'HU', 'HUN' ], $value: 'HU' }
+CountryCode::Iceland: { $patterns: [ 'IS', 'ISL' ], $value: 'IS' }
+CountryCode::India: { $patterns: [ 'IN', 'IND' ], $value: 'IN' }
+CountryCode::Indonesia: { $patterns: [ 'ID', 'IDN' ], $value: 'ID' }
+CountryCode::Iran: { $patterns: [ 'IR', 'IRN' ], $value: 'IR' }
+CountryCode::Iraq: { $patterns: [ 'IQ', 'IRQ' ], $value: 'IQ' }
+CountryCode::Ireland: { $patterns: [ 'IE', 'IRL' ], $value: 'IE' }
+CountryCode::IsleOfMan: { $patterns: [ 'IM', 'IMN' ], $value: 'IM' }
+CountryCode::Israel: { $patterns: [ 'IL', 'ISR' ], $value: 'IL' }
+CountryCode::Italy: { $patterns: [ 'IT', 'ITA' ], $value: 'IT' }
+CountryCode::Jamaica: { $patterns: [ 'JM', 'JAM' ], $value: 'JM' }
+CountryCode::Japan: { $patterns: [ 'JP', 'JPN' ], $value: 'JP' }
+CountryCode::Jersey: { $patterns: [ 'JE', 'JEY' ], $value: 'JE' }
+CountryCode::Jordan: { $patterns: [ 'JO', 'JOR' ], $value: 'JO' }
+CountryCode::Kazakhstan: { $patterns: [ 'KZ', 'KAZ' ], $value: 'KZ' }
+CountryCode::Kenya: { $patterns: [ 'KE', 'KEN' ], $value: 'KE' }
+CountryCode::Kiribati: { $patterns: [ 'KI', 'KIR' ], $value: 'KI' }
+CountryCode::Kuwait: { $patterns: [ 'KW', 'KWT' ], $value: 'KW' }
+CountryCode::Kyrgyzstan: { $patterns: [ 'KG', 'KGZ' ], $value: 'KG' }
+CountryCode::Laos: { $patterns: [ 'LA', 'LAO' ], $value: 'LA' }
+CountryCode::Latvia: { $patterns: [ 'LV', 'LVA' ], $value: 'LV' }
+CountryCode::Lebanon: { $patterns: [ 'LB', 'LBN' ], $value: 'LB' }
+CountryCode::Lesotho: { $patterns: [ 'LS', 'LSO' ], $value: 'LS' }
+CountryCode::Liberia: { $patterns: [ 'LR', 'LBR' ], $value: 'LR' }
+CountryCode::Libya: { $patterns: [ 'LY', 'LBY' ], $value: 'LY' }
+CountryCode::Liechtenstein: { $patterns: [ 'LI', 'LIE' ], $value: 'LI' }
+CountryCode::Lithuania: { $patterns: [ 'LT', 'LTU' ], $value: 'LT' }
+CountryCode::Luxembourg: { $patterns: [ 'LU', 'LUX' ], $value: 'LU' }
+CountryCode::Macao: { $patterns: [ 'MO', 'MAC' ], $value: 'MO' }
+CountryCode::Madagascar: { $patterns: [ 'MG', 'MDG' ], $value: 'MG' }
+CountryCode::Malawi: { $patterns: [ 'MW', 'MWI' ], $value: 'MW' }
+CountryCode::Malaysia: { $patterns: [ 'MY', 'MYS' ], $value: 'MY' }
+CountryCode::Maldives: { $patterns: [ 'MV', 'MDV' ], $value: 'MV' }
+CountryCode::Mali: { $patterns: [ 'ML', 'MLI' ], $value: 'ML' }
+CountryCode::Malta: { $patterns: [ 'MT', 'MLT' ], $value: 'MT' }
+CountryCode::MarshallIslands: { $patterns: [ 'MH', 'MHL' ], $value: 'MH' }
+CountryCode::Martinique: { $patterns: [ 'MQ', 'MTQ' ], $value: 'MQ' }
+CountryCode::Mauritania: { $patterns: [ 'MR', 'MRT' ], $value: 'MR' }
+CountryCode::Mauritius: { $patterns: [ 'MU', 'MUS' ], $value: 'MU' }
+CountryCode::Mayotte: { $patterns: [ 'YT', 'MYT' ], $value: 'YT' }
+CountryCode::Mexico: { $patterns: [ 'MX', 'MEX' ], $value: 'MX' }
+CountryCode::Micronesia: { $patterns: [ 'FM', 'FSM' ], $value: 'FM' }
+CountryCode::Moldova: { $patterns: [ 'MD', 'MDA' ], $value: 'MD' }
+CountryCode::Monaco: { $patterns: [ 'MC', 'MCO' ], $value: 'MC' }
+CountryCode::Mongolia: { $patterns: [ 'MN', 'MNG' ], $value: 'MN' }
+CountryCode::Montenegro: { $patterns: [ 'ME', 'MNE' ], $value: 'ME' }
+CountryCode::Montserrat: { $patterns: [ 'MS', 'MSR' ], $value: 'MS' }
+CountryCode::Morocco: { $patterns: [ 'MA', 'MAR' ], $value: 'MA' }
+CountryCode::Mozambique: { $patterns: [ 'MZ', 'MOZ' ], $value: 'MZ' }
+CountryCode::Myanmar: { $patterns: [ 'MM', 'MMR' ], $value: 'MM' }
+CountryCode::Namibia: { $patterns: [ 'NA', 'NAM' ], $value: 'NA' }
+CountryCode::Nauru: { $patterns: [ 'NR', 'NRU' ], $value: 'NR' }
+CountryCode::Nepal: { $patterns: [ 'NP', 'NPL' ], $value: 'NP' }
+CountryCode::Netherlands: { $patterns: [ 'NL', 'NLD' ], $value: 'NL' }
+CountryCode::NewCaledonia: { $patterns: [ 'NC', 'NCL' ], $value: 'NC' }
+CountryCode::NewZealand: { $patterns: [ 'NZ', 'NZL' ], $value: 'NZ' }
+CountryCode::Nicaragua: { $patterns: [ 'NI', 'NIC' ], $value: 'NI' }
+CountryCode::Niger: { $patterns: [ 'NE', 'NER' ], $value: 'NE' }
+CountryCode::Nigeria: { $patterns: [ 'NG', 'NGA' ], $value: 'NG' }
+CountryCode::Niue: { $patterns: [ 'NU', 'NIU' ], $value: 'NU' }
+CountryCode::NorfolkIsland: { $patterns: [ 'NF', 'NFK' ], $value: 'NF' }
+CountryCode::NorthKorea: { $patterns: [ 'KP', 'PRK' ], $value: 'KP' }
+CountryCode::NorthMacedonia: { $patterns: [ 'MK', 'MKD' ], $value: 'MK' }
+CountryCode::NorthernMarianaIslands: { $patterns: [ 'MP', 'MNP' ], $value: 'MP' }
+CountryCode::Norway: { $patterns: [ 'NO', 'NOR' ], $value: 'NO' }
+CountryCode::Oman: { $patterns: [ 'OM', 'OMN' ], $value: 'OM' }
+CountryCode::Pakistan: { $patterns: [ 'PK', 'PAK' ], $value: 'PK' }
+CountryCode::Palau: { $patterns: [ 'PW', 'PLW' ], $value: 'PW' }
+CountryCode::PalestinianTerritories: { $patterns: [ 'PS', 'PSE' ], $value: 'PS' }
+CountryCode::Panama: { $patterns: [ 'PA', 'PAN' ], $value: 'PA' }
+CountryCode::PapuaNewGuinea: { $patterns: [ 'PG', 'PNG' ], $value: 'PG' }
+CountryCode::Paraguay: { $patterns: [ 'PY', 'PRY' ], $value: 'PY' }
+CountryCode::Peru: { $patterns: [ 'PE', 'PER' ], $value: 'PE' }
+CountryCode::Philippines: { $patterns: [ 'PH', 'PHL' ], $value: 'PH' }
+CountryCode::PitcairnIslands: { $patterns: [ 'PN', 'PCN' ], $value: 'PN' }
+CountryCode::Poland: { $patterns: [ 'PL', 'POL' ], $value: 'PL' }
+CountryCode::Portugal: { $patterns: [ 'PT', 'PRT' ], $value: 'PT' }
+CountryCode::PuertoRico: { $patterns: [ 'PR', 'PRI' ], $value: 'PR' }
+CountryCode::Qatar: { $patterns: [ 'QA', 'QAT' ], $value: 'QA' }
+CountryCode::Reunion: { $patterns: [ 'RE', 'REU' ], $value: 'RE' }
+CountryCode::Romania: { $patterns: [ 'RO', 'ROU' ], $value: 'RO' }
+CountryCode::Russia: { $patterns: [ 'RU', 'RUS' ], $value: 'RU' }
+CountryCode::Rwanda: { $patterns: [ 'RW', 'RWA' ], $value: 'RW' }
+CountryCode::SaintBarthelemy: { $patterns: [ 'BL', 'BLM' ], $value: 'BL' }
+CountryCode::SaintHelenaAscensionAndTristanDaCunha: { $patterns: [ 'SH', 'SHN' ], $value: 'SH' }
+CountryCode::SaintKittsAndNevis: { $patterns: [ 'KN', 'KNA' ], $value: 'KN' }
+CountryCode::SaintLucia: { $patterns: [ 'LC', 'LCA' ], $value: 'LC' }
+CountryCode::SaintMartin: { $patterns: [ 'MF', 'MAF' ], $value: 'MF' }
+CountryCode::SaintPierreAndMiquelon: { $patterns: [ 'PM', 'SPM' ], $value: 'PM' }
+CountryCode::SaintVincentAndGrenadines: { $patterns: [ 'VC', 'VCT' ], $value: 'VC' }
+CountryCode::Samoa: { $patterns: [ 'WS', 'WSM' ], $value: 'WS' }
+CountryCode::SanMarino: { $patterns: [ 'SM', 'SMR' ], $value: 'SM' }
+CountryCode::SaoTomeAndPrincipe: { $patterns: [ 'ST', 'STP' ], $value: 'ST' }
+CountryCode::SaudiArabia: { $patterns: [ 'SA', 'SAU' ], $value: 'SA' }
+CountryCode::Senegal: { $patterns: [ 'SN', 'SEN' ], $value: 'SN' }
+CountryCode::Serbia: { $patterns: [ 'RS', 'SRB' ], $value: 'RS' }
+CountryCode::Seychelles: { $patterns: [ 'SC', 'SYC' ], $value: 'SC' }
+CountryCode::SierraLeone: { $patterns: [ 'SL', 'SLE' ], $value: 'SL' }
+CountryCode::Singapore: { $patterns: [ 'SG', 'SGP' ], $value: 'SG' }
+CountryCode::SintMaarten: { $patterns: [ 'SX', 'SXM' ], $value: 'SX' }
+CountryCode::Slovakia: { $patterns: [ 'SK', 'SVK' ], $value: 'SK' }
+CountryCode::Slovenia: { $patterns: [ 'SI', 'SVN' ], $value: 'SI' }
+CountryCode::SolomonIslands: { $patterns: [ 'SB', 'SLB' ], $value: 'SB' }
+CountryCode::Somalia: { $patterns: [ 'SO', 'SOM' ], $value: 'SO' }
+CountryCode::SouthAfrica: { $patterns: [ 'ZA', 'ZAF' ], $value: 'ZA' }
+CountryCode::SouthGeorgiaAndSouthSandwichIslands: { $patterns: [ 'GS', 'SGS' ], $value: 'GS' }
+CountryCode::SouthKorea: { $patterns: [ 'KR', 'KOR' ], $value: 'KR' }
+CountryCode::SouthSudan: { $patterns: [ 'SS', 'SSD' ], $value: 'SS' }
+CountryCode::Spain: { $patterns: [ 'ES', 'ESP' ], $value: 'ES' }
+CountryCode::SriLanka: { $patterns: [ 'LK', 'LKA' ], $value: 'LK' }
+CountryCode::Sudan: { $patterns: [ 'SD', 'SDN' ], $value: 'SD' }
+CountryCode::Suriname: { $patterns: [ 'SR', 'SUR' ], $value: 'SR' }
+CountryCode::SvalbardAndJanMayen: { $patterns: [ 'SJ', 'SJM' ], $value: 'SJ' }
+CountryCode::Sweden: { $patterns: [ 'SE', 'SWE' ], $value: 'SE' }
+CountryCode::Switzerland: { $patterns: [ 'CH', 'CHE' ], $value: 'CH' }
+CountryCode::Syria: { $patterns: [ 'SY', 'SYR' ], $value: 'SY' }
+CountryCode::Taiwan: { $patterns: [ 'TW', 'TWN' ], $value: 'TW' }
+CountryCode::Tajikistan: { $patterns: [ 'TJ', 'TJK' ], $value: 'TJ' }
+CountryCode::Tanzania: { $patterns: [ 'TZ', 'TZA' ], $value: 'TZ' }
+CountryCode::Thailand: { $patterns: [ 'TH', 'THA' ], $value: 'TH' }
+CountryCode::TimorLeste: { $patterns: [ 'TL', 'TLS' ], $value: 'TL' }
+CountryCode::Togo: { $patterns: [ 'TG', 'TGO' ], $value: 'TG' }
+CountryCode::Tokelau: { $patterns: [ 'TK', 'TKL' ], $value: 'TK' }
+CountryCode::Tonga: { $patterns: [ 'TO', 'TON' ], $value: 'TO' }
+CountryCode::TrinidadAndTobago: { $patterns: [ 'TT', 'TTO' ], $value: 'TT' }
+CountryCode::Tunisia: { $patterns: [ 'TN', 'TUN' ], $value: 'TN' }
+CountryCode::Turkiye: { $patterns: [ 'TR', 'TUR' ], $value: 'TR' }
+CountryCode::Turkmenistan: { $patterns: [ 'TM', 'TKM' ], $value: 'TM' }
+CountryCode::TurksAndCaicosIslands: { $patterns: [ 'TC', 'TCA' ], $value: 'TC' }
+CountryCode::Tuvalu: { $patterns: [ 'TV', 'TUV' ], $value: 'TV' }
+CountryCode::USOutlyingIslands: { $patterns: [ 'UM', 'UMI' ], $value: 'UM' }
+CountryCode::USVirginIslands: { $patterns: [ 'VI', 'VIR' ], $value: 'VI' }
+CountryCode::Uganda: { $patterns: [ 'UG', 'UGA' ], $value: 'UG' }
+CountryCode::Ukraine: { $patterns: [ 'UA', 'UKR' ], $value: 'UA' }
+CountryCode::UnitedArabEmirates: { $patterns: [ 'AE', 'ARE' ], $value: 'AE' }
+CountryCode::UnitedKingdom: { $patterns: [ 'GB', 'GBR' ], $value: 'GB' }
+CountryCode::UnitedStates: { $patterns: [ 'US', 'USA' ], $value: 'US' }
+CountryCode::Uruguay: { $patterns: [ 'UY', 'URY' ], $value: 'UY' }
+CountryCode::Uzbekistan: { $patterns: [ 'UZ', 'UZB' ], $value: 'UZ' }
+CountryCode::Vanuatu: { $patterns: [ 'VU', 'VUT' ], $value: 'VU' }
+CountryCode::VaticanCity: { $patterns: [ 'VA', 'VAT' ], $value: 'VA' }
+CountryCode::Venezuela: { $patterns: [ 'VE', 'VEN' ], $value: 'VE' }
+CountryCode::Vietnam: { $patterns: [ 'VN', 'VNM' ], $value: 'VN' }
+CountryCode::WallisAndFutuna: { $patterns: [ 'WF', 'WLF' ], $value: 'WF' }
+CountryCode::WesternSahara: { $patterns: [ 'EH', 'ESH' ], $value: 'EH' }
+CountryCode::Yemen: { $patterns: [ 'YE', 'YEM' ], $value: 'YE' }
+CountryCode::Zambia: { $patterns: [ 'ZM', 'ZMB' ], $value: 'ZM' }
+CountryCode::Zimbabwe: { $patterns: [ 'ZW', 'ZWE' ], $value: 'ZW' }

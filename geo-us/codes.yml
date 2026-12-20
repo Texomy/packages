@@ -4,55 +4,55 @@
 
 $find: [ 'StateCode' ]
 
-StateCode:
-  Alabama: { $patterns: 'AL', $value: 'AL' }
-  Alaska: { $patterns: 'AK', $value: 'AK' }
-  Arizona: { $patterns: 'AZ', $value: 'AZ' }
-  Arkansas: { $patterns: 'AR', $value: 'AR' }
-  California: { $patterns: 'CA', $value: 'CA' }
-  Colorado: { $patterns: 'CO', $value: 'CO' }
-  Connecticut: { $patterns: 'CT', $value: 'CT' }
-  Delaware: { $patterns: 'DE', $value: 'DE' }
-  DistrictOfColumbia: { $patterns: 'DC', $value: 'DC' }
-  Florida: { $patterns: 'FL', $value: 'FL' }
-  Georgia: { $patterns: 'GA', $value: 'GA' }
-  Hawaii: { $patterns: 'HI', $value: 'HI' }
-  Idaho: { $patterns: 'ID', $value: 'ID' }
-  Illinois: { $patterns: 'IL', $value: 'IL' }
-  Indiana: { $patterns: 'IN', $value: 'IN' }
-  Iowa: { $patterns: 'IA', $value: 'IA' }
-  Kansas: { $patterns: 'KS', $value: 'KS' }
-  Kentucky: { $patterns: 'KY', $value: 'KY' }
-  Louisiana: { $patterns: 'LA', $value: 'LA' }
-  Maine: { $patterns: 'ME', $value: 'ME' }
-  Maryland: { $patterns: 'MD', $value: 'MD' }
-  Massachusetts: { $patterns: 'MA', $value: 'MA' }
-  Michigan: { $patterns: 'MI', $value: 'MI' }
-  Minnesota: { $patterns: 'MN', $value: 'MN' }
-  Mississippi: { $patterns: 'MS', $value: 'MS' }
-  Missouri: { $patterns: 'MO', $value: 'MO' }
-  Montana: { $patterns: 'MT', $value: 'MT' }
-  Nebraska: { $patterns: 'NE', $value: 'NE' }
-  Nevada: { $patterns: 'NV', $value: 'NV' }
-  NewHampshire: { $patterns: 'NH', $value: 'NH' }
-  NewJersey: { $patterns: 'NJ', $value: 'NJ' }
-  NewMexico: { $patterns: 'NM', $value: 'NM' }
-  NewYork: { $patterns: 'NY', $value: 'NY' }
-  NorthCarolina: { $patterns: 'NC', $value: 'NC' }
-  NorthDakota: { $patterns: 'ND', $value: 'ND' }
-  Ohio: { $patterns: 'OH', $value: 'OH' }
-  Oklahoma: { $patterns: 'OK', $value: 'OK' }
-  Oregon: { $patterns: 'OR', $value: 'OR' }
-  Pennsylvania: { $patterns: 'PA', $value: 'PA' }
-  RhodeIsland: { $patterns: 'RI', $value: 'RI' }
-  SouthCarolina: { $patterns: 'SC', $value: 'SC' }
-  SouthDakota: { $patterns: 'SD', $value: 'SD' }
-  Tennessee: { $patterns: 'TN', $value: 'TN' }
-  Texas: { $patterns: 'TX', $value: 'TX' }
-  Utah: { $patterns: 'UT', $value: 'UT' }
-  Vermont: { $patterns: 'VT', $value: 'VT' }
-  Virginia: { $patterns: 'VA', $value: 'VA' }
-  Washington: { $patterns: 'WA', $value: 'WA' }
-  WestVirginia: { $patterns: 'WV', $value: 'WV' }
-  Wisconsin: { $patterns: 'WI', $value: 'WI' }
-  Wyoming: { $patterns: 'WY', $value: 'WY' }
+StateCode: {}
+StateCode::Alabama: { $patterns: 'AL', $value: 'AL' }
+StateCode::Alaska: { $patterns: 'AK', $value: 'AK' }
+StateCode::Arizona: { $patterns: 'AZ', $value: 'AZ' }
+StateCode::Arkansas: { $patterns: 'AR', $value: 'AR' }
+StateCode::California: { $patterns: 'CA', $value: 'CA' }
+StateCode::Colorado: { $patterns: 'CO', $value: 'CO' }
+StateCode::Connecticut: { $patterns: 'CT', $value: 'CT' }
+StateCode::Delaware: { $patterns: 'DE', $value: 'DE' }
+StateCode::DistrictOfColumbia: { $patterns: 'DC', $value: 'DC' }
+StateCode::Florida: { $patterns: 'FL', $value: 'FL' }
+StateCode::Georgia: { $patterns: 'GA', $value: 'GA' }
+StateCode::Hawaii: { $patterns: 'HI', $value: 'HI' }
+StateCode::Idaho: { $patterns: 'ID', $value: 'ID' }
+StateCode::Illinois: { $patterns: 'IL', $value: 'IL' }
+StateCode::Indiana: { $patterns: 'IN', $value: 'IN' }
+StateCode::Iowa: { $patterns: 'IA', $value: 'IA' }
+StateCode::Kansas: { $patterns: 'KS', $value: 'KS' }
+StateCode::Kentucky: { $patterns: 'KY', $value: 'KY' }
+StateCode::Louisiana: { $patterns: 'LA', $value: 'LA' }
+StateCode::Maine: { $patterns: 'ME', $value: 'ME' }
+StateCode::Maryland: { $patterns: 'MD', $value: 'MD' }
+StateCode::Massachusetts: { $patterns: 'MA', $value: 'MA' }
+StateCode::Michigan: { $patterns: 'MI', $value: 'MI' }
+StateCode::Minnesota: { $patterns: 'MN', $value: 'MN' }
+StateCode::Mississippi: { $patterns: 'MS', $value: 'MS' }
+StateCode::Missouri: { $patterns: 'MO', $value: 'MO' }
+StateCode::Montana: { $patterns: 'MT', $value: 'MT' }
+StateCode::Nebraska: { $patterns: 'NE', $value: 'NE' }
+StateCode::Nevada: { $patterns: 'NV', $value: 'NV' }
+StateCode::NewHampshire: { $patterns: 'NH', $value: 'NH' }
+StateCode::NewJersey: { $patterns: 'NJ', $value: 'NJ' }
+StateCode::NewMexico: { $patterns: 'NM', $value: 'NM' }
+StateCode::NewYork: { $patterns: 'NY', $value: 'NY' }
+StateCode::NorthCarolina: { $patterns: 'NC', $value: 'NC' }
+StateCode::NorthDakota: { $patterns: 'ND', $value: 'ND' }
+StateCode::Ohio: { $patterns: 'OH', $value: 'OH' }
+StateCode::Oklahoma: { $patterns: 'OK', $value: 'OK' }
+StateCode::Oregon: { $patterns: 'OR', $value: 'OR' }
+StateCode::Pennsylvania: { $patterns: 'PA', $value: 'PA' }
+StateCode::RhodeIsland: { $patterns: 'RI', $value: 'RI' }
+StateCode::SouthCarolina: { $patterns: 'SC', $value: 'SC' }
+StateCode::SouthDakota: { $patterns: 'SD', $value: 'SD' }
+StateCode::Tennessee: { $patterns: 'TN', $value: 'TN' }
+StateCode::Texas: { $patterns: 'TX', $value: 'TX' }
+StateCode::Utah: { $patterns: 'UT', $value: 'UT' }
+StateCode::Vermont: { $patterns: 'VT', $value: 'VT' }
+StateCode::Virginia: { $patterns: 'VA', $value: 'VA' }
+StateCode::Washington: { $patterns: 'WA', $value: 'WA' }
+StateCode::WestVirginia: { $patterns: 'WV', $value: 'WV' }
+StateCode::Wisconsin: { $patterns: 'WI', $value: 'WI' }
+StateCode::Wyoming: { $patterns: 'WY', $value: 'WY' }
