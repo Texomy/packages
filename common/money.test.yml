@@ -45,3 +45,8 @@ a_comma_groups_three_digits:
   input: '$1,25'
   output:
     - !Money::Amount { amount: 1, currency: 'USD' }
+
+rate_among_other_words:
+  input: 'Dec. 1 - 15       $20/hour for 40 hours'
+  output:
+    - !Money::Rate { amount: 20, currency: 'USD', per: 'hour' }

@@ -7,11 +7,12 @@ Money:
   $fields: { amount: Number, currency: Currency }
   $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
 
-  # USD 5,000.00, $640.00, 3,230.00 EUR
-  Amount:
-    $patterns:
-      - '#{currency} ?#{amount}'
-      - '#{amount} ?#{currency}'
+  # A price for one unit of time or work: USD 20/hour, $150 per day.
+  Rate:
+    $flags: [ CASE_INSENSITIVE ]
+    $fields: { per: RateUnit }
+    $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
+    $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
 
   # -$45.00, $-45.00, -45.00 EUR, ($45.00): the value is below zero. A hyphen after a digit, as in $45-$50,
   # is not a minus.
@@ -23,12 +24,11 @@ Money:
       - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
     $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
 
-  # A price for one unit of time or work: USD 20/hour, $150 per day.
-  Rate:
-    $flags: [ CASE_INSENSITIVE ]
-    $fields: { per: RateUnit }
-    $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
-    $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
+  # USD 5,000.00, $640.00, 3,230.00 EUR
+  Amount:
+    $patterns:
+      - '#{currency} ?#{amount}'
+      - '#{amount} ?#{currency}'
 
 RateUnit:
   $flags: [ CASE_INSENSITIVE ]
