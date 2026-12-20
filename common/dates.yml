@@ -59,7 +59,7 @@ DateRange:
     $value: { start: '#{year}-#{month}-#{startDay}', end: '#{year}-#{month}-#{endDay}' }
 
 # What stands between the two ends of a range: a word or a dash.
-Till: ' (through|thru|to|until|till) | ?[-–—] ?'
+Till: ' +(through|thru|to|until|till) +| ?[-–—] ?'
 
 Year:
   Full: '\d{4}'

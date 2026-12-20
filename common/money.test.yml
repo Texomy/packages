@@ -50,3 +50,8 @@ rate_among_other_words:
   input: 'Dec. 1 - 15       $20/hour for 40 hours'
   output:
     - !Money::Rate { amount: 20, currency: 'USD', per: 'hour' }
+
+symbol_at_the_left_edge_of_a_column:
+  input: '£    189.95'
+  output:
+    - !Money::Amount { amount: 189.95, currency: 'GBP' }

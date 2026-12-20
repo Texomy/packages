@@ -61,3 +61,8 @@ date_with_a_hyphen_after_it_is_no_range:
   output:
     - !Date::DayMonth '2024-12-19'
 
+
+range_with_wide_space_around_its_word:
+  input: '2/11/24  thru 3/12/24'
+  output:
+    - !DateRange::Dates { start: '2024-02-11', end: '2024-03-12' }

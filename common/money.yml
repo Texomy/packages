@@ -24,10 +24,11 @@ Money:
       - '\((#{currency} ?#{amount}|#{amount} ?#{currency})\)'
     $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
 
-  # USD 5,000.00, $640.00, 3,230.00 EUR
+  # USD 5,000.00, $640.00, 3,230.00 EUR. In a column the symbol may stand at its left edge, away from the
+  # digits: £    189.95
   Amount:
     $patterns:
-      - '#{currency} ?#{amount}'
+      - '#{currency} *#{amount}'
       - '#{amount} ?#{currency}'
 
 RateUnit:
