@@ -2,62 +2,71 @@
 # 19 December 2024, 19-Dec-2024, Thursday, December 19th, 2024. The value is the ISO date. A year of two digits
 # is 2000 to 2049 from 00 to 49 and 1950 to 1999 from 50 to 99.
 
+$flags: [ CASE_INSENSITIVE ]
+$find: [ 'Date' ]
+
 Date:
-  $flags: [ CASE_INSENSITIVE ]
-  $local:
-    Digit: '[1-9]'
-    Year:
-      Full: '\d{4}'
-      Short:
-        $fields: { digits: Digits }
-        $patterns: '#{digits}'
-        Recent: { $local: { Digits: '[0-4]\d' }, $value: '20#{digits}' }
-        Past: { $local: { Digits: '[5-9]\d' }, $value: '19#{digits}' }
-    Day:
-      Two: '0[1-9]|[12]\d|3[01]'
-      One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
-    Month:
-      Numeric:
-        $patterns: '0[1-9]|1[0-2]'
-        One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
-      Name:
-        Jan: { $patterns: [ 'January', 'Jan\.?' ], $value: '01' }
-        Feb: { $patterns: [ 'February', 'Feb\.?' ], $value: '02' }
-        Mar: { $patterns: [ 'March', 'Mar\.?' ], $value: '03' }
-        Apr: { $patterns: [ 'April', 'Apr\.?' ], $value: '04' }
-        May: { $patterns: [ 'May' ], $value: '05' }
-        Jun: { $patterns: [ 'June', 'Jun\.?' ], $value: '06' }
-        Jul: { $patterns: [ 'July', 'Jul\.?' ], $value: '07' }
-        Aug: { $patterns: [ 'August', 'Aug\.?' ], $value: '08' }
-        Sep: { $patterns: [ 'September', 'Sept?\.?' ], $value: '09' }
-        Oct: { $patterns: [ 'October', 'Oct\.?' ], $value: '10' }
-        Nov: { $patterns: [ 'November', 'Nov\.?' ], $value: '11' }
-        Dec: { $patterns: [ 'December', 'Dec\.?' ], $value: '12' }
-    Weekday: '(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\.?'
   $fields: { year: Year, month: Month, day: Day }
   $value: '#{year}-#{month}-#{day}'
 
   # 2024-12-19
   Iso:
-    $fields: { year: Year::Full, month: Month::Numeric }
+    $fields: { year: 'Year::Full', month: 'Month::Numeric' }
     $patterns: '#{year}-#{month}-#{day}'
 
   # 19.12.2024
   Dotted:
-    $fields: { year: Year::Full, month: Month::Numeric }
+    $fields: { year: 'Year::Full', month: 'Month::Numeric' }
     $patterns: '#{day}\.#{month}\.#{year}'
 
   # 12/19/2024, 3/1/24: the month first, as in the United States
   Slashed:
-    $fields: { month: Month::Numeric }
+    $fields: { month: 'Month::Numeric' }
     $patterns: '#{month}/#{day}/#{year}'
 
   # 19 December 2024, 19-Dec-2024, Thu, 19 Dec 2024
   DayMonth:
-    $fields: { year: Year::Full, month: Month::Name }
+    $fields: { year: 'Year::Full', month: 'Month::Name' }
     $patterns: '(${Weekday},? )?#{day}(st|nd|rd|th)?[ -]#{month}(,? |-)#{year}'
 
   # December 19, 2024, Thursday, December 19th, 2024
   MonthDay:
-    $fields: { year: Year::Full, month: Month::Name }
+    $fields: { year: 'Year::Full', month: 'Month::Name' }
     $patterns: '(${Weekday},? )?#{month} #{day}(st|nd|rd|th)?,? #{year}'
+
+Year:
+  Full: '\d{4}'
+  Short:
+    $fields: { digits: TwoDigits }
+    Recent: { $patterns: '#{digits:TwoDigits::Low}', $value: '20#{digits}' }
+    Past: { $patterns: '#{digits:TwoDigits::High}', $value: '19#{digits}' }
+
+TwoDigits:
+  Low: '[0-4]\d'
+  High: '[5-9]\d'
+
+Day:
+  Two: '0[1-9]|[12]\d|3[01]'
+  One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
+
+Month:
+  Numeric:
+    $patterns: '0[1-9]|1[0-2]'
+    One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
+  Name:
+    Jan: { $patterns: [ 'January', 'Jan\.?' ], $value: '01' }
+    Feb: { $patterns: [ 'February', 'Feb\.?' ], $value: '02' }
+    Mar: { $patterns: [ 'March', 'Mar\.?' ], $value: '03' }
+    Apr: { $patterns: [ 'April', 'Apr\.?' ], $value: '04' }
+    May: { $patterns: [ 'May' ], $value: '05' }
+    Jun: { $patterns: [ 'June', 'Jun\.?' ], $value: '06' }
+    Jul: { $patterns: [ 'July', 'Jul\.?' ], $value: '07' }
+    Aug: { $patterns: [ 'August', 'Aug\.?' ], $value: '08' }
+    Sep: { $patterns: [ 'September', 'Sept?\.?' ], $value: '09' }
+    Oct: { $patterns: [ 'October', 'Oct\.?' ], $value: '10' }
+    Nov: { $patterns: [ 'November', 'Nov\.?' ], $value: '11' }
+    Dec: { $patterns: [ 'December', 'Dec\.?' ], $value: '12' }
+
+Digit: '[1-9]'
+
+Weekday: '(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\.?'

@@ -1,5 +1,7 @@
 # Currencies by ISO code or sign: USD, US$, $, €, £. The value is the ISO 4217 code.
 
+$find: [ 'Currency' ]
+
 Currency:
   Usd: { $patterns: [ 'USD', 'US\$', '\$' ], $value: 'USD' }
   Eur: { $patterns: [ 'EUR', '€' ], $value: 'EUR' }

@@ -1,54 +1,62 @@
 # Times of day: 14:30, 9:05, 14:30:15, 9:05 AM, 2:30 p.m. The value is the hour and the minute on a 24-hour
 # clock; seconds are read and left out.
 
+$find: [ 'Time' ]
+
 Time:
-  $local:
-    Digit: '\d'
-    Hour:
-      Two: '[01]\d|2[0-3]'
-      One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
-    Minute: '[0-5]\d'
-    Second: '[0-5]\d'
   $fields: { hour: Hour, minute: Minute }
   $value: '#{hour}:#{minute}'
-
-  # 14:30, 09:05, 9:05, 14:30:15
-  Clock: '#{hour}:#{minute}(:${Second})?'
 
   # 9:05 AM, 12:30 a.m.
   Morning:
     $flags: [ CASE_INSENSITIVE ]
-    $local:
-      Hour:
-        H00: { $patterns: '12', $value: '00' }
-        H01: { $patterns: '0?1', $value: '01' }
-        H02: { $patterns: '0?2', $value: '02' }
-        H03: { $patterns: '0?3', $value: '03' }
-        H04: { $patterns: '0?4', $value: '04' }
-        H05: { $patterns: '0?5', $value: '05' }
-        H06: { $patterns: '0?6', $value: '06' }
-        H07: { $patterns: '0?7', $value: '07' }
-        H08: { $patterns: '0?8', $value: '08' }
-        H09: { $patterns: '0?9', $value: '09' }
-        H10: { $patterns: '10', $value: '10' }
-        H11: { $patterns: '11', $value: '11' }
-    $patterns: '#{hour}:#{minute}(:${Second})? ?(AM|a\.m\.)'
+    $patterns: '#{hour:Hour::Morning}:#{minute}(:${Second})? ?(AM|a\.m\.)'
 
   # 2:30 PM, 12:15 p.m.
   Afternoon:
     $flags: [ CASE_INSENSITIVE ]
-    $local:
-      Hour:
-        H12: { $patterns: '12', $value: '12' }
-        H13: { $patterns: '0?1', $value: '13' }
-        H14: { $patterns: '0?2', $value: '14' }
-        H15: { $patterns: '0?3', $value: '15' }
-        H16: { $patterns: '0?4', $value: '16' }
-        H17: { $patterns: '0?5', $value: '17' }
-        H18: { $patterns: '0?6', $value: '18' }
-        H19: { $patterns: '0?7', $value: '19' }
-        H20: { $patterns: '0?8', $value: '20' }
-        H21: { $patterns: '0?9', $value: '21' }
-        H22: { $patterns: '10', $value: '22' }
-        H23: { $patterns: '11', $value: '23' }
-    $patterns: '#{hour}:#{minute}(:${Second})? ?(PM|p\.m\.)'
+    $patterns: '#{hour:Hour::Afternoon}:#{minute}(:${Second})? ?(PM|p\.m\.)'
+
+  # 14:30, 09:05, 9:05, 14:30:15; after the two above, which take the same digits and the mark after them
+  Clock: '#{hour:Hour::Day}:#{minute}(:${Second})?'
+
+# The hour as its two digits on a 24-hour clock.
+Hour:
+
+  Day:
+    Two: '[01]\d|2[0-3]'
+    One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
+
+  Morning:
+    H00: { $patterns: '12', $value: '00' }
+    H01: { $patterns: '0?1', $value: '01' }
+    H02: { $patterns: '0?2', $value: '02' }
+    H03: { $patterns: '0?3', $value: '03' }
+    H04: { $patterns: '0?4', $value: '04' }
+    H05: { $patterns: '0?5', $value: '05' }
+    H06: { $patterns: '0?6', $value: '06' }
+    H07: { $patterns: '0?7', $value: '07' }
+    H08: { $patterns: '0?8', $value: '08' }
+    H09: { $patterns: '0?9', $value: '09' }
+    H10: { $patterns: '10', $value: '10' }
+    H11: { $patterns: '11', $value: '11' }
+
+  Afternoon:
+    H12: { $patterns: '12', $value: '12' }
+    H13: { $patterns: '0?1', $value: '13' }
+    H14: { $patterns: '0?2', $value: '14' }
+    H15: { $patterns: '0?3', $value: '15' }
+    H16: { $patterns: '0?4', $value: '16' }
+    H17: { $patterns: '0?5', $value: '17' }
+    H18: { $patterns: '0?6', $value: '18' }
+    H19: { $patterns: '0?7', $value: '19' }
+    H20: { $patterns: '0?8', $value: '20' }
+    H21: { $patterns: '0?9', $value: '21' }
+    H22: { $patterns: '10', $value: '22' }
+    H23: { $patterns: '11', $value: '23' }
+
+Digit: '\d'
+
+Minute: '[0-5]\d'
+
+Second: '[0-5]\d'

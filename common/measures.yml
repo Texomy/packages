@@ -1,5 +1,7 @@
 # Masses with their unit: 1,250 kg, 300 lbs, 2.5 t, 500 g. The value is the number and the unit symbol.
 
+$find: [ 'Mass', 'MassUnit' ]
+
 MassUnit:
   Kilogram: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'kgs?', 'kilograms?', 'kilos?' ], $value: 'kg' }
   Gram: { $patterns: [ 'g', '[Gg]rams?' ], $value: 'g' }

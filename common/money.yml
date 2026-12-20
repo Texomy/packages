@@ -1,20 +1,9 @@
 # Amounts of money with their currency: USD 5,000.00, 3,230.00 EUR, -$45.00, ($120.00), $150 per day.
 
-$imports: 'currencies'
+$imports: [ 'currencies', 'numbers' ]
+$find: [ 'Money' ]
 
 Money:
-  $local:
-    Digits: '\d+'
-    Head: '\d{1,3}'
-    Group: '\d{3}'
-    Number:
-      $fields:
-        whole: Digits
-        head: Head
-        groups: { $type: 'Group[]', $separator: ',' }
-        fraction: Digits
-      $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
-      $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
   $fields: { amount: Number, currency: Currency }
   $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
 
@@ -37,13 +26,14 @@ Money:
   # A price for one unit of time or work: USD 20/hour, $150 per day.
   Rate:
     $flags: [ CASE_INSENSITIVE ]
-    $local:
-      Unit:
-        Hour: { $patterns: [ 'hours?', 'hrs?', 'h' ], $value: 'hour' }
-        Day: { $patterns: [ 'days?', 'd' ], $value: 'day' }
-        Week: { $patterns: [ 'weeks?', 'wk' ], $value: 'week' }
-        Month: { $patterns: [ 'months?', 'mo' ], $value: 'month' }
-        Item: { $patterns: [ 'units?', 'items?', 'pcs', 'each', 'ea' ], $value: 'unit' }
-    $fields: { per: Unit }
+    $fields: { per: RateUnit }
     $patterns: '(#{currency} ?#{amount}|#{amount} ?#{currency})( ?/ ?| per )#{per}'
     $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
+
+RateUnit:
+  $flags: [ CASE_INSENSITIVE ]
+  Hour: { $patterns: [ 'hours?', 'hrs?', 'h' ], $value: 'hour' }
+  Day: { $patterns: [ 'days?', 'd' ], $value: 'day' }
+  Week: { $patterns: [ 'weeks?', 'wk' ], $value: 'week' }
+  Month: { $patterns: [ 'months?', 'mo' ], $value: 'month' }
+  Item: { $patterns: [ 'units?', 'items?', 'pcs', 'each', 'ea' ], $value: 'unit' }

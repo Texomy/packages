@@ -1,13 +1,9 @@
 # Numbers with optional thousands separators and a fraction: 5,000.00, 48, 0.75. A comma separates groups of
 # three digits, so 1,2,3 is three numbers. The value is the number.
-# Money, percentages and masses read their numbers on their own, so import this module where a bare number
-# is a fact, such as a quantity.
+
+$find: [ 'Number' ]
 
 Number:
-  $local:
-    Digits: '\d+'
-    Head: '\d{1,3}'
-    Group: '\d{3}'
   $fields:
     whole: Digits
     head: Head
@@ -15,3 +11,9 @@ Number:
     fraction: Digits
   $patterns: '(#{head},#{groups}|#{whole})(\.#{fraction})?'
   $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
+
+Digits: '\d+'
+
+Head: '\d{1,3}'
+
+Group: '\d{3}'
