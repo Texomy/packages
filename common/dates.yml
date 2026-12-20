@@ -1,9 +1,13 @@
 # Calendar dates written with the month as a number or a name: 2024-12-19, 19.12.2024, 12/19/2024, 3/1/24,
 # 19 December 2024, 19-Dec-2024, Thursday, December 19th, 2024. The value is the ISO date. A year of two digits
 # is 2000 to 2049 from 00 to 49 and 1950 to 1999 from 50 to 99.
+#
+# A range of dates is two of them, or one that names the year, or the month and the year, once for both:
+# 2024-12-02 through 2024-12-13, July 1 - July 31, 2014, Dec. 1 – 15, 2024. The value is its first and last day.
 
 $flags: [ CASE_INSENSITIVE ]
-$find: [ 'Date' ]
+# A range before a date: it starts as its first date does.
+$find: [ 'DateRange', 'Date' ]
 
 Date:
   $fields: { year: Year, month: Month, day: Day }
@@ -32,7 +36,30 @@ Date:
   # December 19, 2024, Thursday, December 19th, 2024
   MonthDay:
     $fields: { year: 'Year::Full', month: 'Month::Name' }
-    $patterns: '(${Weekday},? )?#{month} #{day}(st|nd|rd|th)?,? #{year}'
+    $patterns: '(${Weekday},? )?#{month} #{day}(st|nd|rd|th)? ?,? #{year}'
+
+DateRange:
+
+  # 2024-12-02 through 2024-12-13, 8/1/2021 - 8/30/2021, January 1, 2006 – March 31, 2006
+  Dates:
+    $fields: { start: Date, end: Date }
+    $patterns: '(from )?#{start}${Till}#{end}'
+    $value: { start: '#{start}', end: '#{end}' }
+
+  # July 1 - July 31, 2014: the year once for both days
+  Months:
+    $fields: { startMonth: 'Month::Name', startDay: Day, endMonth: 'Month::Name', endDay: Day, year: 'Year::Full' }
+    $patterns: '(from )?#{startMonth} #{startDay}${Till}#{endMonth} #{endDay} ?,? #{year}'
+    $value: { start: '#{year}-#{startMonth}-#{startDay}', end: '#{year}-#{endMonth}-#{endDay}' }
+
+  # Dec. 1 – 15, 2024: the month and the year once for both days
+  Days:
+    $fields: { month: 'Month::Name', startDay: Day, endDay: Day, year: 'Year::Full' }
+    $patterns: '#{month} #{startDay}${Till}#{endDay} ?,? #{year}'
+    $value: { start: '#{year}-#{month}-#{startDay}', end: '#{year}-#{month}-#{endDay}' }
+
+# What stands between the two ends of a range: a word or a dash.
+Till: ' (through|thru|to|until|till) | ?[-–—] ?'
 
 Year:
   Full: '\d{4}'
