@@ -1,0 +1,8 @@
+$imports: 'provinces'
+
+provinces:
+  input: 'Registered in Quebec, Ontario and BRITISH COLUMBIA.'
+  output:
+    - !Province::Quebec 'QC'
+    - !Province::Ontario 'ON'
+    - !Province::BritishColumbia 'BC'

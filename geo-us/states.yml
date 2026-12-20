@@ -1,6 +1,8 @@
 # US states and the District of Columbia by name: Texas, NEW YORK. The value is the USPS code.
 # Two-letter codes such as TX are in codes.yml and, next to a city, in places.yml.
 
+$find: [ 'State' ]
+
 State:
   Alabama: { $patterns: [ 'ALABAMA', 'Alabama' ], $value: 'AL' }
   Alaska: { $patterns: [ 'ALASKA', 'Alaska' ], $value: 'AK' }

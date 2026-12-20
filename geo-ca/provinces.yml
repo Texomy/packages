@@ -1,12 +1,14 @@
 # Canadian provinces and territories by name: Ontario, Québec, NOVA SCOTIA. The value is the Canada Post
 # code. Two-letter codes such as ON are in codes.yml and, next to a city, in places.yml.
 
+$find: [ 'Province' ]
+
 Province:
   Alberta: { $patterns: [ 'ALBERTA', 'Alberta' ], $value: 'AB' }
   BritishColumbia: { $patterns: [ 'BRITISH COLUMBIA', 'British Columbia' ], $value: 'BC' }
   Manitoba: { $patterns: [ 'MANITOBA', 'Manitoba' ], $value: 'MB' }
   NewBrunswick: { $patterns: [ 'NEW BRUNSWICK', 'New Brunswick' ], $value: 'NB' }
-  NewfoundlandAndLabrador: { $patterns: [ 'NEWFOUNDLAND', 'Newfoundland', 'NEWFOUNDLAND AND LABRADOR', 'Newfoundland and Labrador' ], $value: 'NL' }
+  NewfoundlandAndLabrador: { $patterns: [ 'NEWFOUNDLAND AND LABRADOR', 'NEWFOUNDLAND', 'Newfoundland and Labrador', 'Newfoundland' ], $value: 'NL' }
   NorthwestTerritories: { $patterns: [ 'NORTHWEST TERRITORIES', 'Northwest Territories' ], $value: 'NT' }
   NovaScotia: { $patterns: [ 'NOVA SCOTIA', 'Nova Scotia' ], $value: 'NS' }
   Nunavut: { $patterns: [ 'NUNAVUT', 'Nunavut' ], $value: 'NU' }
@@ -14,4 +16,4 @@ Province:
   PrinceEdwardIsland: { $patterns: [ 'PRINCE EDWARD ISLAND', 'Prince Edward Island' ], $value: 'PE' }
   Quebec: { $patterns: [ 'QUEBEC', 'Quebec', 'QUÉBEC', 'Québec' ], $value: 'QC' }
   Saskatchewan: { $patterns: [ 'SASKATCHEWAN', 'Saskatchewan' ], $value: 'SK' }
-  Yukon: { $patterns: [ 'YUKON', 'Yukon', 'YUKON TERRITORY', 'Yukon Territory' ], $value: 'YT' }
+  Yukon: { $patterns: [ 'YUKON TERRITORY', 'YUKON', 'Yukon Territory', 'Yukon' ], $value: 'YT' }

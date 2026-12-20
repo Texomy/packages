@@ -1,6 +1,8 @@
 # Country codes from ISO 3166-1: UA, UKR, US, USA. The value is the alpha-2 code. Two capital letters
 # also spell ordinary words (IN, IT, NO), so import this module where codes are expected.
 
+$find: [ 'CountryCode' ]
+
 CountryCode:
   Afghanistan: { $patterns: [ 'AF', 'AFG' ], $value: 'AF' }
   AlandIslands: { $patterns: [ 'AX', 'ALA' ], $value: 'AX' }

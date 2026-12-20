@@ -2,6 +2,8 @@
 # letters also spell words and other abbreviations (IN, OR, MD, CO), so import this module where codes
 # are expected. A city with its state, see places.yml, reads the codes without this module.
 
+$find: [ 'StateCode' ]
+
 StateCode:
   Alabama: { $patterns: 'AL', $value: 'AL' }
   Alaska: { $patterns: 'AK', $value: 'AK' }

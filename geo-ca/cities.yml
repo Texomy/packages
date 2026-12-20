@@ -2,6 +2,8 @@
 # Some of these names are also ordinary words or names of people (Orangeville, Victoria); a place with
 # its province, see places.yml, is a safer match.
 
+$find: [ 'City' ]
+
 City:
   $patterns: [
     'Abbotsford', 'Airdrie', 'Ajax', 'Alliston', 'Alma', 'Amos', 'Ancaster', 'Aurora', 'Aylmer', 'Baie-Comeau',
@@ -20,23 +22,23 @@ City:
     'Innisfil', 'Joliette', 'Kamloops', 'Kanata', 'Kelowna', 'Kenora', 'Kingston', 'Kingsville', 'Kirkland',
     'Kitchener', 'L[''’]Ancienne-Lorette', 'L[''’]Assomption', 'L[''’]Ile-Bizard-Sainte-Genevieve',
     'L[''’]Île-Bizard–Sainte-Geneviève', 'La Prairie', 'LaSalle', 'Lafleche', 'Laflèche', 'Lake Country',
-    'Langford', 'Langley', 'Laval', 'Laval-des-Rapides', 'Le Plateau-Mont-Royal', 'Le Sud-Ouest', 'Leamington',
+    'Langford', 'Langley', 'Laval-des-Rapides', 'Laval', 'Le Plateau-Mont-Royal', 'Le Sud-Ouest', 'Leamington',
     'Leduc', 'Les Coteaux', 'Lethbridge', 'Levis', 'Lindsay', 'Lloydminster', 'London', 'Longueuil',
     'Lower Sackville', 'Lutes Mountain', 'Lévis', 'Magog', 'Maple Ridge', 'Markham', 'Mascouche',
     'Medicine Hat', 'Mercier-Hochelaga-Maisonneuve', 'Mercier–Hochelaga-Maisonneuve', 'Midland', 'Milton',
     'Mirabel', 'Miramichi', 'Mission', 'Mississauga', 'Moncton', 'Mont-Royal', 'Mont-Saint-Hilaire',
-    'Montreal', 'Montreal-Nord', 'Montréal', 'Montréal-Nord', 'Moose Jaw', 'Mount Pearl', 'Nanaimo', 'Nepean',
+    'Montreal-Nord', 'Montreal', 'Montréal-Nord', 'Montréal', 'Moose Jaw', 'Mount Pearl', 'Nanaimo', 'Nepean',
     'Neufchatel-Est-Lebourgneuf', 'Neufchâtel-Est–Lebourgneuf', 'New Glasgow', 'New Westminster', 'Newmarket',
     'Niagara Falls', 'Niagara-on-the-Lake', 'Norfolk County', 'North Battleford', 'North Bay',
     'North Cowichan', 'North Vancouver', 'Oak Bay', 'Oakville', 'Okotoks', 'Orangeville', 'Orillia', 'Orleans',
-    'Orléans', 'Oshawa', 'Ottawa', 'Ottawa South', 'Owen Sound', 'Paradise', 'Penticton', 'Petawawa',
-    'Peterborough', 'Pickering', 'Pierrefonds', 'Pierrefonds-Roxboro', 'Pitt Meadows', 'Pointe-Claire',
+    'Orléans', 'Oshawa', 'Ottawa South', 'Ottawa', 'Owen Sound', 'Paradise', 'Penticton', 'Petawawa',
+    'Peterborough', 'Pickering', 'Pierrefonds-Roxboro', 'Pierrefonds', 'Pitt Meadows', 'Pointe-Claire',
     'Port Alberni', 'Port Colborne', 'Port Coquitlam', 'Port Moody', 'Prince Albert', 'Prince Edward',
     'Prince George', 'Quebec', 'Quinte West', 'Quispamsis', 'Québec', 'Red Deer', 'Regina', 'Repentigny',
-    'Richmond', 'Richmond Hill', 'Riley Park', 'Rimouski', 'Riverview',
+    'Richmond Hill', 'Richmond', 'Riley Park', 'Rimouski', 'Riverview',
     'Riviere-des-Prairies-Pointe-aux-Trembles', 'Riviere-du-Loup', 'Rivière-des-Prairies–Pointe-aux-Trembles',
     'Rivière-du-Loup', 'Rosemont-La Petite-Patrie', 'Rosemont–La Petite-Patrie', 'Rouyn-Noranda', 'Saanich',
-    'Saguenay', 'Saint John', 'Saint John West', 'Saint-Augustin-de-Desmaures', 'Saint-Basile-le-Grand',
+    'Saguenay', 'Saint John West', 'Saint John', 'Saint-Augustin-de-Desmaures', 'Saint-Basile-le-Grand',
     'Saint-Bruno-de-Montarville', 'Saint-Charles-Borromee', 'Saint-Charles-Borromée', 'Saint-Constant',
     'Saint-Eustache', 'Saint-Georges', 'Saint-Hyacinthe', 'Saint-Jean-sur-Richelieu', 'Saint-Jerome',
     'Saint-Jérôme', 'Saint-Lazare', 'Saint-Lin-Laurentides', 'Saint-Louis-de-Terrebonne', 'Saint-Michel',
@@ -48,7 +50,7 @@ City:
     'Swift Current', 'Sydney', 'Sylvan Lake', 'Tecumseh', 'Terrace', 'Terrebonne', 'Thetford-Mines',
     'Thornhill', 'Thorold', 'Thunder Bay', 'Tillsonburg', 'Timmins', 'Toronto', 'Trois-Rivieres',
     'Trois-Rivières', 'Uxbridge', 'Val-d[''’]Or', 'Val-des-Arbres', 'Valley East', 'Vancouver', 'Vanier',
-    'Varennes', 'Vaudreuil-Dorion', 'Vaughan', 'Vernon', 'Victoria', 'Victoria-Fraserview', 'Victoriaville',
+    'Varennes', 'Vaudreuil-Dorion', 'Vaughan', 'Vernon', 'Victoria-Fraserview', 'Victoria', 'Victoriaville',
     'Ville-Marie', 'Villeray-Saint-Michel-Parc-Extension', 'Villeray–Saint-Michel–Parc-Extension',
     'Wasaga Beach', 'Waterdown', 'Waterloo', 'Welland', 'West Kelowna', 'West Vancouver', 'Westmount',
     'Whitby', 'Whitchurch-Stouffville', 'White Rock', 'Whitehorse', 'Willowdale', 'Windsor', 'Winnipeg',

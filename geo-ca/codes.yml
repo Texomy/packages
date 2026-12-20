@@ -2,6 +2,8 @@
 # letters also spell words and other abbreviations (ON, PE, NS), so import this module where codes are
 # expected. A city with its province, see places.yml, reads the codes without this module.
 
+$find: [ 'ProvinceCode' ]
+
 ProvinceCode:
   Alberta: { $patterns: 'AB', $value: 'AB' }
   BritishColumbia: { $patterns: 'BC', $value: 'BC' }

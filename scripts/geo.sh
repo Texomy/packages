@@ -73,12 +73,35 @@ def variants(name):
     forms |= {fold(form) for form in forms}
     return forms
 
+def specific_first(items, texts=lambda item: [item]):
+    """The items in their order, but one whose text goes on from a whole text of another, after the end of a
+    word, stands before it: of the patterns of a type and of its subtypes the first that matches is taken."""
+    owner = {text: at for at, item in enumerate(items) for text in texts(item)}
+    after = [set() for _ in items]
+    for at, item in enumerate(items):
+        for text in texts(item):
+            for cut in range(1, len(text)):
+                short = owner.get(text[:cut])
+                if short not in (None, at) and not (text[cut - 1].isalnum() and text[cut].isalnum()):
+                    after[short].add(at)
+    order, placed = [], set()
+    def place(at, path=()):
+        if at in placed or at in path:
+            return
+        for first in sorted(after[at]):
+            place(first, (*path, at))
+        placed.add(at)
+        order.append(items[at])
+    for at in range(len(items)):
+        place(at)
+    return order
+
 def spellings(names):
     forms = set()
     for name in names:
         for form in variants(name):
             forms |= {form, form.upper()}
-    return sorted(forms, key=lambda f: (f.lower(), f))
+    return specific_first(sorted(forms, key=lambda f: (f.lower(), f)))
 
 def type_name(name):
     words = re.split(r"[^A-Za-z0-9]+", fold(name.replace(' & ', ' and ').replace('St. ', 'Saint ')))
@@ -129,18 +152,25 @@ for code, mapping in codes.items():
     countries.append((type_name(named), code, mapping['_alpha3'], [main, *alts, *EXTRA.get(code, [])]))
 countries.sort()
 assert len({c[0] for c in countries}) == len(countries), 'country type names collide'
+# A spelling that two countries share stays with the first of them.
+taken = set()
+for at, (name, code, alpha3, spelled) in enumerate(countries):
+    own = [s for s in spellings(spelled) if s not in taken]
+    taken |= set(own)
+    countries[at] = (name, code, alpha3, own)
+countries = specific_first(countries, lambda c: c[3])
 
 out = ['# Countries and territories by their English names: Ukraine, United States, Côte d’Ivoire, UNITED KINGDOM.',
        '# The value is the ISO 3166-1 alpha-2 code. Names match as written or in capitals, with or without accents.',
-       '', 'Country:']
+       '', "$find: [ 'Country' ]", '', 'Country:']
 for name, code, alpha3, spelled in countries:
-    pats = flow([quote(regex(s)) for s in spellings(spelled)], '  ')
+    pats = flow([quote(regex(s)) for s in spelled], '  ')
     out.append(f"  {name}: {{ $patterns: {pats}, $value: '{code}' }}")
 write(packages / 'geo-countries' / 'countries.yml', '\n'.join(out) + '\n')
 
 out = ['# Country codes from ISO 3166-1: UA, UKR, US, USA. The value is the alpha-2 code. Two capital letters',
        '# also spell ordinary words (IN, IT, NO), so import this module where codes are expected.',
-       '', 'CountryCode:']
+       '', "$find: [ 'CountryCode' ]", '', 'CountryCode:']
 for name, code, alpha3, _ in countries:
     out.append(f"  {name}: {{ $patterns: [ '{code}', '{alpha3}' ], $value: '{code}' }}")
 write(packages / 'geo-countries' / 'codes.yml', '\n'.join(out) + '\n')
@@ -172,20 +202,22 @@ def country(c):
         if row[8] == c['iso'] and row[7] not in NOT_CITIES:
             cities |= {row[1], row[2]}
     ordered = sorted(regions.items(), key=lambda r: r[1])
+    ordered = specific_first(ordered, lambda r: spellings([r[1], *c.get('extra', {}).get(r[0], [])]))
 
-    out = [*c['regions_doc'], '', f'{kind}:']
+    out = [*c['regions_doc'], '', f"$find: [ '{kind}' ]", '', f'{kind}:']
     for code, name in ordered:
         names = [name, *c.get('extra', {}).get(code, [])]
         pats = flow([quote(regex(n)) for n in spellings(names)], '  ')
         out.append(f"  {type_name(name)}: {{ $patterns: {pats}, $value: '{code}' }}")
     write(folder / c['regions_file'], '\n'.join(out) + '\n')
 
-    out = [*c['codes_doc'], '', f'{kind}Code:']
+    out = [*c['codes_doc'], '', f"$find: [ '{kind}Code' ]", '', f'{kind}Code:']
     for code, name in ordered:
         out.append(f"  {type_name(name)}: {{ $patterns: '{code}', $value: '{code}' }}")
     write(folder / 'codes.yml', '\n'.join(out) + '\n')
 
-    out = [*c['cities_doc'], '', 'City:', '  $patterns: ' + flow([quote(regex(n)) for n in sorted(cities)], '  ')]
+    out = [*c['cities_doc'], '', "$find: [ 'City' ]", '', 'City:',
+           '  $patterns: ' + flow([quote(regex(n)) for n in specific_first(sorted(cities))], '  ')]
     write(folder / 'cities.yml', '\n'.join(out) + '\n')
 
     post, post_field = c['postal']
@@ -193,6 +225,8 @@ def country(c):
     write(folder / 'places.yml', f"""{c['places_doc']}
 
 $imports: [ '{c['regions_file'][:-4]}', 'cities' ]
+
+$find: [ 'Place' ]
 
 Place:
   $local:

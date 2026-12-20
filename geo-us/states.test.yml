@@ -1,0 +1,7 @@
+$imports: 'states'
+
+states:
+  input: 'Licensed in Texas and NEW YORK.'
+  output:
+    - !State::Texas 'TX'
+    - !State::NewYork 'NY'
