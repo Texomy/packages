@@ -201,6 +201,8 @@ def country(c):
         row = line.split('\t')
         if row[8] == c['iso'] and row[7] not in NOT_CITIES:
             cities |= {row[1], row[2]}
+    # Names addresses write that GeoNames gives in another form.
+    cities |= set(c.get('cities', []))
     ordered = sorted(regions.items(), key=lambda r: r[1])
     ordered = specific_first(ordered, lambda r: spellings([r[1], *c.get('extra', {}).get(r[0], [])]))
 
@@ -252,6 +254,7 @@ country({
     'cities_doc': ["# US cities, towns and villages of 15,000 people or more: Austin, Winston-Salem, Coeur d'Alene.",
                    '# Many of these names are also ordinary words or names of people (Commerce, Mission, Florence); a place',
                    '# with its state, see places.yml, is a safer match.'],
+    'cities': ['New York'],
     'postal': (r'\d{5}(-\d{4})?', 'zip'),
     'places_doc': '# A city with its state and an optional ZIP code: Austin, TX 78701; Dallas, Texas; Salem, OR 97301-1234.',
     'manifest': {'name': 'texomy.geo.us', 'version': '1.0.0', 'texomy': 1,

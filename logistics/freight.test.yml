@@ -62,8 +62,20 @@ plural_abbreviations:
     - !PackageType::Carton 'carton'
     - !PackageType::Piece 'piece'
 
-abbreviations_in_lower_case_are_not_read:
-  input: 'plt ctn skd drm bx cs pcs bdl crt rol'
+abbreviations_in_lower_case:
+  input: '48 ctns on 2 plts, 1 skd, 4 drms, 12 pcs, 3 bdls, 2 crts, 5 rols'
+  output:
+    - !PackageType::Carton 'carton'
+    - !PackageType::Pallet 'pallet'
+    - !PackageType::Skid 'skid'
+    - !PackageType::Drum 'drum'
+    - !PackageType::Piece 'piece'
+    - !PackageType::Bundle 'bundle'
+    - !PackageType::Crate 'crate'
+    - !PackageType::Roll 'roll'
+
+short_abbreviations_in_lower_case_are_not_read:
+  input: 'bx cs dr rl pal pce'
   output: []
 
 other_words:

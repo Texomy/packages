@@ -10,3 +10,8 @@ places:
     - !Place { city: 'Springfield', state: 'IL', zip: null }
     - !Place { city: 'Winston-Salem', state: 'NC', zip: '27101-1234' }
     - !Place { city: "Coeur d'Alene", state: 'ID', zip: null }
+
+new_york_as_addresses_write_it:
+  input: '26 Federal Plaza, New York, NY 10278'
+  output:
+    - !Place { city: 'New York', state: 'NY', zip: '10278' }
