@@ -10,7 +10,7 @@ permissions:
 
 env:
   # The texomy release the packages are tested with; raise it when the packages use newer syntax.
-  TEXOMY_VERSION: v1.0.0-rc.14
+  TEXOMY_VERSION: v1.0.0-beta.1
 
 jobs:
   test:
