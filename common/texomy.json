@@ -2,5 +2,5 @@
   "name": "texomy.common",
   "version": "1.0.0",
   "texomy": 1,
-  "description": "Values that documents state the same way in any language: currencies by ISO code or sign, and contact details with e-mail addresses, web addresses and phone numbers of any country. Numbers, money and dates are in the package of a language, such as texomy.common.en."
+  "description": "Values that documents state the same way in any language: currencies by ISO code or sign, and contact details with e-mail addresses, web addresses and phone numbers of any country. Numbers, money and dates are in the package of a language, such as texomy.lang.en."
 }
