@@ -559,13 +559,15 @@ Date::Iso:
   $fields: {{ year: 'Year::Full', month: 'Month::Numeric' }}
   $patterns: '#{{year}}-#{{month}}-#{{day}}'
 
-# 19.12.2024, 19/12/2024, 19-12-2024, 3.1.24: the day first
-Date::Numeric:
+# 19.12.2024, 3.1.24: the day first
+Date::Dotted:
   $fields: {{ month: 'Month::Numeric' }}
-  $patterns:
-    - '#{{day}}\\.#{{month}}\\.#{{year}}'
-    - '#{{day}}/#{{month}}/#{{year}}'
-    - '#{{day}}-#{{month}}-#{{year}}'
+  $patterns: '#{{day}}\\.#{{month}}\\.#{{year}}'
+
+# 19/12/2024, 19-12-2024, 3/1/24: the day first
+Date::Slashed:
+  $fields: {{ month: 'Month::Numeric' }}
+  $patterns: [ '#{{day}}/#{{month}}/#{{year}}', '#{{day}}-#{{month}}-#{{year}}' ]
 
 # {s['date'][0]}, {s['date_weekday'][0]}
 Date::DayMonth:
@@ -669,11 +671,11 @@ def tests(code, lang):
     rng = lambda kind, sample: f"!DateRange::{kind} {{ start: {quote(sample[1])}, end: {quote(sample[2])} }}"
     date = [
         case('iso', '2024-12-19', ["!Date::Iso '2024-12-19'"]),
-        case('dotted', '19.12.2024', ["!Date::Numeric '2024-12-19'"]),
-        case('slashed', '19/12/2024', ["!Date::Numeric '2024-12-19'"]),
-        case('hyphened', '19-12-2024', ["!Date::Numeric '2024-12-19'"]),
-        case('short_year_and_one_digit', '3.1.24', ["!Date::Numeric '2024-01-03'"]),
-        case('short_year_of_the_last_century', '03/01/99', ["!Date::Numeric '1999-01-03'"]),
+        case('dotted', '19.12.2024', ["!Date::Dotted '2024-12-19'"]),
+        case('slashed', '19/12/2024', ["!Date::Slashed '2024-12-19'"]),
+        case('hyphened', '19-12-2024', ["!Date::Slashed '2024-12-19'"]),
+        case('short_year_and_one_digit', '3.1.24', ["!Date::Dotted '2024-01-03'"]),
+        case('short_year_of_the_last_century', '03/01/99', ["!Date::Slashed '1999-01-03'"]),
         case('month_name', s['date'][0], [f"!Date::DayMonth {quote(s['date'][1])}"]),
         case('month_name_with_weekday', s['date_weekday'][0], [f"!Date::DayMonth {quote(s['date_weekday'][1])}"]),
         case('month_name_short', s['date_short'][0], [f"!Date::DayMonth {quote(s['date_short'][1])}"]),

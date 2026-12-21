@@ -12,8 +12,17 @@ package with its `texomy.json`. An agent that writes a spec takes these types in
 ## Values in other languages
 
 Numbers, percentages, money and dates as a language writes them, under the type names and with the values of
-`texomy.common`: a spec changes its language by the package it names. `scripts/languages.py` generates them
-from one table.
+`texomy.common`: a spec changes its language by the package it names. A document in two languages takes the
+types of one as subtypes of the other's, and the result says which read a value:
+
+```yaml
+$imports:
+  - 'common:dates'
+  - 'fr:dates': [ { Date: 'Date::Fr' } ]
+```
+
+`scripts/languages.py` generates these packages from one table: change the table or the script, not the
+generated specs, which the next run writes anew.
 
 | Package | Folder | What it reads |
 |---|---|---|
