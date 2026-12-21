@@ -2,7 +2,7 @@
   "name": "texomy.common.uk",
   "version": "1.0.0",
   "texomy": 1,
-  "description": "Numbers, percentages, amounts of money and calendar dates as Ukrainian writes them: 1 234,56, 20%, 1 234,56 грн, 19 грудня 2024 р., 19.12.2024. The values are the same as those of texomy.common: the number, the amount with the ISO code of its currency, the ISO date.",
+  "description": "Numbers, percentages, amounts of money and calendar dates as Ukrainian writes them: 1 234,56, 20%, 1 234,56 грн, 19 грудня 2024 р., 19.12.2024. The values are the same as those of texomy.common.en: the number, the amount with the ISO code of its currency, the ISO date.",
   "dependencies": {
     "common": "texomy.common:1.0.0"
   }

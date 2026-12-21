@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates the packages of values as other languages write them: common-de, common-fr and so on.
+"""Generates the packages of values as languages other than English write them: common-de, common-fr and so on.
 
-Each package gives the types of `common` under the same names and with the same values: Number, Percent, Money,
+Each package gives the types of `common-en` under the same names and with the same values: Number, Percent, Money,
 Date and DateRange. So a result does not depend on the language of the document, and a spec changes its
 language by the package it names. What differs from language to language is in the table below; everything
 else is written once, in this file. After a run, review the diff and run the tests of each package.
@@ -707,7 +707,7 @@ def main():
             'version': '1.0.0',
             'texomy': 1,
             'description': f"Numbers, percentages, amounts of money and calendar dates as {lang['language']} writes them: "
-                           f"{lang['examples']}. The values are the same as those of texomy.common: the number, the "
+                           f"{lang['examples']}. The values are the same as those of texomy.common.en: the number, the "
                            f"amount with the ISO code of its currency, the ISO date.",
             'dependencies': {'common': COMMON},
         }

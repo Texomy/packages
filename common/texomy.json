@@ -2,5 +2,5 @@
   "name": "texomy.common",
   "version": "1.0.0",
   "texomy": 1,
-  "description": "Values that documents of many kinds state: numbers and percentages, currencies and amounts of money, calendar dates, times of day, spans of time such as 30 days, contact details with phone numbers of any country, and measures: masses, lengths, areas, volumes and temperatures."
+  "description": "Values that documents state the same way in any language: currencies by ISO code or sign, and contact details with e-mail addresses, web addresses and phone numbers of any country. Numbers, money and dates are in the package of a language, such as texomy.common.en."
 }

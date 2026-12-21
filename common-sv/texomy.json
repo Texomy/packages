@@ -2,7 +2,7 @@
   "name": "texomy.common.sv",
   "version": "1.0.0",
   "texomy": 1,
-  "description": "Numbers, percentages, amounts of money and calendar dates as Swedish writes them: 1 234,56, 25 %, 1 234,56 kr, 19 december 2024, 2024-12-19. The values are the same as those of texomy.common: the number, the amount with the ISO code of its currency, the ISO date.",
+  "description": "Numbers, percentages, amounts of money and calendar dates as Swedish writes them: 1 234,56, 25 %, 1 234,56 kr, 19 december 2024, 2024-12-19. The values are the same as those of texomy.common.en: the number, the amount with the ISO code of its currency, the ISO date.",
   "dependencies": {
     "common": "texomy.common:1.0.0"
   }

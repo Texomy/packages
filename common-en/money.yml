@@ -1,6 +1,6 @@
 # Amounts of money with their currency: USD 5,000.00, 3,230.00 EUR, -$45.00, ($120.00), $150 per day.
 
-$imports: [ 'currencies', 'numbers' ]
+$imports: [ 'common:currencies', 'numbers' ]
 $find: [ 'Money' ]
 
 Money:
