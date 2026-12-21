@@ -38,3 +38,46 @@ email_address_ends_before_a_full_stop:
   input: 'Write to jane.doe@example.com.'
   output:
     - !EmailAddress 'jane.doe@example.com'
+
+phone_numbers_with_a_country_code:
+  input: '+49 30 901820, +380 44 123 45 67, +33 1 23 45 67 89 or +1 (555) 010-7788'
+  output:
+    - !PhoneNumber '+49 30 901820'
+    - !PhoneNumber '+380 44 123 45 67'
+    - !PhoneNumber '+33 1 23 45 67 89'
+    - !PhoneNumber '+1 (555) 010-7788'
+
+country_code_after_two_zeros:
+  input: '0044 20 7946 0958, 0049 30 901820, 00380 44 123 45 67, 001-555-010-7788'
+  output:
+    - !PhoneNumber '0044 20 7946 0958'
+    - !PhoneNumber '0049 30 901820'
+    - !PhoneNumber '00380 44 123 45 67'
+    - !PhoneNumber '001-555-010-7788'
+
+zero_in_brackets_after_the_country_code:
+  input: '+44 (0)20 7946 0958 and 0044 (0)20 7946 0958'
+  output:
+    - !PhoneNumber '+44 (0)20 7946 0958'
+    - !PhoneNumber '0044 (0)20 7946 0958'
+
+an_account_number_is_not_a_phone_number:
+  input: 'IBAN DE89 3704 0044 0532 0130 00, card 0012 3456 7890 1234 and 4111 1111 1111 1111, account 0034 5678 9012'
+  output: []
+
+two_zeros_before_a_run_of_digits_are_not_a_country_code:
+  input: '00441234567890, ref 0049-123-456, order 0001 20 7946 0958'
+  output: []
+
+a_date_is_not_a_phone_number:
+  input: '2024-12-19, 19.12.2024, 12/19/2024, 12-19-2024, 2024 12 19'
+  output: []
+
+phone_number_in_a_line_of_a_table:
+  input: |-
+    Name        Phone              Account
+    Jane Doe    +49 30 901820      1002003000
+    John Roe    555.010.7788       0012 3456 7890
+  output:
+    - !PhoneNumber '+49 30 901820'
+    - !PhoneNumber '555.010.7788'

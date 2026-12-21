@@ -1,0 +1,54 @@
+$imports: 'cards'
+
+masked_groups:
+  input: '**** **** **** 1234'
+  output:
+    - !MaskedCard { last4: '1234', brand: null }
+
+masked_with_hyphens:
+  input: 'Card XXXX-XXXX-XXXX-1234'
+  output:
+    - !MaskedCard { last4: '1234', brand: null }
+
+masked_without_spaces:
+  input: 'xxxxxxxxxxxx4321, ****1005, •••• 4242'
+  output:
+    - !MaskedCard { last4: '4321', brand: null }
+    - !MaskedCard { last4: '1005', brand: null }
+    - !MaskedCard { last4: '4242', brand: null }
+
+ending_in:
+  input: 'Paid with card ending in 1234'
+  output:
+    - !MaskedCard { last4: '1234', brand: null }
+
+brand_ending:
+  input: 'Visa ending 1234, Mastercard ending in 9876, Amex card ending with 1005'
+  output:
+    - !MaskedCard { last4: '1234', brand: 'Visa' }
+    - !MaskedCard { last4: '9876', brand: 'Mastercard' }
+    - !MaskedCard { last4: '1005', brand: 'American Express' }
+
+brand_before_a_mask:
+  input: 'VISA **** **** **** 4242, MasterCard XXXX-5454, Discover x1117, Visa ...2222'
+  output:
+    - !MaskedCard { last4: '4242', brand: 'Visa' }
+    - !MaskedCard { last4: '5454', brand: 'Mastercard' }
+    - !MaskedCard { last4: '1117', brand: 'Discover' }
+    - !MaskedCard { last4: '2222', brand: 'Visa' }
+
+four_digits_alone_are_no_card:
+  input: 'Visa 1234, in 2024, PIN 0000, *2024, x1234'
+  output: []
+
+a_full_number_is_not_read:
+  input: '4111 1111 1111 1111 and 4111111111111111'
+  output: []
+
+a_mask_without_four_digits:
+  input: '**** **** **** 12, XXXX-XXXX, ending in 12345'
+  output: []
+
+words_about_a_year_are_no_card:
+  input: 'for the year ending in 2024'
+  output: []

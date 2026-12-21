@@ -14,3 +14,69 @@ hryvnia_sign:
   input: '₴'
   output:
     - !Currency::Uah 'UAH'
+
+iso_codes_of_other_currencies:
+  input: 'SEK NOK DKK PLN CZK HUF RON BGN TRY ILS INR KRW BRL MXN ZAR NZD SGD HKD AED SAR'
+  output:
+    - !Currency::Sek 'SEK'
+    - !Currency::Nok 'NOK'
+    - !Currency::Dkk 'DKK'
+    - !Currency::Pln 'PLN'
+    - !Currency::Czk 'CZK'
+    - !Currency::Huf 'HUF'
+    - !Currency::Ron 'RON'
+    - !Currency::Bgn 'BGN'
+    - !Currency::Try 'TRY'
+    - !Currency::Ils 'ILS'
+    - !Currency::Inr 'INR'
+    - !Currency::Krw 'KRW'
+    - !Currency::Brl 'BRL'
+    - !Currency::Mxn 'MXN'
+    - !Currency::Zar 'ZAR'
+    - !Currency::Nzd 'NZD'
+    - !Currency::Sgd 'SGD'
+    - !Currency::Hkd 'HKD'
+    - !Currency::Aed 'AED'
+    - !Currency::Sar 'SAR'
+
+signs_of_one_currency:
+  input: 'zł Kč ₺ ₪ ₹ ₩ ฿ ₱ ₫ ₦'
+  output:
+    - !Currency::Pln 'PLN'
+    - !Currency::Czk 'CZK'
+    - !Currency::Try 'TRY'
+    - !Currency::Ils 'ILS'
+    - !Currency::Inr 'INR'
+    - !Currency::Krw 'KRW'
+    - !Currency::Thb 'THB'
+    - !Currency::Php 'PHP'
+    - !Currency::Vnd 'VND'
+    - !Currency::Ngn 'NGN'
+
+letters_before_the_dollar_name_another_currency:
+  input: 'R$, HK$, NZ$, S$, SG$, MX$, NT$, A$, CA$, US$ and $'
+  output:
+    - !Currency::Brl 'BRL'
+    - !Currency::Hkd 'HKD'
+    - !Currency::Nzd 'NZD'
+    - !Currency::Sgd 'SGD'
+    - !Currency::Sgd 'SGD'
+    - !Currency::Mxn 'MXN'
+    - !Currency::Twd 'TWD'
+    - !Currency::Aud 'AUD'
+    - !Currency::Cad 'CAD'
+    - !Currency::Usd 'USD'
+    - !Currency::Usd 'USD'
+
+letters_that_end_a_word_before_the_dollar_are_not_its_sign:
+  input: 'PAR$'
+  output:
+    - !Currency::Usd 'USD'
+
+a_code_in_small_letters_is_a_word:
+  input: 'try to sar, nok, php'
+  output: []
+
+a_sign_of_several_currencies_is_not_read:
+  input: 'kr, Rs, Ft, Dhs, RM'
+  output: []

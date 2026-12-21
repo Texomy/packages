@@ -2,5 +2,5 @@
   "name": "texomy.common",
   "version": "1.0.0",
   "texomy": 1,
-  "description": "Values that documents of many kinds state: numbers and percentages, currencies and amounts of money, calendar dates, times of day, contact details and masses."
+  "description": "Values that documents of many kinds state: numbers and percentages, currencies and amounts of money, calendar dates, times of day, spans of time such as 30 days, contact details with phone numbers of any country, and measures: masses, lengths, areas, volumes and temperatures."
 }

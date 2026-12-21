@@ -1,0 +1,30 @@
+$imports: 'numbers'
+
+grouped_with_fraction:
+  input: '1.234,56'
+  output:
+    - !Number 1234.56
+
+fraction_without_groups:
+  input: '1234,5'
+  output:
+    - !Number 1234.5
+
+grouped:
+  input: '12.000'
+  output:
+    - !Number 12000
+
+whole:
+  input: '48'
+  output:
+    - !Number 48
+
+fraction:
+  input: '0,75'
+  output:
+    - !Number 0.75
+
+words_have_no_number:
+  input: 'A-B, C'
+  output: []

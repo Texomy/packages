@@ -1,0 +1,20 @@
+# Numbers as Ukrainian writes them, with optional thousands separators and a fraction after a comma:
+# 1 234,56, 48, 0,75. The value is the number. A space, no-break or not, separates groups of
+# three digits, so of two numbers one space apart the second joins the first when it has three digits.
+
+$find: [ 'Number' ]
+
+Number:
+  $fields:
+    whole: Digits
+    head: Head
+    groups: { $type: 'Group[]', $separator: '[ \x{A0}\x{202F}\x{2009}]' }
+    fraction: Digits
+  $patterns: '(#{head}[ \x{A0}\x{202F}\x{2009}]#{groups}|#{whole})(,#{fraction})?'
+  $value: { $decimal: '[#{head}#{groups}][#{whole}][.#{fraction}]' }
+
+Digits: '\d+'
+
+Head: '\d{1,3}'
+
+Group: '\d{3}'

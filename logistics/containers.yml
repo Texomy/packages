@@ -1,0 +1,19 @@
+# Shipping container numbers of ISO 6346: MSKU1234567, MSKU 123456 7, MSKU 123456-7. Three capital letters of
+# the owner, the category letter U, J or Z, six digits of the serial number and the check digit. The value
+# is the number without spaces.
+#
+# The check digit is read and not verified: a checksum cannot be computed in a spec. Any four capital
+# letters that end in U, J or Z before seven digits are read as a container number.
+
+$find: [ 'ContainerNumber' ]
+
+ContainerNumber:
+  $fields: { prefix: Prefix, serial: Serial, check: Check }
+  $patterns: '#{prefix} ?#{serial}[ -]?#{check}'
+  $value: '#{prefix}#{serial}#{check}'
+
+  Prefix: '[A-Z]{3}[UJZ]'
+
+  Serial: '\d{6}'
+
+  Check: '\d'

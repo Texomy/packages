@@ -1,0 +1,66 @@
+$imports: 'terms'
+
+net_days:
+  input: 'Terms: Net 30'
+  output:
+    - !PaymentTerms::Net { days: 30 }
+
+net_days_in_other_words:
+  input: 'NET 60 DAYS, N30, Net due in 45 days, 30 days net'
+  output:
+    - !PaymentTerms::Net { days: 60 }
+    - !PaymentTerms::Net { days: 30 }
+    - !PaymentTerms::Net { days: 45 }
+    - !PaymentTerms::Net { days: 30 }
+
+payable_within_days:
+  input: 'Payable within 30 days. Payment due within 14 days.'
+  output:
+    - !PaymentTerms::Net { days: 30 }
+    - !PaymentTerms::Net { days: 14 }
+
+discount:
+  input: '2/10 Net 30'
+  output:
+    - !PaymentTerms::Discount { days: 30, discount: 2, discountDays: 10 }
+
+discount_in_other_forms:
+  input: '2/10, n/30; 1.5% 10 Net 45; 2% 10 days, net 30 days'
+  output:
+    - !PaymentTerms::Discount { days: 30, discount: 2, discountDays: 10 }
+    - !PaymentTerms::Discount { days: 45, discount: 1.5, discountDays: 10 }
+    - !PaymentTerms::Discount { days: 30, discount: 2, discountDays: 10 }
+
+on_receipt:
+  input: 'Due on receipt; Due upon receipt; Payment due upon receipt of invoice'
+  output:
+    - !PaymentTerms::OnReceipt { days: 0 }
+    - !PaymentTerms::OnReceipt { days: 0 }
+    - !PaymentTerms::OnReceipt { days: 0 }
+
+events:
+  input: 'EOM, COD, CIA, Cash on Delivery, cash in advance'
+  output:
+    - !PaymentTerms::EndOfMonth { due: 'EOM' }
+    - !PaymentTerms::CashOnDelivery { due: 'COD' }
+    - !PaymentTerms::CashInAdvance { due: 'CIA' }
+    - !PaymentTerms::CashOnDelivery { due: 'COD' }
+    - !PaymentTerms::CashInAdvance { due: 'CIA' }
+
+days_from_the_end_of_the_month:
+  input: 'Net 30 EOM and 45 days end of month'
+  output:
+    - !PaymentTerms::EndOfMonth::After { days: 30, due: 'EOM' }
+    - !PaymentTerms::EndOfMonth::After { days: 45, due: 'EOM' }
+
+abbreviations_in_lower_case_are_words:
+  input: 'the cod was fresh, eom, cia'
+  output: []
+
+net_without_days:
+  input: 'net income of 30 million, internet 30, the net amount, received on 30 days notice'
+  output: []
+
+a_fraction_is_not_a_discount:
+  input: '2/10 of the items, 12/10/2024'
+  output: []

@@ -55,3 +55,35 @@ symbol_at_the_left_edge_of_a_column:
   input: '£    189.95'
   output:
     - !Money::Amount { amount: 189.95, currency: 'GBP' }
+
+real_and_dollar:
+  input: 'R$ 10 and $10'
+  output:
+    - !Money::Amount { amount: 10, currency: 'BRL' }
+    - !Money::Amount { amount: 10, currency: 'USD' }
+
+dollars_of_other_countries:
+  input: 'HK$ 250.50, NZ$5, S$ 12, MX$1,200, US$ 7'
+  output:
+    - !Money::Amount { amount: 250.50, currency: 'HKD' }
+    - !Money::Amount { amount: 5, currency: 'NZD' }
+    - !Money::Amount { amount: 12, currency: 'SGD' }
+    - !Money::Amount { amount: 1200, currency: 'MXN' }
+    - !Money::Amount { amount: 7, currency: 'USD' }
+
+sign_after_the_amount:
+  input: '100 zł, 250 Kč, 1,500 SEK'
+  output:
+    - !Money::Amount { amount: 100, currency: 'PLN' }
+    - !Money::Amount { amount: 250, currency: 'CZK' }
+    - !Money::Amount { amount: 1500, currency: 'SEK' }
+
+negative_with_a_sign_of_two_characters:
+  input: '-R$ 5 and (HK$ 3)'
+  output:
+    - !Money::Negative { amount: -5, currency: 'BRL' }
+    - !Money::Negative { amount: -3, currency: 'HKD' }
+
+an_abbreviation_of_several_currencies_is_no_money:
+  input: 'Rs 500, 100 kr, 25 Ft'
+  output: []

@@ -1,0 +1,6 @@
+{
+  "name": "texomy.finance",
+  "version": "1.0.0",
+  "texomy": 1,
+  "description": "Values that financial documents state in a strict format: IBANs (DE89 3704 0044 0532 0130 00), BIC / SWIFT codes (DEUTDEFF), payment terms (Net 30, 2/10 Net 30, Due on receipt), masked payment cards (Visa ending in 1234) and tax identifiers (EU and UK VAT numbers such as DE123456789, US EIN 12-3456789)."
+}

@@ -1,0 +1,12 @@
+# Percentages as Swedish writes them: 25 %, 7,5 procent, -3%. The value is the number.
+
+$imports: [ 'numbers' ]
+$find: [ 'Percent' ]
+
+Percent:
+  $flags: [ CASE_INSENSITIVE ]
+  $fields: { minus: Minus, number: Number }
+  $patterns: '(\B#{minus})?#{number}[ \x{A0}\x{202F}]?(%|procent)'
+  $value: { $decimal: '[#{minus}]#{number}' }
+
+Minus: '[-−]'

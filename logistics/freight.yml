@@ -1,0 +1,51 @@
+# Freight classes and the types of packages on bills of lading and packing lists.
+#
+# A freight class is one of the 18 classes of the National Motor Freight Classification after its word:
+# Class 70, Class 92.5, Freight class: 125, CL 55. The value is the class as printed, a string: '92.5'.
+# A number that is no class, as in Class 75 or Class of 2024, is not read, and a class without the word
+# is a bare number and is not read either.
+#
+# A package type, the handling unit a shipment is counted in, is read by its word or its abbreviation:
+# pallets, PLT, cartons, CTN, skid, SKD, drums, DRM, boxes, BX, cases, CS, pieces, PCS, bundles, BDL, crates,
+# CRT, rolls, ROL. The value is the word in the singular: 'pallet'. The abbreviations are read in capitals
+# only. The words are ordinary ones (in case of, a roll of the dice), so import this module where package
+# types are expected, or take PackageType as a field after a count.
+
+$find: [ 'FreightClass', 'PackageType' ]
+
+FreightClass:
+  $fields: { class: Class }
+  $patterns: '(?i:(NMFC |freight )?class|CL)[:.]? ?#{class}'
+  $value: '#{class}'
+
+  Class:
+    - '50'
+    - '55'
+    - '60'
+    - '65'
+    - '70'
+    - '77\.5'
+    - '85'
+    - '92\.5'
+    - '100'
+    - '110'
+    - '125'
+    - '150'
+    - '175'
+    - '200'
+    - '250'
+    - '300'
+    - '400'
+    - '500'
+
+PackageType: {}
+PackageType::Pallet: { $patterns: [ '(?i:pallets?)', 'PLTS?', 'PAL' ], $value: 'pallet' }
+PackageType::Carton: { $patterns: [ '(?i:cartons?)', 'CTNS?' ], $value: 'carton' }
+PackageType::Skid: { $patterns: [ '(?i:skids?)', 'SKDS?' ], $value: 'skid' }
+PackageType::Drum: { $patterns: [ '(?i:drums?)', 'DRMS?', 'DR' ], $value: 'drum' }
+PackageType::Box: { $patterns: [ '(?i:box(es)?)', 'BXS?' ], $value: 'box' }
+PackageType::Case: { $patterns: [ '(?i:cases?)', 'CS' ], $value: 'case' }
+PackageType::Piece: { $patterns: [ '(?i:pieces?)', 'PCS?', 'PCE' ], $value: 'piece' }
+PackageType::Bundle: { $patterns: [ '(?i:bundles?)', 'BDLS?' ], $value: 'bundle' }
+PackageType::Crate: { $patterns: [ '(?i:crates?)', 'CRTS?' ], $value: 'crate' }
+PackageType::Roll: { $patterns: [ '(?i:rolls?)', 'ROLS?', 'RL' ], $value: 'roll' }

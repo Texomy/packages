@@ -1,0 +1,35 @@
+$imports: 'containers'
+
+compact:
+  input: 'Container MSKU1234567'
+  output:
+    - !ContainerNumber 'MSKU1234567'
+
+with_spaces:
+  input: 'MSKU 123456 7'
+  output:
+    - !ContainerNumber 'MSKU1234567'
+
+check_digit_after_a_hyphen:
+  input: 'TCLU 765432-1, HLXU 7654321'
+  output:
+    - !ContainerNumber 'TCLU7654321'
+    - !ContainerNumber 'HLXU7654321'
+
+other_categories:
+  input: 'ABCJ1234567 and ABCZ 123456 7.'
+  output:
+    - !ContainerNumber 'ABCJ1234567'
+    - !ContainerNumber 'ABCZ1234567'
+
+no_such_category:
+  input: 'MSKA1234567, MSKX 123456 7'
+  output: []
+
+wrong_number_of_digits:
+  input: 'MSKU123456, MSKU12345678, MSKU 12345 67'
+  output: []
+
+wrong_number_of_letters:
+  input: 'SKU1234567, ABMSKU1234567, msku1234567, 1234567'
+  output: []

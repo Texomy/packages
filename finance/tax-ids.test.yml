@@ -1,0 +1,58 @@
+$imports: 'tax-ids'
+
+germany:
+  input: 'USt-IdNr. DE123456789'
+  output:
+    - !TaxId::Vat::Germany { country: 'DE', number: '123456789' }
+
+letters_in_the_number:
+  input: 'FR12345678901, FRXX123456789, NL123456789B01, ATU12345678, ESX1234567X, IE1234567T'
+  output:
+    - !TaxId::Vat::France { country: 'FR', number: '12345678901' }
+    - !TaxId::Vat::France { country: 'FR', number: 'XX123456789' }
+    - !TaxId::Vat::Netherlands { country: 'NL', number: '123456789B01' }
+    - !TaxId::Vat::Austria { country: 'AT', number: 'U12345678' }
+    - !TaxId::Vat::Spain { country: 'ES', number: 'X1234567X' }
+    - !TaxId::Vat::Ireland { country: 'IE', number: '1234567T' }
+
+digits_only:
+  input: 'PL1234567890 IT12345678901 SE123456789001 BE0123456789 DK12345678'
+  output:
+    - !TaxId::Vat::Poland { country: 'PL', number: '1234567890' }
+    - !TaxId::Vat::Italy { country: 'IT', number: '12345678901' }
+    - !TaxId::Vat::Sweden { country: 'SE', number: '123456789001' }
+    - !TaxId::Vat::Belgium { country: 'BE', number: '0123456789' }
+    - !TaxId::Vat::Denmark { country: 'DK', number: '12345678' }
+
+united_kingdom:
+  input: 'VAT Reg No GB123456789, GB123456789012, GBGD001'
+  output:
+    - !TaxId::Vat::UnitedKingdom { country: 'GB', number: '123456789' }
+    - !TaxId::Vat::UnitedKingdom { country: 'GB', number: '123456789012' }
+    - !TaxId::Vat::UnitedKingdom { country: 'GB', number: 'GD001' }
+
+greece_prints_el:
+  input: 'EL123456789'
+  output:
+    - !TaxId::Vat::Greece { country: 'GR', number: '123456789' }
+
+us_ein:
+  input: 'EIN: 12-3456789'
+  output:
+    - !TaxId::Ein { country: 'US', number: '12-3456789' }
+
+wrong_length_for_the_country:
+  input: 'DE12345678, DE1234567890, PL123456789, NL123456789, ATU1234567, AT12345678'
+  output: []
+
+no_such_prefix:
+  input: 'XX123456789, US123456789, de123456789'
+  output: []
+
+the_number_stands_apart:
+  input: 'DE 123456789, IT 12345678901, GB 123 4567 89'
+  output: []
+
+not_an_ein:
+  input: '00-1234567, 12-345678, 123-456789, 555-1234567, 2024-1234567'
+  output: []

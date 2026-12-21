@@ -28,3 +28,109 @@ the_unit_ends_before_a_full_stop:
 a_capital_t_is_not_a_tonne:
   input: '5 T-shirts'
   output: []
+
+length_metric:
+  input: '12 mm, 30cm, 5 m and 2.5 km'
+  output:
+    - !Length { amount: 12, unit: 'mm' }
+    - !Length { amount: 30, unit: 'cm' }
+    - !Length { amount: 5, unit: 'm' }
+    - !Length { amount: 2.5, unit: 'km' }
+
+length_imperial:
+  input: '10 inches, 1 inch, 6 ft, 1 foot, 20 feet, 3 yd, 26.2 miles, 5 mi'
+  output:
+    - !Length { amount: 10, unit: 'in' }
+    - !Length { amount: 1, unit: 'in' }
+    - !Length { amount: 6, unit: 'ft' }
+    - !Length { amount: 1, unit: 'ft' }
+    - !Length { amount: 20, unit: 'ft' }
+    - !Length { amount: 3, unit: 'yd' }
+    - !Length { amount: 26.2, unit: 'mi' }
+    - !Length { amount: 5, unit: 'mi' }
+
+feet_and_inches_by_their_signs:
+  input: '5′ 10″'
+  output:
+    - !Length { amount: 5, unit: 'ft' }
+    - !Length { amount: 10, unit: 'in' }
+
+a_word_that_starts_with_m_is_not_a_metre:
+  input: '5 million, 5 M, 5 members, 5 min'
+  output: []
+
+in_is_not_inches:
+  input: '10 in stock, 3 in. total'
+  output: []
+
+quotation_marks_are_not_feet_and_inches:
+  input: 'the "10" key, option ''5'', the 1990''s and 5''10"'
+  output: []
+
+area:
+  input: '1,200 sq ft, 950 sq. ft, 300 ft², 85 m², 85 m2, 85 sq m, 85 square metres, 40 acres, 12 ha'
+  output:
+    - !Area { amount: 1200, unit: 'ft²' }
+    - !Area { amount: 950, unit: 'ft²' }
+    - !Area { amount: 300, unit: 'ft²' }
+    - !Area { amount: 85, unit: 'm²' }
+    - !Area { amount: 85, unit: 'm²' }
+    - !Area { amount: 85, unit: 'm²' }
+    - !Area { amount: 85, unit: 'm²' }
+    - !Area { amount: 40, unit: 'ac' }
+    - !Area { amount: 12, unit: 'ha' }
+
+volume:
+  input: '330 ml, 2 l, 2 L, 1.5 litres, 3 liters, 5 gal, 5 gallons, 12 fl oz, 3 m³, 3 m3, 3 cu m, 40 cu ft, 40 cubic feet'
+  output:
+    - !Volume { amount: 330, unit: 'ml' }
+    - !Volume { amount: 2, unit: 'l' }
+    - !Volume { amount: 2, unit: 'l' }
+    - !Volume { amount: 1.5, unit: 'l' }
+    - !Volume { amount: 3, unit: 'l' }
+    - !Volume { amount: 5, unit: 'gal' }
+    - !Volume { amount: 5, unit: 'gal' }
+    - !Volume { amount: 12, unit: 'fl oz' }
+    - !Volume { amount: 3, unit: 'm³' }
+    - !Volume { amount: 3, unit: 'm³' }
+    - !Volume { amount: 3, unit: 'm³' }
+    - !Volume { amount: 40, unit: 'ft³' }
+    - !Volume { amount: 40, unit: 'ft³' }
+
+a_size_or_a_list_letter_is_not_a_litre:
+  input: 'size L, item l, 3 lots, 3 large'
+  output: []
+
+temperature:
+  input: '21 °C, 72°F, 37.5 ℃ and 20 degrees Celsius'
+  output:
+    - !Temperature { amount: 21, unit: '°C' }
+    - !Temperature { amount: 72, unit: '°F' }
+    - !Temperature { amount: 37.5, unit: '°C' }
+    - !Temperature { amount: 20, unit: '°C' }
+
+temperature_below_zero:
+  input: 'fell to -5 °C, then −40°F'
+  output:
+    - !Temperature { amount: -5, unit: '°C' }
+    - !Temperature { amount: -40, unit: '°F' }
+
+a_temperature_range_has_no_minus:
+  input: '5-10 °C'
+  output:
+    - !Temperature { amount: 10, unit: '°C' }
+
+a_letter_without_the_degree_sign_is_not_a_temperature:
+  input: '20 C, 70 F, 45°'
+  output: []
+
+measures_in_the_lines_of_a_table:
+  input: |-
+    Qty  Item      Size    Weight
+    2    Hose      25 ft   3 lbs
+    10   in stock  1 gal   8.3 lb
+  output:
+    - !Length { amount: 25, unit: 'ft' }
+    - !Mass { amount: 3, unit: 'lb' }
+    - !Volume { amount: 1, unit: 'gal' }
+    - !Mass { amount: 8.3, unit: 'lb' }

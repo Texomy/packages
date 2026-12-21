@@ -1,0 +1,9 @@
+{
+  "name": "texomy.common.it",
+  "version": "1.0.0",
+  "texomy": 1,
+  "description": "Numbers, percentages, amounts of money and calendar dates as Italian writes them: 1.234,56, 22 %, € 1.234,56, 19 dicembre 2024, 19/12/2024. The values are the same as those of texomy.common: the number, the amount with the ISO code of its currency, the ISO date.",
+  "dependencies": {
+    "common": "texomy.common:1.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+# Percentages as French writes them: 20 %, 7,5 pour cent, -3%. The value is the number.
+
+$imports: [ 'numbers' ]
+$find: [ 'Percent' ]
+
+Percent:
+  $flags: [ CASE_INSENSITIVE ]
+  $fields: { minus: Minus, number: Number }
+  $patterns: '(\B#{minus})?#{number}[ \x{A0}\x{202F}]?(%|pour cent)'
+  $value: { $decimal: '[#{minus}]#{number}' }
+
+Minus: '[-−]'

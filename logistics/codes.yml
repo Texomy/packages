@@ -1,0 +1,48 @@
+# Codes of carriers, shipments and goods on shipping documents, read where a label or their form says what
+# they are. A bare run of letters or digits is none of them.
+#
+# A carrier's SCAC, two to four capital letters, after its label: SCAC: ABCD, SCAC Code UPSN. The value is
+# the code.
+#
+# A PRO number, the number a carrier gives a shipment, after its label: PRO 123456789, PRO# 1234567890,
+# Pro No. 123-456789, PRO Number: 12345678-9. Seven to eleven digits, or groups of digits with a hyphen
+# between them. The value is the number as printed.
+#
+# A tariff code of the Harmonized System, after its label in any of its forms: HS 8471.30, HS Code: 847130,
+# HTS 8471.30.0100, HTSUS 8471.30.01.00, Tariff code 8471.30.00. Without a label only the forms of ten digits
+# with their dots are read, 8471.30.0100 and 8471.30.01.00: 8471.30 alone is an amount, and 2024.12.19 a date.
+# The value is the digits without the dots: '8471300100'.
+
+$find: [ 'Scac', 'ProNumber', 'TariffCode' ]
+
+Scac:
+  $fields: { code: Code }
+  $patterns: '(?i:SCAC( code)?)[:#]? ?#{code}'
+  $value: '#{code}'
+
+  Code: '[A-Z]{2,4}'
+
+ProNumber:
+  $fields: { number: Number }
+  $patterns: '(?i:PRO ?(number|num\.?|no\.?|#)?):? ?#{number}'
+  $value: '#{number}'
+
+  Number: '\d{3,10}-\d{1,9}(-\d)?|\d{7,11}'
+
+TariffCode:
+  $fields: { heading: Heading, parts: 'Part[]' }
+  $patterns:
+    - '${Label}[:#]? ?#{heading}(\.?#{parts}){1,3}'
+    - '#{heading}\.#{parts}\.#{parts:Part::Four}'
+    - '#{heading}\.#{parts}\.#{parts}\.#{parts}'
+  $value: '#{heading}#{parts}'
+
+  # HS, HS Code, HTS, HTSUS, Tariff code, Harmonized code, Commodity code
+  Label: '(?i:(HS|HTS|HTSUS|tariff|harmoni[sz]ed( system| tariff)?|commodity)( code| number| no\.?)?)'
+
+  # The chapter and the heading: 8471
+  Heading: '\d{4}'
+
+  # The pairs of digits after the heading; the last four of a US code are also printed together: 0100
+  Part: '\d{2}'
+  Part::Four: '\d{4}'

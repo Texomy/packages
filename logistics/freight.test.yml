@@ -1,0 +1,71 @@
+$imports: 'freight'
+
+class:
+  input: 'Class 70'
+  output:
+    - !FreightClass '70'
+
+class_with_a_half:
+  input: 'Class 92.5, class 77.5'
+  output:
+    - !FreightClass '92.5'
+    - !FreightClass '77.5'
+
+class_with_its_label:
+  input: 'Freight Class: 125; NMFC Class 50; CL 55; Class 500'
+  output:
+    - !FreightClass '125'
+    - !FreightClass '50'
+    - !FreightClass '55'
+    - !FreightClass '500'
+
+not_one_of_the_classes:
+  input: 'Class 75, Class 5000, Class 92, Class of 2024, Class A'
+  output: []
+
+a_class_without_its_word:
+  input: '70, 92.5 lbs, 125 units'
+  output: []
+
+abbreviations:
+  input: 'PLT CTN SKD DRM BX CS PCS BDL CRT ROL'
+  output:
+    - !PackageType::Pallet 'pallet'
+    - !PackageType::Carton 'carton'
+    - !PackageType::Skid 'skid'
+    - !PackageType::Drum 'drum'
+    - !PackageType::Box 'box'
+    - !PackageType::Case 'case'
+    - !PackageType::Piece 'piece'
+    - !PackageType::Bundle 'bundle'
+    - !PackageType::Crate 'crate'
+    - !PackageType::Roll 'roll'
+
+words:
+  input: '4 pallets, 12 Cartons, 1 skid, drums, BOXES, case, pieces, bundle, crates, rolls'
+  output:
+    - !PackageType::Pallet 'pallet'
+    - !PackageType::Carton 'carton'
+    - !PackageType::Skid 'skid'
+    - !PackageType::Drum 'drum'
+    - !PackageType::Box 'box'
+    - !PackageType::Case 'case'
+    - !PackageType::Piece 'piece'
+    - !PackageType::Bundle 'bundle'
+    - !PackageType::Crate 'crate'
+    - !PackageType::Roll 'roll'
+
+plural_abbreviations:
+  input: '12 PLTS, 40 CTNS, 2 PC'
+  output:
+    - !PackageType::Pallet 'pallet'
+    - !PackageType::Carton 'carton'
+    - !PackageType::Piece 'piece'
+
+abbreviations_in_lower_case_are_not_read:
+  input: 'plt ctn skd drm bx cs pcs bdl crt rol'
+  output: []
+
+other_words:
+  input: 'PLATE, CASTLE, boxer, palette, CSS, the cargo was rolled'
+  output: []

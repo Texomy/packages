@@ -1,0 +1,92 @@
+$imports: 'durations'
+
+days:
+  input: '30 days'
+  output:
+    - !Duration { amount: 30, unit: 'day' }
+
+weeks_months_and_years:
+  input: '2 weeks, 6 months or 1 year'
+  output:
+    - !Duration { amount: 2, unit: 'week' }
+    - !Duration { amount: 6, unit: 'month' }
+    - !Duration { amount: 1, unit: 'year' }
+
+hyphen_before_the_unit:
+  input: 'a 90-day notice and a 3-year term'
+  output:
+    - !Duration { amount: 90, unit: 'day' }
+    - !Duration { amount: 3, unit: 'year' }
+
+hours_and_minutes:
+  input: '48 hours, 15 min, 1.5 hrs, 45 minutes'
+  output:
+    - !Duration { amount: 48, unit: 'hour' }
+    - !Duration { amount: 15, unit: 'minute' }
+    - !Duration { amount: 1.5, unit: 'hour' }
+    - !Duration { amount: 45, unit: 'minute' }
+
+short_units:
+  input: '6 mos, 2 wks, 5 yrs, 48hrs'
+  output:
+    - !Duration { amount: 6, unit: 'month' }
+    - !Duration { amount: 2, unit: 'week' }
+    - !Duration { amount: 5, unit: 'year' }
+    - !Duration { amount: 48, unit: 'hour' }
+
+upper_case:
+  input: 'NET 30 DAYS'
+  output:
+    - !Duration { amount: 30, unit: 'day' }
+
+words_and_digits:
+  input: 'within thirty (30) days'
+  output:
+    - !Duration { amount: 30, unit: 'day' }
+
+words_of_several_parts_and_digits:
+  input: 'One Hundred and Twenty (120) Days, then forty-five (45) days'
+  output:
+    - !Duration { amount: 120, unit: 'day' }
+    - !Duration { amount: 45, unit: 'day' }
+
+digits_in_brackets:
+  input: 'a period of (12) months'
+  output:
+    - !Duration { amount: 12, unit: 'month' }
+
+calendar_days:
+  input: 'ten (10) calendar days, 2 calendar months'
+  output:
+    - !Duration { amount: 10, unit: 'day' }
+    - !Duration { amount: 2, unit: 'month' }
+
+business_days_are_not_days:
+  input: '10 business days, five (5) working days'
+  output: []
+
+grouped_number:
+  input: '1,000 hours'
+  output:
+    - !Duration { amount: 1000, unit: 'hour' }
+
+a_range_gives_its_last_number:
+  input: '5-10 days'
+  output:
+    - !Duration { amount: 10, unit: 'day' }
+
+a_number_in_words_alone_is_not_read:
+  input: 'thirty days'
+  output: []
+
+one_letter_is_not_a_unit:
+  input: '5 m, 24 h, 7 d, 2 y'
+  output: []
+
+a_word_that_starts_as_a_unit_is_not_one:
+  input: '3 daylight sensors, 2 minor issues, 5 hourly rates, the year 2024, 30 Monthly reports'
+  output: []
+
+a_number_without_a_unit_is_not_a_duration:
+  input: 'Invoice 1042 of 12/19/2024, day 3, 2 units'
+  output: []

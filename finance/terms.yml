@@ -1,0 +1,61 @@
+# Payment terms of invoices and orders: Net 30, Net 30 days, 2/10 Net 30, Payable within 30 days,
+# Due on receipt, Due upon receipt, Net 30 EOM, EOM, COD, CIA.
+#
+# The value is an object. `days` is the number of days to pay: Net 30 gives { days: 30 } and Due on receipt
+# { days: 0 }. A discount for paying early adds its percentage and its days: 2/10 Net 30 gives
+# { days: 30, discount: 2, discountDays: 10 }. Terms that name an event give it as `due`: EOM (end of
+# month), COD (cash on delivery) or CIA (cash in advance), and Net 30 EOM gives { days: 30, due: 'EOM' }.
+# The abbreviations EOM, COD and CIA are read in capitals only, whatever else they stand for in the text.
+
+$find: [ 'PaymentTerms' ]
+
+PaymentTerms:
+  $fields: { days: Days, discount: Percent, discountDays: Days }
+
+  Days: '\d{1,3}'
+
+  Percent: '\d{1,2}(\.\d{1,2})?'
+
+  Net: '(?i:net)( (?i:due)( (?i:in))?)?'
+
+# Net 30, Net30, N30, Net 30 days, Net due in 30 days, 30 days net, Payable within 30 days, Due in 30 days
+PaymentTerms::Net:
+  $patterns:
+    - '(${Net}|N) ?#{days}( (?i:days))?'
+    - '#{days} (?i:days) (?i:net)'
+    - '(?i:(payable|payment|due|payment due|to be paid) (with)?in) #{days} (?i:days)'
+  $value: { days: { $integer: '#{days}' } }
+
+# 2/10 Net 30, 2/10, net 30, 2/10 n/30, 2% 10 Net 30, 1.5% 10 days, net 45
+PaymentTerms::Discount:
+  $patterns: '#{discount}(/|% ?)#{discountDays}( (?i:days))?,? (${Net} ?|[Nn]/)#{days}( (?i:days))?'
+  $value:
+    days: { $integer: '#{days}' }
+    discount: { $decimal: '#{discount}' }
+    discountDays: { $integer: '#{discountDays}' }
+
+# Due on receipt, Due upon receipt, Payable on receipt, Payment due upon receipt of invoice
+PaymentTerms::OnReceipt:
+  $flags: [ CASE_INSENSITIVE ]
+  $patterns: '(payment )?(due|payable) (up)?on receipt( of (the )?invoice)?'
+  $value: { days: 0 }
+
+# EOM, End of month
+PaymentTerms::EndOfMonth:
+  $patterns: [ 'EOM', '(?i:end of month)' ]
+  $value: { due: 'EOM' }
+
+# Net 30 EOM, 30 days EOM, 30 days end of month: the days count from the end of the month
+PaymentTerms::EndOfMonth::After:
+  $patterns: '((${Net}|N) ?#{days}( (?i:days))?|#{days} (?i:days)),? (EOM|(?i:(from |after )?(the )?end of month))'
+  $value: { days: { $integer: '#{days}' }, due: 'EOM' }
+
+# COD, C.O.D., Cash on delivery
+PaymentTerms::CashOnDelivery:
+  $patterns: [ 'COD', 'C\.O\.D\.', '(?i:cash on delivery)' ]
+  $value: { due: 'COD' }
+
+# CIA, Cash in advance
+PaymentTerms::CashInAdvance:
+  $patterns: [ 'CIA', '(?i:cash in advance)' ]
+  $value: { due: 'CIA' }

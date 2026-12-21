@@ -1,0 +1,40 @@
+# Business identifier codes of banks (BIC, SWIFT codes) of 8 or 11 characters: DEUTDEFF, DEUTDEFF500,
+# NWBKGB2L, PBANUA2X. The value is the code as printed.
+#
+# Checked: four capital letters of the bank, the two letters of an ISO 3166 country (or XK, Kosovo), two
+# letters or digits of the location and, in the long form, three of the branch. Not checked: that the bank
+# exists. A word in capitals of 8 or 11 letters whose fifth and sixth letters spell a country, as SHIPMENT
+# (ME) or CUSTOMER (OM), has the same form and is read too, so import this module where codes are expected,
+# or take Bic as a field after its label.
+
+$find: [ 'Bic' ]
+
+Bic: '[A-Z]{4}${Country}[A-Z0-9]{2}([A-Z0-9]{3})?'
+
+Country:
+  - 'A[DEFGILMOQ-UWXZ]'
+  - 'B[ABD-JL-OQ-TVWYZ]'
+  - 'C[ACDF-IK-ORU-Z]'
+  - 'D[EJKMOZ]'
+  - 'E[CEGHRST]'
+  - 'F[IJKMOR]'
+  - 'G[ABD-ILMNP-UWY]'
+  - 'H[KMNRTU]'
+  - 'I[DEL-OQ-T]'
+  - 'J[EMOP]'
+  - 'K[EGHIMNPRWYZ]'
+  - 'L[ABCIKR-VY]'
+  - 'M[AC-HK-Z]'
+  - 'N[ACEFGILOPRUZ]'
+  - 'OM'
+  - 'P[AE-HK-NRSTWY]'
+  - 'QA'
+  - 'R[EOSUW]'
+  - 'S[A-EG-ORSTVXYZ]'
+  - 'T[CDFGHJ-ORTVWZ]'
+  - 'U[AGMSYZ]'
+  - 'V[ACEGINU]'
+  - 'W[FS]'
+  - 'XK'
+  - 'Y[ET]'
+  - 'Z[AMW]'

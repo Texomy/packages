@@ -1,0 +1,23 @@
+# Incoterms, the trade terms of the International Chamber of Commerce, by their three-letter code or their
+# full name: FOB, DDP, Free on Board, Delivered Duty Paid. The eleven rules of Incoterms 2020 and DAT of
+# Incoterms 2010. The value is the code.
+#
+# A code is read in capitals only, so fob, cif or dap in a sentence is a word; a name is read in any case.
+# Three capital letters also stand for other things (FAS, CIP, DAT), so import this module where trade terms
+# are expected.
+
+$find: [ 'Incoterm' ]
+
+Incoterm: {}
+Incoterm::Exw: { $patterns: [ 'EXW', '(?i:Ex Works)' ], $value: 'EXW' }
+Incoterm::Fca: { $patterns: [ 'FCA', '(?i:Free Carrier)' ], $value: 'FCA' }
+Incoterm::Cpt: { $patterns: [ 'CPT', '(?i:Carriage Paid To)' ], $value: 'CPT' }
+Incoterm::Cip: { $patterns: [ 'CIP', '(?i:Carriage (and|&) Insurance Paid( To)?)' ], $value: 'CIP' }
+Incoterm::Dap: { $patterns: [ 'DAP', '(?i:Delivered at Place)' ], $value: 'DAP' }
+Incoterm::Dpu: { $patterns: [ 'DPU', '(?i:Delivered at Place Unloaded)' ], $value: 'DPU' }
+Incoterm::Ddp: { $patterns: [ 'DDP', '(?i:Delivered Duty Paid)' ], $value: 'DDP' }
+Incoterm::Fas: { $patterns: [ 'FAS', '(?i:Free Alongside Ship)' ], $value: 'FAS' }
+Incoterm::Fob: { $patterns: [ 'FOB', '(?i:Free on Board)' ], $value: 'FOB' }
+Incoterm::Cfr: { $patterns: [ 'CFR', '(?i:Cost (and|&) Freight)' ], $value: 'CFR' }
+Incoterm::Cif: { $patterns: [ 'CIF', '(?i:Cost,? Insurance,? (and|&) Freight)' ], $value: 'CIF' }
+Incoterm::Dat: { $patterns: [ 'DAT', '(?i:Delivered at Terminal)' ], $value: 'DAT' }

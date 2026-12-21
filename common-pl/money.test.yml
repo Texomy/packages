@@ -1,0 +1,40 @@
+$imports: 'money'
+
+amount:
+  input: '1 234,56 zł'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'PLN' }
+
+code_before:
+  input: 'PLN 99,90'
+  output:
+    - !Money::Amount { amount: 99.9, currency: 'PLN' }
+
+currency_as_a_word:
+  input: '250 złotych'
+  output:
+    - !Money::Amount { amount: 250, currency: 'PLN' }
+
+minus:
+  input: '-45,00 zł'
+  output:
+    - !Money::Negative { amount: -45.0, currency: 'PLN' }
+
+parentheses:
+  input: '(1 234,56 zł)'
+  output:
+    - !Money::Negative { amount: -1234.56, currency: 'PLN' }
+
+rate:
+  input: '85,00 zł za godzinę'
+  output:
+    - !Money::Rate { amount: 85.0, currency: 'PLN', per: 'hour' }
+
+no_break_spaces:
+  input: '1 234,56 zł'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'PLN' }
+
+number_alone_is_no_money:
+  input: '1234,56'
+  output: []

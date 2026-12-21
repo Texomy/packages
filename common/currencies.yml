@@ -1,4 +1,12 @@
-# Currencies by ISO code or sign: USD, US$, $, €, £. The value is the ISO 4217 code.
+# Currencies by ISO code or sign: USD, US$, $, €, £, R$, HK$, zł, ₹. The value is the ISO 4217 code.
+#
+# A code is read in capitals only, so try is no lira; TRY in a line of capitals is. A sign or an abbreviation
+# is read when it names one currency everywhere. A sign with letters before the dollar starts before the dollar
+# does, so R$ 10 is BRL, HK$ 10 is HKD and $10 is USD.
+#
+# Left out, since they name several currencies or something else: kr (SEK, NOK, DKK, ISK), Rs (INR, PKR, LKR and
+# others), R (ZAR), Ft (HUF, and feet), ﷼ (SAR, IRR and others), Dhs (AED, MAD) and RM. The words of a
+# currency in its own language, as lei or kuruş, belong to the package of that language.
 
 $find: [ 'Currency' ]
 
@@ -11,4 +19,33 @@ Currency::Chf: { $patterns: 'CHF', $value: 'CHF' }
 Currency::Cny: { $patterns: [ 'CNY', 'RMB' ], $value: 'CNY' }
 Currency::Cad: { $patterns: [ 'CAD', 'C\$', 'CA\$' ], $value: 'CAD' }
 Currency::Aud: { $patterns: [ 'AUD', 'A\$' ], $value: 'AUD' }
+Currency::Nzd: { $patterns: [ 'NZD', 'NZ\$' ], $value: 'NZD' }
+Currency::Sgd: { $patterns: [ 'SGD', 'S\$', 'SG\$' ], $value: 'SGD' }
+Currency::Hkd: { $patterns: [ 'HKD', 'HK\$' ], $value: 'HKD' }
+Currency::Twd: { $patterns: [ 'TWD', 'NT\$' ], $value: 'TWD' }
+Currency::Mxn: { $patterns: [ 'MXN', 'MX\$', 'Mex\$' ], $value: 'MXN' }
+Currency::Brl: { $patterns: [ 'BRL', 'R\$' ], $value: 'BRL' }
+Currency::Sek: { $patterns: 'SEK', $value: 'SEK' }
+Currency::Nok: { $patterns: 'NOK', $value: 'NOK' }
+Currency::Dkk: { $patterns: 'DKK', $value: 'DKK' }
+Currency::Isk: { $patterns: 'ISK', $value: 'ISK' }
+Currency::Pln: { $patterns: [ 'PLN', 'zł' ], $value: 'PLN' }
+Currency::Czk: { $patterns: [ 'CZK', 'Kč' ], $value: 'CZK' }
+Currency::Huf: { $patterns: 'HUF', $value: 'HUF' }
+Currency::Ron: { $patterns: 'RON', $value: 'RON' }
+Currency::Bgn: { $patterns: 'BGN', $value: 'BGN' }
 Currency::Uah: { $patterns: [ 'UAH', '₴' ], $value: 'UAH' }
+Currency::Try: { $patterns: [ 'TRY', '₺' ], $value: 'TRY' }
+Currency::Ils: { $patterns: [ 'ILS', 'NIS', '₪' ], $value: 'ILS' }
+Currency::Aed: { $patterns: 'AED', $value: 'AED' }
+Currency::Sar: { $patterns: 'SAR', $value: 'SAR' }
+Currency::Egp: { $patterns: 'EGP', $value: 'EGP' }
+Currency::Zar: { $patterns: 'ZAR', $value: 'ZAR' }
+Currency::Ngn: { $patterns: [ 'NGN', '₦' ], $value: 'NGN' }
+Currency::Inr: { $patterns: [ 'INR', '₹' ], $value: 'INR' }
+Currency::Krw: { $patterns: [ 'KRW', '₩' ], $value: 'KRW' }
+Currency::Thb: { $patterns: [ 'THB', '฿' ], $value: 'THB' }
+Currency::Php: { $patterns: [ 'PHP', '₱' ], $value: 'PHP' }
+Currency::Vnd: { $patterns: [ 'VND', '₫' ], $value: 'VND' }
+Currency::Idr: { $patterns: 'IDR', $value: 'IDR' }
+Currency::Myr: { $patterns: 'MYR', $value: 'MYR' }

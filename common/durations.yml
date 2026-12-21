@@ -1,0 +1,42 @@
+# Spans of time as documents state them: 30 days, 2 weeks, 6 months, 1 year, 90-day, 48 hours, 15 min, 1.5 hrs,
+# thirty (30) days. The value is the number and the unit: day, week, month, year, hour or minute. A number
+# written in words and repeated in digits gives its digits; a number in words alone is not read. 30 calendar days
+# are 30 days.
+#
+# Left out: d, h, m, w and y as units, since one letter means something else too, and business or working days,
+# which are not days of the calendar.
+
+$imports: [ 'numbers' ]
+$find: [ 'Duration' ]
+
+DurationUnit:
+  $flags: [ CASE_INSENSITIVE ]
+
+DurationUnit::Minute: { $patterns: [ 'minutes?', 'mins?' ], $value: 'minute' }
+DurationUnit::Hour: { $patterns: [ 'hours?', 'hrs?' ], $value: 'hour' }
+DurationUnit::Day: { $patterns: '(calendar )?days?', $value: 'day' }
+DurationUnit::Week: { $patterns: [ 'weeks?', 'wks?' ], $value: 'week' }
+DurationUnit::Month: { $patterns: [ '(calendar )?months?', 'mos?' ], $value: 'month' }
+DurationUnit::Year: { $patterns: [ '(calendar )?years?', 'yrs?' ], $value: 'year' }
+
+Duration:
+  $fields: { amount: Number, unit: DurationUnit }
+  $patterns:
+    # thirty (30) days, (30) days
+    - '(${Words} )?\(#{amount}\) #{unit}'
+    # 30 days, 90-day, 48hrs
+    - '#{amount}[ -]?#{unit}'
+  $value: { amount: { $decimal: '#{amount}' }, unit: '#{unit}' }
+
+  # A number in words: thirty, forty-five, one hundred and twenty.
+  Words:
+    $flags: [ CASE_INSENSITIVE ]
+    $patterns: '${Word}([ -](and )?${Word})*'
+
+  Word:
+    $flags: [ CASE_INSENSITIVE ]
+    $patterns:
+      - 'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve'
+      - '(thir|four|fif|six|seven|eigh|nine)teen'
+      - 'twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety'
+      - 'hundred|thousand'

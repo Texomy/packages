@@ -1,0 +1,6 @@
+{
+  "name": "texomy.logistics",
+  "version": "1.0.0",
+  "texomy": 1,
+  "description": "Values that shipping documents state: ISO 6346 container numbers (MSKU 123456 7), Incoterms by code or name (FOB, Delivered Duty Paid), NMFC freight classes (Class 92.5), package and handling-unit types (PLT, cartons), and labelled carrier and tariff codes (SCAC: ABCD, PRO 123456789, HS 8471.30)."
+}

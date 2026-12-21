@@ -1,0 +1,102 @@
+# Calendar dates as Portuguese writes them, with the day first and the month as a number or a name:
+# 19.12.2024, 19/12/2024, 19-12-2024, 3.1.24, 19 de dezembro de 2024, quinta-feira, 19 de dezembro de 2024; and 2024-12-19. The value is
+# the ISO date. A year of two digits is 2000 to 2049 from 00 to 49 and 1950 to 1999 from 50 to 99.
+#
+# A range of dates is two of them, or one that names the year, or the month and the year, once for both:
+# de 01/07/2024 a 31/07/2024, 1 de julho a 31 de agosto de 2024, 1 – 15 de dezembro de 2024. The value is its first and last day.
+
+$flags: [ CASE_INSENSITIVE ]
+# A range before a date: it starts as its first date does.
+$find: [ 'DateRange', 'Date' ]
+
+Date:
+  $fields: { year: Year, month: Month, day: Day }
+  $value: '#{year}-#{month}-#{day}'
+
+# 2024-12-19
+Date::Iso:
+  $fields: { year: 'Year::Full', month: 'Month::Numeric' }
+  $patterns: '#{year}-#{month}-#{day}'
+
+# 19.12.2024, 19/12/2024, 19-12-2024, 3.1.24: the day first
+Date::Numeric:
+  $fields: { month: 'Month::Numeric' }
+  $patterns:
+    - '#{day}\.#{month}\.#{year}'
+    - '#{day}/#{month}/#{year}'
+    - '#{day}-#{month}-#{year}'
+
+# 19 de dezembro de 2024, quinta-feira, 19 de dezembro de 2024
+Date::DayMonth:
+  $fields: { year: 'Year::Full', month: 'Month::Name' }
+  $patterns: '(${Weekday},? )?#{day}º? (de )?#{month} (de )?#{year}'
+
+DateRange: {}
+
+# de 01/07/2024 a 31/07/2024
+DateRange::Dates:
+  $fields: { start: Date, end: Date }
+  $patterns: '(${From} )?#{start}${Till}#{end}'
+  $value: { start: '#{start}', end: '#{end}' }
+
+# 1 de julho a 31 de agosto de 2024: the year once for both days
+DateRange::Months:
+  $fields: { startMonth: 'Month::Name', startDay: Day, endMonth: 'Month::Name', endDay: Day, year: 'Year::Full' }
+  $patterns: '(${From} )?#{startDay}º? (de )?#{startMonth}${Till}#{endDay}º? (de )?#{endMonth} (de )?#{year}'
+  $value: { start: '#{year}-#{startMonth}-#{startDay}', end: '#{year}-#{endMonth}-#{endDay}' }
+
+# 1 – 15 de dezembro de 2024: the month and the year once for both days
+DateRange::Days:
+  $fields: { month: 'Month::Name', startDay: Day, endDay: Day, year: 'Year::Full' }
+  $patterns: '(${From} )?#{startDay}º?${Till}#{endDay}º? (de )?#{month} (de )?#{year}'
+  $value: { start: '#{year}-#{month}-#{startDay}', end: '#{year}-#{month}-#{endDay}' }
+
+# What stands between the two ends of a range: a word or a dash.
+Till: ' +(a|até|ate|ao) +| ?[-–—] ?'
+
+# The word a range may start with.
+From: '(de|desde)'
+
+Year: {}
+
+Year::Full: '\d{4}'
+
+Year::Short:
+  $fields: { digits: TwoDigits }
+
+Year::Short::Recent: { $patterns: '#{digits:TwoDigits::Low}', $value: '20#{digits}' }
+
+Year::Short::Past: { $patterns: '#{digits:TwoDigits::High}', $value: '19#{digits}' }
+
+TwoDigits: {}
+TwoDigits::Low: '[0-4]\d'
+TwoDigits::High: '[5-9]\d'
+
+Day: {}
+Day::Two: '0[1-9]|[12]\d|3[01]'
+Day::One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
+
+Month: {}
+
+Month::Numeric:
+  $patterns: '0[1-9]|1[0-2]'
+
+Month::Numeric::One: { $fields: { digit: Digit }, $patterns: '#{digit}', $value: '0#{digit}' }
+
+Month::Name: {}
+Month::Name::Jan: { $patterns: [ 'janeiro', 'jan\.?' ], $value: '01' }
+Month::Name::Feb: { $patterns: [ 'fevereiro', 'fev\.?' ], $value: '02' }
+Month::Name::Mar: { $patterns: [ 'março', 'marco', 'mar\.?' ], $value: '03' }
+Month::Name::Apr: { $patterns: [ 'abril', 'abr\.?' ], $value: '04' }
+Month::Name::May: { $patterns: [ 'maio', 'mai\.?' ], $value: '05' }
+Month::Name::Jun: { $patterns: [ 'junho', 'jun\.?' ], $value: '06' }
+Month::Name::Jul: { $patterns: [ 'julho', 'jul\.?' ], $value: '07' }
+Month::Name::Aug: { $patterns: [ 'agosto', 'ago\.?' ], $value: '08' }
+Month::Name::Sep: { $patterns: [ 'setembro', 'set\.?' ], $value: '09' }
+Month::Name::Oct: { $patterns: [ 'outubro', 'out\.?' ], $value: '10' }
+Month::Name::Nov: { $patterns: [ 'novembro', 'nov\.?' ], $value: '11' }
+Month::Name::Dec: { $patterns: [ 'dezembro', 'dez\.?' ], $value: '12' }
+
+Digit: '[1-9]'
+
+Weekday: '(segunda|terça|terca|quarta|quinta|sexta)(-feira)?|sábado|sabado|domingo|(seg|ter|qua|qui|sex|sáb|sab|dom)\.?'

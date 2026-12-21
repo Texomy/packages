@@ -1,0 +1,55 @@
+$imports: 'iban'
+
+groups_of_four:
+  input: 'IBAN: DE89 3704 0044 0532 0130 00'
+  output:
+    - !Iban 'DE89370400440532013000'
+
+compact:
+  input: 'DE89370400440532013000'
+  output:
+    - !Iban 'DE89370400440532013000'
+
+letters_in_the_account:
+  input: 'GB29 NWBK 6016 1331 9268 19, CH93 0076 2011 6238 5295 7'
+  output:
+    - !Iban 'GB29NWBK60161331926819'
+    - !Iban 'CH9300762011623852957'
+
+shortest_and_longest:
+  input: 'NO93 8601 1117 947; MT84 MALT 0110 0001 2345 MTLC AST0 01S'
+  output:
+    - !Iban 'NO9386011117947'
+    - !Iban 'MT84MALT011000012345MTLCAST001S'
+
+without_a_last_short_group:
+  input: 'BE68 5390 0754 7034 and PL61 1090 1014 0000 0712 1981 2874'
+  output:
+    - !Iban 'BE68539007547034'
+    - !Iban 'PL61109010140000071219812874'
+
+ukraine:
+  input: 'UA21 3223 1300 0002 6007 2335 6600 1'
+  output:
+    - !Iban 'UA213223130000026007233566001'
+
+ends_before_a_full_stop:
+  input: 'Pay to FR14 2004 1010 0505 0001 3M02 606.'
+  output:
+    - !Iban 'FR1420041010050500013M02606'
+
+too_short_for_its_country:
+  input: 'DE89 3704 0044 0532 0130 0'
+  output: []
+
+too_long_for_its_country:
+  input: 'DE8937040044053201300012'
+  output: []
+
+a_run_of_letters_and_digits_is_not_an_iban:
+  input: 'ORDER AB12 CD34 EF56 GH78 IJ90, ref XX89370400440532013000'
+  output: []
+
+lower_case_is_not_an_iban:
+  input: 'de89370400440532013000'
+  output: []

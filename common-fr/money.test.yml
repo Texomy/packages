@@ -1,0 +1,40 @@
+$imports: 'money'
+
+amount:
+  input: '1 234,56 €'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'EUR' }
+
+code_before:
+  input: 'EUR 99,90'
+  output:
+    - !Money::Amount { amount: 99.9, currency: 'EUR' }
+
+currency_as_a_word:
+  input: '250 euros'
+  output:
+    - !Money::Amount { amount: 250, currency: 'EUR' }
+
+minus:
+  input: '-45,00 €'
+  output:
+    - !Money::Negative { amount: -45.0, currency: 'EUR' }
+
+parentheses:
+  input: '(1 234,56 €)'
+  output:
+    - !Money::Negative { amount: -1234.56, currency: 'EUR' }
+
+rate:
+  input: '85,00 € par heure'
+  output:
+    - !Money::Rate { amount: 85.0, currency: 'EUR', per: 'hour' }
+
+no_break_spaces:
+  input: '1 234,56 €'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'EUR' }
+
+number_alone_is_no_money:
+  input: '1234,56'
+  output: []

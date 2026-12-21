@@ -1,0 +1,50 @@
+# Amounts of money as Ukrainian writes them, with their currency: 1 234,56 грн, UAH 99,90,
+# 250 гривень, -45,00 грн, 85,00 грн за годину. The value is the amount and the ISO 4217 code of the currency.
+
+$imports: [ 'common:currencies', 'numbers' ]
+$find: [ 'Money' ]
+
+# The currencies by the words of the language, besides the codes and signs of every language.
+Currency::Hryvnia: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'гривень', 'гривні', 'гривня', 'грн\.?' ], $value: 'UAH' }
+Currency::Euro: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'євро' ], $value: 'EUR' }
+Currency::Dollar: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'доларів США', 'долари США', 'дол\. США' ], $value: 'USD' }
+
+Money:
+  $fields: { amount: Number, currency: Currency }
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
+
+# A price for one unit of time or work.
+Money::Rate:
+  $flags: [ CASE_INSENSITIVE ]
+  $fields: { per: RateUnit }
+  $patterns: '(#{currency}[ \x{A0}\x{202F}]?#{amount}|#{amount}[ \x{A0}\x{202F}]?#{currency})( ?/ ?| за | на )#{per}'
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
+
+# A minus before the amount or the currency, or parentheses around both: the value is below zero. A hyphen
+# after a digit, as in a range, is not a minus.
+Money::Negative:
+  $patterns:
+    - '\B[-−]#{currency}[ \x{A0}\x{202F}]?#{amount}'
+    - '#{currency}[ \x{A0}\x{202F}]?[-−]#{amount}'
+    - '\B[-−]#{amount}[ \x{A0}\x{202F}]?#{currency}'
+    - '\((#{currency}[ \x{A0}\x{202F}]?#{amount}|#{amount}[ \x{A0}\x{202F}]?#{currency})\)'
+  $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
+
+# In a column the currency may stand at its left edge, away from the digits.
+Money::Amount:
+  $patterns:
+    - '#{amount}[ \x{A0}\x{202F}]?#{currency}'
+    - '#{currency}[ \x{A0}\x{202F}]*#{amount}'
+
+RateUnit:
+  $flags: [ CASE_INSENSITIVE ]
+
+RateUnit::Hour: { $patterns: [ 'годину', 'година', 'год\.?' ], $value: 'hour' }
+
+RateUnit::Day: { $patterns: [ 'день', 'добу' ], $value: 'day' }
+
+RateUnit::Week: { $patterns: [ 'тиждень', 'тиж\.?' ], $value: 'week' }
+
+RateUnit::Month: { $patterns: [ 'місяць', 'міс\.?' ], $value: 'month' }
+
+RateUnit::Item: { $patterns: [ 'штуку', 'штука', 'шт\.?', 'од\.?' ], $value: 'unit' }

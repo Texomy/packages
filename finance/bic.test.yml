@@ -1,0 +1,35 @@
+$imports: 'bic'
+
+eight_characters:
+  input: 'BIC: DEUTDEFF'
+  output:
+    - !Bic 'DEUTDEFF'
+
+with_a_branch:
+  input: 'SWIFT DEUTDEFF500'
+  output:
+    - !Bic 'DEUTDEFF500'
+
+digits_in_the_location:
+  input: 'NWBKGB2L, PBANUA2X, BKCHCNBJ110'
+  output:
+    - !Bic 'NWBKGB2L'
+    - !Bic 'PBANUA2X'
+    - !Bic 'BKCHCNBJ110'
+
+no_country_at_its_place:
+  input: 'STANDARD COMPUTER PURCHASE INVOICES ABCDEFGH'
+  output: []
+
+other_lengths:
+  input: 'BALANCE STATEMENT DEUTDEF DEUTDEFFX DEUTDEFFXXXX REMITTANCE'
+  output: []
+
+lower_case_is_not_a_bic:
+  input: 'deutdeff Deutdeff'
+  output: []
+
+a_word_with_a_country_in_it_is_read:
+  input: 'SHIPMENT'
+  output:
+    - !Bic 'SHIPMENT'

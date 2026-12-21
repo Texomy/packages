@@ -1,0 +1,49 @@
+# Amounts of money as Swedish writes them, with their currency: 1 234,56 kr, SEK 99,90,
+# 250 kronor, -45,00 kr, 850,00 kr per timme. The value is the amount and the ISO 4217 code of the currency.
+
+$imports: [ 'common:currencies', 'numbers' ]
+$find: [ 'Money' ]
+
+# The currencies by the words of the language, besides the codes and signs of every language.
+Currency::Krona: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'kronor', 'krona', 'kr\.?', ':-' ], $value: 'SEK' }
+Currency::Euro: { $flags: [ CASE_INSENSITIVE ], $patterns: [ 'euro' ], $value: 'EUR' }
+
+Money:
+  $fields: { amount: Number, currency: Currency }
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}' }
+
+# A price for one unit of time or work.
+Money::Rate:
+  $flags: [ CASE_INSENSITIVE ]
+  $fields: { per: RateUnit }
+  $patterns: '(#{currency}[ \x{A0}\x{202F}]?#{amount}|#{amount}[ \x{A0}\x{202F}]?#{currency})( ?/ ?| per )#{per}'
+  $value: { amount: { $decimal: '#{amount}' }, currency: '#{currency}', per: '#{per}' }
+
+# A minus before the amount or the currency, or parentheses around both: the value is below zero. A hyphen
+# after a digit, as in a range, is not a minus.
+Money::Negative:
+  $patterns:
+    - '\B[-−]#{currency}[ \x{A0}\x{202F}]?#{amount}'
+    - '#{currency}[ \x{A0}\x{202F}]?[-−]#{amount}'
+    - '\B[-−]#{amount}[ \x{A0}\x{202F}]?#{currency}'
+    - '\((#{currency}[ \x{A0}\x{202F}]?#{amount}|#{amount}[ \x{A0}\x{202F}]?#{currency})\)'
+  $value: { amount: { $decimal: '-#{amount}' }, currency: '#{currency}' }
+
+# In a column the currency may stand at its left edge, away from the digits.
+Money::Amount:
+  $patterns:
+    - '#{amount}[ \x{A0}\x{202F}]?#{currency}'
+    - '#{currency}[ \x{A0}\x{202F}]*#{amount}'
+
+RateUnit:
+  $flags: [ CASE_INSENSITIVE ]
+
+RateUnit::Hour: { $patterns: [ 'timmar', 'timme', 'tim\.?', 'h' ], $value: 'hour' }
+
+RateUnit::Day: { $patterns: [ 'dag', 'dagar' ], $value: 'day' }
+
+RateUnit::Week: { $patterns: [ 'vecka', 'veckor' ], $value: 'week' }
+
+RateUnit::Month: { $patterns: [ 'månad', 'månader', 'mån\.?' ], $value: 'month' }
+
+RateUnit::Item: { $patterns: [ 'styck', 'st\.?' ], $value: 'unit' }

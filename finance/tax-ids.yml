@@ -1,0 +1,58 @@
+# Tax identifiers with a strict printed format: the VAT numbers of the European Union and the United
+# Kingdom with their country prefix (DE123456789, FR12345678901, NL123456789B01, PL1234567890, ATU12345678,
+# GB123456789) and the US employer identification number (12-3456789).
+#
+# The value is the country as its ISO code and the number without the prefix:
+# { country: 'DE', number: '123456789' }, { country: 'US', number: '12-3456789' }. Greece prints the prefix
+# EL, and its country is GR.
+#
+# A VAT number is read compact, the prefix and the number of its country's form with nothing between them:
+# GB 123 4567 89 and BE 0123.456.789 are not read. Check digits are not verified. An EIN is two digits of a
+# prefix the IRS uses, a hyphen and seven digits; any other number printed so is read as one.
+
+$find: [ 'TaxId' ]
+
+TaxId:
+  $fields: { number: Number }
+
+# The prefix and the number are the words of each country below.
+TaxId::Vat:
+  $fields: { country: Prefix, number: Number }
+  $patterns: '#{country}#{number}'
+  $value: { country: '#{country}', number: '#{number}' }
+
+TaxId::Vat::Austria: { Prefix: 'AT', Number: 'U\d{8}' }
+TaxId::Vat::Belgium: { Prefix: 'BE', Number: '[01]\d{9}' }
+TaxId::Vat::Bulgaria: { Prefix: 'BG', Number: '\d{9,10}' }
+TaxId::Vat::Croatia: { Prefix: 'HR', Number: '\d{11}' }
+TaxId::Vat::Cyprus: { Prefix: 'CY', Number: '\d{8}[A-Z]' }
+TaxId::Vat::Czechia: { Prefix: 'CZ', Number: '\d{8,10}' }
+TaxId::Vat::Denmark: { Prefix: 'DK', Number: '\d{8}' }
+TaxId::Vat::Estonia: { Prefix: 'EE', Number: '\d{9}' }
+TaxId::Vat::Finland: { Prefix: 'FI', Number: '\d{8}' }
+TaxId::Vat::France: { Prefix: 'FR', Number: '[A-HJ-NP-Z0-9]{2}\d{9}' }
+TaxId::Vat::Germany: { Prefix: 'DE', Number: '\d{9}' }
+TaxId::Vat::Greece: { Prefix: { $patterns: 'EL', $value: 'GR' }, Number: '\d{9}' }
+TaxId::Vat::Hungary: { Prefix: 'HU', Number: '\d{8}' }
+TaxId::Vat::Ireland: { Prefix: 'IE', Number: [ '\d{7}[A-Z]{1,2}', '\d[A-Z+*]\d{5}[A-Z]' ] }
+TaxId::Vat::Italy: { Prefix: 'IT', Number: '\d{11}' }
+TaxId::Vat::Latvia: { Prefix: 'LV', Number: '\d{11}' }
+TaxId::Vat::Lithuania: { Prefix: 'LT', Number: '\d{9}(\d{3})?' }
+TaxId::Vat::Luxembourg: { Prefix: 'LU', Number: '\d{8}' }
+TaxId::Vat::Malta: { Prefix: 'MT', Number: '\d{8}' }
+TaxId::Vat::Netherlands: { Prefix: 'NL', Number: '\d{9}B\d{2}' }
+TaxId::Vat::Poland: { Prefix: 'PL', Number: '\d{10}' }
+TaxId::Vat::Portugal: { Prefix: 'PT', Number: '\d{9}' }
+TaxId::Vat::Romania: { Prefix: 'RO', Number: '\d{2,10}' }
+TaxId::Vat::Slovakia: { Prefix: 'SK', Number: '\d{10}' }
+TaxId::Vat::Slovenia: { Prefix: 'SI', Number: '\d{8}' }
+TaxId::Vat::Spain: { Prefix: 'ES', Number: '[A-Z0-9]\d{7}[A-Z0-9]' }
+TaxId::Vat::Sweden: { Prefix: 'SE', Number: '\d{10}01' }
+TaxId::Vat::UnitedKingdom: { Prefix: 'GB', Number: [ '\d{9}(\d{3})?', '(GD|HA)\d{3}' ] }
+
+# 12-3456789
+TaxId::Ein:
+  $patterns: '#{number}'
+  $value: { country: 'US', number: '#{number}' }
+
+  Number: '(0[1-6]|1[0-6]|2[0-7]|3\d|4[0-8]|5\d|6[0-8]|7[1-7]|8[0-8]|9[0-589])-\d{7}'

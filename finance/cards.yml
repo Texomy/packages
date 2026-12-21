@@ -1,0 +1,39 @@
+# Payment cards as statements and receipts print them, masked up to the last four digits:
+# **** **** **** 1234, XXXX-XXXX-XXXX-1234, xxxxxxxxxxxx1234, card ending in 1234, Visa ending 1234, Visa **** 1234,
+# Mastercard x1234. The value is the last four digits and the brand where the text states it:
+# { last4: '1234', brand: 'Visa' }; without a brand, `brand` is null.
+#
+# A full card number is not read. Without a brand the mask has four signs at least, and four digits alone
+# are no card. The words ending in name a card after a brand or after the word card or account, so
+# the year ending in 2024 is none.
+
+$find: [ 'MaskedCard' ]
+
+MaskedCard:
+  $fields: { brand: CardBrand, last4: Last4 }
+  $patterns:
+    - '#{brand}( (?i:(credit |debit )?card))?( ${Ending}| ?${Mask}| ${ShortMask})#{last4}'
+    - '(?i:(credit |debit )?card|account|acct\.?) ${Ending}#{last4}'
+    - '${Mask}#{last4}'
+  $value: { last4: '#{last4}', brand: '[#{brand}]' }
+
+  Last4: '\d{4}'
+
+  # ending in 1234, ending with 1234, ending 1234
+  Ending: '(?i:ending( in| with)?) '
+
+  # **** **** **** , XXXX-XXXX-XXXX-, ****, xxxxxxxxxxxx, •••• : groups of four signs
+  Mask: '([*Xx•]{4}[ -]?){1,4}'
+
+  # After a brand one sign or a few are enough: Visa *1234, Visa x-1234, Visa ...1234
+  ShortMask: '([*Xx•]{1,3}|\.{2,4})-?'
+
+CardBrand: {}
+CardBrand::Visa: { $patterns: '(?i:Visa)', $value: 'Visa' }
+CardBrand::Mastercard: { $patterns: [ '(?i:Master ?card)', 'MC' ], $value: 'Mastercard' }
+CardBrand::AmericanExpress: { $patterns: [ '(?i:American Express)', '(?i:Amex)' ], $value: 'American Express' }
+CardBrand::Discover: { $patterns: '(?i:Discover)', $value: 'Discover' }
+CardBrand::DinersClub: { $patterns: '(?i:Diners Club)', $value: 'Diners Club' }
+CardBrand::Jcb: { $patterns: 'JCB', $value: 'JCB' }
+CardBrand::UnionPay: { $patterns: '(?i:Union ?Pay)', $value: 'UnionPay' }
+CardBrand::Maestro: { $patterns: '(?i:Maestro)', $value: 'Maestro' }

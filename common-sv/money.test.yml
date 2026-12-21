@@ -1,0 +1,40 @@
+$imports: 'money'
+
+amount:
+  input: '1 234,56 kr'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'SEK' }
+
+code_before:
+  input: 'SEK 99,90'
+  output:
+    - !Money::Amount { amount: 99.9, currency: 'SEK' }
+
+currency_as_a_word:
+  input: '250 kronor'
+  output:
+    - !Money::Amount { amount: 250, currency: 'SEK' }
+
+minus:
+  input: '-45,00 kr'
+  output:
+    - !Money::Negative { amount: -45.0, currency: 'SEK' }
+
+parentheses:
+  input: '(1 234,56 kr)'
+  output:
+    - !Money::Negative { amount: -1234.56, currency: 'SEK' }
+
+rate:
+  input: '850,00 kr per timme'
+  output:
+    - !Money::Rate { amount: 850.0, currency: 'SEK', per: 'hour' }
+
+no_break_spaces:
+  input: '1 234,56 kr'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'SEK' }
+
+number_alone_is_no_money:
+  input: '1234,56'
+  output: []

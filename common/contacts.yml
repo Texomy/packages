@@ -5,11 +5,24 @@ $find: [ 'EmailAddress', 'PhoneNumber', 'WebAddress' ]
 
 EmailAddress: '[\w.+-]+@[\w-]+(\.[\w-]+)+'
 
-# +1 (555) 010-7788, +44 20 7946 0958, (555) 010-7788, 555.010.7788. Without a country code the three groups
-# stand apart, so a run of ten digits is not a phone number.
+# +1 (555) 010-7788, +44 20 7946 0958, +49 30 901820, +380 44 123 45 67, (555) 010-7788, 555.010.7788. Without
+# a country code the three groups stand apart, as in the United States, so a run of ten digits is not a phone
+# number; the forms other countries write without a country code belong to the packages of their languages.
+#
+# 0044 20 7946 0958, 0049 30 901820, 0044 (0)20 7946 0958: a country code after 00 is one that exists, a space,
+# a dot or a hyphen stands after it and between the groups, and the number after it does not start with 0, but
+# for a 0 in brackets. So 0012 3456 7890 1234 and the 0044 0532 0130 00 inside an IBAN are no phone numbers.
+# Groups of an account number that start as a country code does and go on as a phone number are read as one.
 PhoneNumber:
   - '\+\d{1,3}[ .-]?(\(\d{1,4}\)|\d{1,4})([ .-]?\d{2,4}){2,4}'
+  - '00${CountryCode}[ .-](\(0\) ?)?(\([1-9]\d{0,3}\)|[1-9]\d{0,3})(([ .-]\d{2,4}){2,4}|[ .-]\d{5,8})'
   - '(\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4}'
+
+# The calling codes of countries, the longer before the shorter that starts them.
+CountryCode:
+  - '2[1-69]\d|35\d|37\d|38\d|42\d|50\d|59\d|67\d|68\d|69\d|80\d|85\d|88\d|96\d|97\d|99\d'
+  - '2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]'
+  - '[17]'
 
 # https://example.com/jobs, www.example.com. Punctuation after the address, such as a full stop or a closing
 # bracket, is not part of it.

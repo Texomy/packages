@@ -1,0 +1,40 @@
+$imports: 'money'
+
+amount:
+  input: '1 234,56 Kč'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'CZK' }
+
+code_before:
+  input: 'CZK 99,90'
+  output:
+    - !Money::Amount { amount: 99.9, currency: 'CZK' }
+
+currency_as_a_word:
+  input: '250 korun'
+  output:
+    - !Money::Amount { amount: 250, currency: 'CZK' }
+
+minus:
+  input: '-45,00 Kč'
+  output:
+    - !Money::Negative { amount: -45.0, currency: 'CZK' }
+
+parentheses:
+  input: '(1 234,56 Kč)'
+  output:
+    - !Money::Negative { amount: -1234.56, currency: 'CZK' }
+
+rate:
+  input: '850,00 Kč za hodinu'
+  output:
+    - !Money::Rate { amount: 850.0, currency: 'CZK', per: 'hour' }
+
+no_break_spaces:
+  input: '1 234,56 Kč'
+  output:
+    - !Money::Amount { amount: 1234.56, currency: 'CZK' }
+
+number_alone_is_no_money:
+  input: '1234,56'
+  output: []

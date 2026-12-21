@@ -1,5 +1,5 @@
-# Times of day: 14:30, 9:05, 14:30:15, 9:05 AM, 2:30 p.m. The value is the hour and the minute on a 24-hour
-# clock; seconds are read and left out.
+# Times of day: 14:30, 9:05, 14:30:15, 9:05 AM, 2:30 p.m., 2pm, 9 a.m., noon, midnight. The value is the hour and
+# the minute on a 24-hour clock; seconds are read and left out.
 
 $find: [ 'Time' ]
 
@@ -12,10 +12,22 @@ Time::Morning:
   $flags: [ CASE_INSENSITIVE ]
   $patterns: '#{hour:Hour::Morning}:#{minute}(:${Second})? ?(AM|a\.m\.)'
 
+# 9 AM, 9am, 12 a.m.: the hour alone
+Time::Morning::OnTheHour: { $patterns: '#{hour:Hour::Morning} ?(AM|a\.m\.)', $value: '#{hour}:00' }
+
 # 2:30 PM, 12:15 p.m.
 Time::Afternoon:
   $flags: [ CASE_INSENSITIVE ]
   $patterns: '#{hour:Hour::Afternoon}:#{minute}(:${Second})? ?(PM|p\.m\.)'
+
+# 2 PM, 2pm, 12 p.m.: the hour alone
+Time::Afternoon::OnTheHour: { $patterns: '#{hour:Hour::Afternoon} ?(PM|p\.m\.)', $value: '#{hour}:00' }
+
+# noon, 12 noon
+Time::Noon: { $flags: [ CASE_INSENSITIVE ], $patterns: '(12 )?noon', $value: '12:00' }
+
+# midnight, 12 midnight
+Time::Midnight: { $flags: [ CASE_INSENSITIVE ], $patterns: '(12 )?midnight', $value: '00:00' }
 
 # 14:30, 09:05, 9:05, 14:30:15; after the two above, which take the same digits and the mark after them
 Time::Clock: '#{hour:Hour::Day}:#{minute}(:${Second})?'

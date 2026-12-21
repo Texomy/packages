@@ -1,0 +1,52 @@
+$imports: 'incoterms'
+
+code:
+  input: 'FOB Shanghai'
+  output:
+    - !Incoterm::Fob 'FOB'
+
+every_code:
+  input: 'EXW FCA CPT CIP DAP DPU DDP FAS FOB CFR CIF DAT'
+  output:
+    - !Incoterm::Exw 'EXW'
+    - !Incoterm::Fca 'FCA'
+    - !Incoterm::Cpt 'CPT'
+    - !Incoterm::Cip 'CIP'
+    - !Incoterm::Dap 'DAP'
+    - !Incoterm::Dpu 'DPU'
+    - !Incoterm::Ddp 'DDP'
+    - !Incoterm::Fas 'FAS'
+    - !Incoterm::Fob 'FOB'
+    - !Incoterm::Cfr 'CFR'
+    - !Incoterm::Cif 'CIF'
+    - !Incoterm::Dat 'DAT'
+
+full_name:
+  input: 'Free on Board; Delivered Duty Paid; cost, insurance and freight; Ex Works'
+  output:
+    - !Incoterm::Fob 'FOB'
+    - !Incoterm::Ddp 'DDP'
+    - !Incoterm::Cif 'CIF'
+    - !Incoterm::Exw 'EXW'
+
+the_longer_name:
+  input: 'Delivered at Place Unloaded, Delivered at Place, Carriage and Insurance Paid To, Carriage Paid To'
+  output:
+    - !Incoterm::Dpu 'DPU'
+    - !Incoterm::Dap 'DAP'
+    - !Incoterm::Cip 'CIP'
+    - !Incoterm::Cpt 'CPT'
+
+code_and_name:
+  input: 'Incoterms 2020: DDP (Delivered Duty Paid) Kyiv'
+  output:
+    - !Incoterm::Ddp 'DDP'
+    - !Incoterm::Ddp 'DDP'
+
+lower_case_is_a_word:
+  input: 'the fob on the key, cif, dap, Fob, Dat'
+  output: []
+
+a_code_inside_a_word:
+  input: 'DATA, FOBS, EXWORKS, CIFS, free board'
+  output: []

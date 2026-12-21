@@ -1,0 +1,60 @@
+$imports: 'codes'
+
+scac:
+  input: 'SCAC: ABCD'
+  output:
+    - !Scac 'ABCD'
+
+scac_with_other_labels:
+  input: 'SCAC Code UPSN, Scac# FX, SCAC MAEU'
+  output:
+    - !Scac 'UPSN'
+    - !Scac 'FX'
+    - !Scac 'MAEU'
+
+capital_letters_without_a_label:
+  input: 'Carrier ABCD, UPSN, SHIP TO'
+  output: []
+
+not_a_scac_after_the_label:
+  input: 'SCAC: ABCDE, SCAC abcd, SCAC 1234'
+  output: []
+
+pro_number:
+  input: 'PRO 123456789'
+  output:
+    - !ProNumber '123456789'
+
+pro_number_with_other_labels:
+  input: 'PRO# 1234567890, Pro No. 123-456789, PRO Number: 12345678-9'
+  output:
+    - !ProNumber '1234567890'
+    - !ProNumber '123-456789'
+    - !ProNumber '12345678-9'
+
+a_number_without_a_label:
+  input: 'Tracking 123456789, 123-456789, the process 1234567'
+  output: []
+
+too_short_for_a_pro_number:
+  input: 'iPhone 15 Pro 256, PRO 123456'
+  output: []
+
+tariff_code_with_a_label:
+  input: 'HS 8471.30, HS Code: 847130, Tariff code 8471.30.00, HTS: 8471.30.0100, HTSUS 8471.30.01.00'
+  output:
+    - !TariffCode '847130'
+    - !TariffCode '847130'
+    - !TariffCode '84713000'
+    - !TariffCode '8471300100'
+    - !TariffCode '8471300100'
+
+tariff_code_of_ten_digits_by_its_dots:
+  input: 'Laptops 8471.30.0100, parts 8473.30.11.80'
+  output:
+    - !TariffCode '8471300100'
+    - !TariffCode '8473301180'
+
+a_bare_number_is_not_a_code:
+  input: '8471.30, 847130, 8471300100, $1,234.56, 2024.12.19, 192.168.10.1'
+  output: []
