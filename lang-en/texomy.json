@@ -1,0 +1,9 @@
+{
+  "name": "texomy.lang.en",
+  "version": "1.0.0",
+  "texomy": 1,
+  "description": "Numbers, percentages, amounts of money, calendar dates, times of day, spans of time and measures as English writes them: 1,234.56, 20%, $1,234.56, December 19, 2024, 12/19/2024 or with the day first 19/12/2024, 3:30 PM, 30 days, 12 kg. The values are the number, the amount with the ISO code of its currency, the ISO date.",
+  "dependencies": {
+    "common": "texomy.common:1.0.0"
+  }
+}

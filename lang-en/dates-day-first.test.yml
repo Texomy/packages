@@ -1,0 +1,45 @@
+$imports: 'dates-day-first'
+
+slashed:
+  input: '19/12/2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+slashed_short_year:
+  input: '3/1/24'
+  output:
+    - !Date::Numeric '2024-01-03'
+
+hyphened:
+  input: '19-12-2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+iso:
+  input: '2024-12-19'
+  output:
+    - !Date::Iso '2024-12-19'
+
+dotted:
+  input: '19.12.2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+day_month_name:
+  input: 'Thursday, 19 December 2024'
+  output:
+    - !Date::Named '2024-12-19'
+
+month_day_name:
+  input: 'December 19th, 2024'
+  output:
+    - !Date::Named '2024-12-19'
+
+range_of_two_dates:
+  input: '01/08/2021 - 30/08/2021'
+  output:
+    - !DateRange::Dates { start: '2021-08-01', end: '2021-08-30' }
+
+a_month_of_thirteen_is_no_date:
+  input: '12/13/2024'
+  output: []

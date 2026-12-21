@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generates the packages of values as languages other than English write them: common-de, common-fr and so on.
+"""Generates the packages of values as languages other than English write them: lang-de, lang-fr and so on.
 
-Each package gives the types of `common-en` under the same names and with the same values: Number, Percent, Money,
+Each package gives the types of `lang-en` under the same names and with the same values: Number, Percent, Money,
 Date and DateRange. So a result does not depend on the language of the document, and a spec changes its
 language by the package it names. What differs from language to language is in the table below; everything
 else is written once, in this file. After a run, review the diff and run the tests of each package.
@@ -559,18 +559,13 @@ Date::Iso:
   $fields: {{ year: 'Year::Full', month: 'Month::Numeric' }}
   $patterns: '#{{year}}-#{{month}}-#{{day}}'
 
-# 19.12.2024, 3.1.24: the day first
-Date::Dotted:
+# 19.12.2024, 19/12/2024, 19-12-2024, 3.1.24: the day first
+Date::Numeric:
   $fields: {{ month: 'Month::Numeric' }}
-  $patterns: '#{{day}}\\.#{{month}}\\.#{{year}}'
-
-# 19/12/2024, 19-12-2024, 3/1/24: the day first
-Date::Slashed:
-  $fields: {{ month: 'Month::Numeric' }}
-  $patterns: [ '#{{day}}/#{{month}}/#{{year}}', '#{{day}}-#{{month}}-#{{year}}' ]
+  $patterns: [ '#{{day}}\\.#{{month}}\\.#{{year}}', '#{{day}}/#{{month}}/#{{year}}', '#{{day}}-#{{month}}-#{{year}}' ]
 
 # {s['date'][0]}, {s['date_weekday'][0]}
-Date::DayMonth:
+Date::Named:
   $fields: {{ year: 'Year::Full', month: 'Month::Name' }}
   $patterns: {quote(single)}
 
@@ -671,19 +666,19 @@ def tests(code, lang):
     rng = lambda kind, sample: f"!DateRange::{kind} {{ start: {quote(sample[1])}, end: {quote(sample[2])} }}"
     date = [
         case('iso', '2024-12-19', ["!Date::Iso '2024-12-19'"]),
-        case('dotted', '19.12.2024', ["!Date::Dotted '2024-12-19'"]),
-        case('slashed', '19/12/2024', ["!Date::Slashed '2024-12-19'"]),
-        case('hyphened', '19-12-2024', ["!Date::Slashed '2024-12-19'"]),
-        case('short_year_and_one_digit', '3.1.24', ["!Date::Dotted '2024-01-03'"]),
-        case('short_year_of_the_last_century', '03/01/99', ["!Date::Slashed '1999-01-03'"]),
-        case('month_name', s['date'][0], [f"!Date::DayMonth {quote(s['date'][1])}"]),
-        case('month_name_with_weekday', s['date_weekday'][0], [f"!Date::DayMonth {quote(s['date_weekday'][1])}"]),
-        case('month_name_short', s['date_short'][0], [f"!Date::DayMonth {quote(s['date_short'][1])}"]),
+        case('dotted', '19.12.2024', ["!Date::Numeric '2024-12-19'"]),
+        case('slashed', '19/12/2024', ["!Date::Numeric '2024-12-19'"]),
+        case('hyphened', '19-12-2024', ["!Date::Numeric '2024-12-19'"]),
+        case('short_year_and_one_digit', '3.1.24', ["!Date::Numeric '2024-01-03'"]),
+        case('short_year_of_the_last_century', '03/01/99', ["!Date::Numeric '1999-01-03'"]),
+        case('month_name', s['date'][0], [f"!Date::Named {quote(s['date'][1])}"]),
+        case('month_name_with_weekday', s['date_weekday'][0], [f"!Date::Named {quote(s['date_weekday'][1])}"]),
+        case('month_name_short', s['date_short'][0], [f"!Date::Named {quote(s['date_short'][1])}"]),
     ]
     # Every month by its first name, on the fifth day.
     for index, forms in enumerate(lang['months']):
         text = s['day'].format(d=5, m=forms[0])
-        date.append(case(f'month_{index + 1:02}', text, [f"!Date::DayMonth '2024-{index + 1:02}-05'"]))
+        date.append(case(f'month_{index + 1:02}', text, [f"!Date::Named '2024-{index + 1:02}-05'"]))
     date += [
         case('range_of_two_dates', s['range'][0], [rng('Dates', s['range'])]),
         case('range_with_one_year', s['range_months'][0], [rng('Months', s['range_months'])]),
@@ -700,14 +695,14 @@ def tests(code, lang):
 
 def main():
     for code, lang in LANGUAGES.items():
-        folder = ROOT / f'common-{code}'
+        folder = ROOT / f'lang-{code}'
         folder.mkdir(exist_ok=True)
         manifest = {
-            'name': f'texomy.common.{code}',
+            'name': f'texomy.lang.{code}',
             'version': '1.0.0',
             'texomy': 1,
             'description': f"Numbers, percentages, amounts of money and calendar dates as {lang['language']} writes them: "
-                           f"{lang['examples']}. The values are the same as those of texomy.common.en: the number, the "
+                           f"{lang['examples']}. The values are the same as those of texomy.lang.en: the number, the "
                            f"amount with the ISO code of its currency, the ISO date.",
             'dependencies': {'common': COMMON},
         }

@@ -1,0 +1,125 @@
+$imports: 'dates'
+
+iso:
+  input: '2024-12-19'
+  output:
+    - !Date::Iso '2024-12-19'
+
+dotted:
+  input: '19.12.2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+slashed:
+  input: '19/12/2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+hyphened:
+  input: '19-12-2024'
+  output:
+    - !Date::Numeric '2024-12-19'
+
+short_year_and_one_digit:
+  input: '3.1.24'
+  output:
+    - !Date::Numeric '2024-01-03'
+
+short_year_of_the_last_century:
+  input: '03/01/99'
+  output:
+    - !Date::Numeric '1999-01-03'
+
+month_name:
+  input: '19 dicembre 2024'
+  output:
+    - !Date::Named '2024-12-19'
+
+month_name_with_weekday:
+  input: 'giovedì 19 dicembre 2024'
+  output:
+    - !Date::Named '2024-12-19'
+
+month_name_short:
+  input: '1° mar. 2025'
+  output:
+    - !Date::Named '2025-03-01'
+
+month_01:
+  input: '5 gennaio 2024'
+  output:
+    - !Date::Named '2024-01-05'
+
+month_02:
+  input: '5 febbraio 2024'
+  output:
+    - !Date::Named '2024-02-05'
+
+month_03:
+  input: '5 marzo 2024'
+  output:
+    - !Date::Named '2024-03-05'
+
+month_04:
+  input: '5 aprile 2024'
+  output:
+    - !Date::Named '2024-04-05'
+
+month_05:
+  input: '5 maggio 2024'
+  output:
+    - !Date::Named '2024-05-05'
+
+month_06:
+  input: '5 giugno 2024'
+  output:
+    - !Date::Named '2024-06-05'
+
+month_07:
+  input: '5 luglio 2024'
+  output:
+    - !Date::Named '2024-07-05'
+
+month_08:
+  input: '5 agosto 2024'
+  output:
+    - !Date::Named '2024-08-05'
+
+month_09:
+  input: '5 settembre 2024'
+  output:
+    - !Date::Named '2024-09-05'
+
+month_10:
+  input: '5 ottobre 2024'
+  output:
+    - !Date::Named '2024-10-05'
+
+month_11:
+  input: '5 novembre 2024'
+  output:
+    - !Date::Named '2024-11-05'
+
+month_12:
+  input: '5 dicembre 2024'
+  output:
+    - !Date::Named '2024-12-05'
+
+range_of_two_dates:
+  input: 'dal 01/07/2024 al 31/07/2024'
+  output:
+    - !DateRange::Dates { start: '2024-07-01', end: '2024-07-31' }
+
+range_with_one_year:
+  input: '1 luglio al 31 agosto 2024'
+  output:
+    - !DateRange::Months { start: '2024-07-01', end: '2024-08-31' }
+
+range_with_one_month_and_year:
+  input: '1 – 15 dicembre 2024'
+  output:
+    - !DateRange::Days { start: '2024-12-01', end: '2024-12-15' }
+
+a_number_with_a_fraction_is_no_date:
+  input: '19,12'
+  output: []
